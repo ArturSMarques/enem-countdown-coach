@@ -89,3 +89,35 @@ export function normalizeResourceURL(value: string): string | null {
   if (isYouTubeCandidate(value)) return normalizeYouTubeURL(value)?.url ?? null;
   return parseURL(value)?.href ?? null;
 }
+
+/** Title and channel of a public video, as YouTube itself reports them (curation panel). */
+export type VideoInfo =
+  | { ok: true; videoId: string; titulo: string; canal: string }
+  | { ok: false; motivo: "link" | "restrito" | "indisponivel" | "rede" };
+
+/**
+ * Checks a pasted link with YouTube's public oEmbed (no key): the video must exist and be public
+ * or unlisted with embedding allowed. Title and channel come from YouTube, never typed or guessed.
+ */
+export async function fetchVideoInfo(
+  link: string,
+  fetcher: typeof fetch = fetch,
+): Promise<VideoInfo> {
+  const videoId = normalizeYouTubeURL(link.trim())?.videoId;
+  if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return { ok: false, motivo: "link" };
+  const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(
+    `https://www.youtube.com/watch?v=${videoId}`,
+  )}`;
+  try {
+    const res = await fetcher(url);
+    // 401/403: the video exists, but its owner blocked embedding, so YouTube gives no details.
+    if (res.status === 401 || res.status === 403) return { ok: false, motivo: "restrito" };
+    if (!res.ok) return { ok: false, motivo: "indisponivel" };
+    const data = (await res.json()) as { title?: unknown; author_name?: unknown };
+    if (typeof data.title !== "string" || typeof data.author_name !== "string")
+      return { ok: false, motivo: "indisponivel" };
+    return { ok: true, videoId, titulo: data.title, canal: data.author_name };
+  } catch {
+    return { ok: false, motivo: "rede" };
+  }
+}

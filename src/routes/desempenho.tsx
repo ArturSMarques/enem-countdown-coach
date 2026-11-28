@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LessonItem } from "@/components/LessonList";
 import { suggestedLesson } from "@/lib/lessons";
+import { useLessons } from "@/lib/lessons-store";
 import { BookOpen, ExternalLink, PlayCircle, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { AreaPentagon } from "@/components/AreaPentagon";
@@ -39,6 +40,7 @@ export const Route = createFileRoute("/desempenho")({
 
 function Performance() {
   const { state, ready } = useAppState();
+  const lessons = useLessons();
   const [f, setF] = useState({ subject: "Matemática", total: "", correct: "" });
   const [err, setErr] = useState("");
   if (!ready) return <Loading />;
@@ -120,10 +122,10 @@ function Performance() {
                     <PlayCircle className="h-3.5 w-3.5" /> Ver aulas
                   </Link>
                 </div>
-                {suggestedLesson(p.topicId) && (
+                {suggestedLesson(p.topicId, lessons) && (
                   <div className="mt-2 border-t pt-2">
                     <p className="text-xs font-semibold">Aula sugerida</p>
-                    <LessonItem lesson={suggestedLesson(p.topicId)!} />
+                    <LessonItem lesson={suggestedLesson(p.topicId, lessons)!} />
                   </div>
                 )}
               </li>

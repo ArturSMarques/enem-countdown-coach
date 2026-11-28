@@ -78,3 +78,12 @@
 - [x] Terms version 4 (ranking section); revoking authorization also deletes ranking answers.
 - [ ] Team runs 0003_ranking.sql and gabarito.sql on Supabase (and gabarito.sql again whenever questions enter the bank).
 - [ ] Optional later: ranking by class (turmas, phase 13).
+
+# Teachers, classes and lesson curation (phase 13)
+- [x] Roles (admin, professor, curador) granted by an admin at /admin; first admin by one SQL line; adults only.
+- [x] Classes: teacher creates with a 6-character code; student joins from Perfil after seeing what the teacher sees; leave anytime; minors only after authorization.
+- [x] Teacher panel (/professor): per-student summary computed on the student's device (last study, days, minutes, questions, hit rate, areas, pending topics); never the answers one by one.
+- [x] Curation panel (/curadoria): paste a link (checked via YouTube oEmbed), approve/refuse, level, order, recommended; who approved and when; students see approved lessons (cached offline).
+- [x] Terms version 5; revoking authorization also removes the student from classes and deletes the summary.
+- [ ] Team runs 0004_professores.sql and sets the first admin (docs/supabase.md, 5.3).
+- [ ] Optional later: ranking by class; export class summary.

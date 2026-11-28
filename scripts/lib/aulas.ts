@@ -61,3 +61,26 @@ export function oembedVerdict(status: number): "ok" | "removido" | "erro" {
   if (status === 400 || status === 404) return "removido";
   return "erro";
 }
+
+/**
+ * SQL that imports the candidates into the curation panel (table aulas, status "candidata", level
+ * "base" until the curator chooses). Run in the Supabase SQL Editor; repeated videos are skipped.
+ */
+export function candidatesSQL(byTopic: { topicId: string; list: Candidate[] }[]): string {
+  const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
+  const rows = byTopic.flatMap(({ topicId, list }) =>
+    list.map(
+      (c) =>
+        `  (${q(topicId)}, ${q(c.videoId)}, ${q(c.titulo.slice(0, 200))}, ${q(c.canal.slice(0, 120))}, ${q(shortDuration(c.segundos))})`,
+    ),
+  );
+  if (!rows.length) return "-- Nenhuma candidata encontrada.\n";
+  return [
+    "-- Aulas candidatas para o painel /curadoria. GERADO por `bun run aulas:candidatas`.",
+    "-- Rode no SQL Editor do Supabase. Vídeos que já estão no tópico são ignorados.",
+    "insert into public.aulas (topico, video_id, titulo, canal, duracao, status, origem) values",
+    rows.map((r) => r.replace(/\)$/, ", 'candidata', 'api')")).join(",\n"),
+    "on conflict (topico, video_id) do nothing;",
+    "",
+  ].join("\n");
+}

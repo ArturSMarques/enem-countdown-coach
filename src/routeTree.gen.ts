@@ -10,16 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AulasRouteImport } from './routes/aulas'
 import { Route as ConteudosRouteImport } from './routes/conteudos'
 import { Route as CreditosRouteImport } from './routes/creditos'
 import { Route as CronogramaRouteImport } from './routes/cronograma'
+import { Route as CuradoriaRouteImport } from './routes/curadoria'
 import { Route as DesempenhoRouteImport } from './routes/desempenho'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as NovaSenhaRouteImport } from './routes/nova-senha'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ProfessorRouteImport } from './routes/professor'
 import { Route as QuestoesRouteImport } from './routes/questoes'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as ResponsavelRouteImport } from './routes/responsavel'
@@ -30,6 +33,11 @@ import { Route as ConteudosTopicIdRouteImport } from './routes/conteudos_.$topic
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AulasRoute = AulasRouteImport.update({
@@ -50,6 +58,11 @@ const CreditosRoute = CreditosRouteImport.update({
 const CronogramaRoute = CronogramaRouteImport.update({
   id: '/cronograma',
   path: '/cronograma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuradoriaRoute = CuradoriaRouteImport.update({
+  id: '/curadoria',
+  path: '/curadoria',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesempenhoRoute = DesempenhoRouteImport.update({
@@ -80,6 +93,11 @@ const PerfilRoute = PerfilRouteImport.update({
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessorRoute = ProfessorRouteImport.update({
+  id: '/professor',
+  path: '/professor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuestoesRoute = QuestoesRouteImport.update({
@@ -115,16 +133,19 @@ const ConteudosTopicIdRoute = ConteudosTopicIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/aulas': typeof AulasRoute
   '/conteudos': typeof ConteudosRoute
   '/creditos': typeof CreditosRoute
   '/cronograma': typeof CronogramaRoute
+  '/curadoria': typeof CuradoriaRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professor': typeof ProfessorRoute
   '/questoes': typeof QuestoesRoute
   '/ranking': typeof RankingRoute
   '/responsavel': typeof ResponsavelRoute
@@ -134,16 +155,19 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/aulas': typeof AulasRoute
   '/conteudos': typeof ConteudosRoute
   '/creditos': typeof CreditosRoute
   '/cronograma': typeof CronogramaRoute
+  '/curadoria': typeof CuradoriaRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professor': typeof ProfessorRoute
   '/questoes': typeof QuestoesRoute
   '/ranking': typeof RankingRoute
   '/responsavel': typeof ResponsavelRoute
@@ -154,16 +178,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/aulas': typeof AulasRoute
   '/conteudos': typeof ConteudosRoute
   '/creditos': typeof CreditosRoute
   '/cronograma': typeof CronogramaRoute
+  '/curadoria': typeof CuradoriaRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professor': typeof ProfessorRoute
   '/questoes': typeof QuestoesRoute
   '/ranking': typeof RankingRoute
   '/responsavel': typeof ResponsavelRoute
@@ -175,16 +202,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/aulas'
     | '/conteudos'
     | '/creditos'
     | '/cronograma'
+    | '/curadoria'
     | '/desempenho'
     | '/entrar'
     | '/nova-senha'
     | '/onboarding'
     | '/perfil'
     | '/privacidade'
+    | '/professor'
     | '/questoes'
     | '/ranking'
     | '/responsavel'
@@ -194,16 +224,19 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/aulas'
     | '/conteudos'
     | '/creditos'
     | '/cronograma'
+    | '/curadoria'
     | '/desempenho'
     | '/entrar'
     | '/nova-senha'
     | '/onboarding'
     | '/perfil'
     | '/privacidade'
+    | '/professor'
     | '/questoes'
     | '/ranking'
     | '/responsavel'
@@ -213,16 +246,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/aulas'
     | '/conteudos'
     | '/creditos'
     | '/cronograma'
+    | '/curadoria'
     | '/desempenho'
     | '/entrar'
     | '/nova-senha'
     | '/onboarding'
     | '/perfil'
     | '/privacidade'
+    | '/professor'
     | '/questoes'
     | '/ranking'
     | '/responsavel'
@@ -233,16 +269,19 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   AulasRoute: typeof AulasRoute
   ConteudosRoute: typeof ConteudosRoute
   CreditosRoute: typeof CreditosRoute
   CronogramaRoute: typeof CronogramaRoute
+  CuradoriaRoute: typeof CuradoriaRoute
   DesempenhoRoute: typeof DesempenhoRoute
   EntrarRoute: typeof EntrarRoute
   NovaSenhaRoute: typeof NovaSenhaRoute
   OnboardingRoute: typeof OnboardingRoute
   PerfilRoute: typeof PerfilRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ProfessorRoute: typeof ProfessorRoute
   QuestoesRoute: typeof QuestoesRoute
   RankingRoute: typeof RankingRoute
   ResponsavelRoute: typeof ResponsavelRoute
@@ -258,6 +297,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aulas': {
@@ -286,6 +332,13 @@ declare module '@tanstack/react-router' {
       path: '/cronograma'
       fullPath: '/cronograma'
       preLoaderRoute: typeof CronogramaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curadoria': {
+      id: '/curadoria'
+      path: '/curadoria'
+      fullPath: '/curadoria'
+      preLoaderRoute: typeof CuradoriaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/desempenho': {
@@ -328,6 +381,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professor': {
+      id: '/professor'
+      path: '/professor'
+      fullPath: '/professor'
+      preLoaderRoute: typeof ProfessorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/questoes': {
@@ -377,16 +437,19 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   AulasRoute: AulasRoute,
   ConteudosRoute: ConteudosRoute,
   CreditosRoute: CreditosRoute,
   CronogramaRoute: CronogramaRoute,
+  CuradoriaRoute: CuradoriaRoute,
   DesempenhoRoute: DesempenhoRoute,
   EntrarRoute: EntrarRoute,
   NovaSenhaRoute: NovaSenhaRoute,
   OnboardingRoute: OnboardingRoute,
   PerfilRoute: PerfilRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ProfessorRoute: ProfessorRoute,
   QuestoesRoute: QuestoesRoute,
   RankingRoute: RankingRoute,
   ResponsavelRoute: ResponsavelRoute,

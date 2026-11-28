@@ -90,7 +90,7 @@ Em **Authentication → Emails → Templates**, troquem o assunto e o corpo de c
   ```html
   <p>Olá! Um estudante menor de idade criou uma conta no Reta Enem, um app gratuito de estudos para o ENEM, e indicou este e-mail como responsável.</p>
   <p><a href="{{ .ConfirmationURL }}">Ver o pedido e autorizar</a></p>
-  <p>O app não pede nome, telefone nem escola do estudante. Você pode retirar a autorização quando quiser. Se não reconhece este pedido, ignore este e-mail.</p>
+  <p>Com a autorização, o progresso fica salvo na conta, o estudante participa do ranking (só com o apelido) e pode entrar numa turma de professor, que vê apenas um resumo do estudo. O app não pede nome, telefone nem escola do estudante. Você pode retirar a autorização quando quiser. Se não reconhece este pedido, ignore este e-mail.</p>
   ```
 
 **Reset password**
@@ -161,8 +161,27 @@ Quem entra com o Google não precisa do e-mail de confirmação: o Google já ga
 
 As regras (3 s, 24 h, 30 por minuto, 600 pontos por hora, 2.000 por dia) estão em `src/lib/ranking-config.ts` e no próprio SQL. Para mudar, alterem os dois e rodem o 0003 de novo.
 
+## 5.3 Professores, turmas e curadoria (fase 13)
+
+1. No **SQL Editor**, rodem `supabase/migrations/0004_professores.sql`.
+2. **Primeiro administrador:** a pessoa cria a conta normalmente no site (maior de 18 anos). Depois, no SQL Editor, rodem trocando o apelido:
+
+   ```sql
+   insert into public.papeis (user_id, papel)
+   select id, 'admin' from public.profiles where lower(apelido) = lower('APELIDO_DA_PESSOA')
+   on conflict do nothing;
+   ```
+
+3. Esse administrador entra no site, abre **Perfil → Administração** (`/admin`), procura as contas pelo apelido e marca **Professor** e/ou **Curador de aulas**. Só contas de maiores de 18 anos recebem papéis. Ninguém consegue se dar um papel pelo app.
+4. Professores e curadores definem o **nome público** no painel ("Prof. Ana Souza"). É ele que os alunos veem na turma e no selo das aulas.
+5. **Turmas:** em `/professor`, o professor cria a turma e passa o código de 6 caracteres. O aluno entra em **Perfil → Turmas**, vê o que o professor vai ver e confirma. O professor vê um resumo por aluno (último estudo, dias, minutos, questões, acerto, áreas e pendências), nunca as respostas uma a uma nem o e-mail.
+6. **Aulas:** em `/curadoria`, o curador cola links, aprova, recusa, reordena e marca a recomendada. Para trazer as candidatas da API, rodem `supabase/aulas-candidatas.sql` (gerado por `bun run aulas:candidatas`, ver `docs/aulas.md`).
+
+No Table Editor: `papeis` (quem tem qual papel e quem concedeu), `turmas` e `turma_alunos`, `resumos` (o resumo que o aluno envia) e `aulas` (com quem aprovou e quando).
+
 ## 6. Conferir
 
 - `bun run test` cobre, sem internet: as regras do cadastro, a junção do progresso do aparelho com o da conta, os avatares e as conquistas.
 - As regras de acesso do SQL foram testadas num PostgreSQL local que imita o Supabase, em 19 cenários: quem vê o quê, autorização, revogação e exclusão.
+- A fase 13 (0004) foi testada do mesmo jeito, em 67 cenários: papéis só pelo admin e só para adultos, admin não tira o próprio papel, turma exige nome público, código válido, menor sem autorização não entra, professor de outra turma e aluno comum não veem resumos, revogação tira das turmas e apaga o resumo, curadoria (aprovar exige nome, uma recomendada por tópico, ordem, recusar some para os alunos) e visitantes leem só as aulas aprovadas.
 - O ranking (0003) foi testado do mesmo jeito, em 42 cenários: pontos calculados pelo servidor, 0 ponto para resposta rápida, sem tempo, repetida ou acima dos limites, lote grande recusado, menor sem autorização bloqueado, gabarito e suspeitas fechados, conta sinalizada e quem escolheu não aparecer fora do ranking, semana/mês/geral e apagamento ao revogar ou excluir a conta.

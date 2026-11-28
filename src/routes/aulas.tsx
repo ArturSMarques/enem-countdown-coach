@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LessonList } from "@/components/LessonList";
 import { lessonsOf } from "@/lib/lessons";
+import { useLessons } from "@/lib/lessons-store";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { ExternalLinkHelp, ExternalResourceLink as A } from "@/components/ExternalResourceLink";
@@ -46,6 +47,7 @@ export const Route = createFileRoute("/aulas")({
 function Lessons() {
   const { topic } = Route.useSearch();
   const { state, ready } = useAppState();
+  const lessons = useLessons();
   const [area, setArea] = useState<Area>(topic ? (TOPIC_BY_ID[topic]?.area ?? "mat") : "mat");
   const [open, setOpen] = useState<string | null>(topic ?? null);
   const [form, setForm] = useState({ title: "", url: "" });
@@ -82,9 +84,9 @@ function Lessons() {
               <span className="font-semibold">{t.name}</span>
               <AreaTag area={t.area} label={t.subject} />
             </button>
-            {open === t.id && lessonsOf(t.id).length > 0 && (
+            {open === t.id && lessonsOf(t.id, lessons).length > 0 && (
               <div className="animate-in fade-in mt-3 border-b pb-3 text-sm">
-                <LessonList lessons={lessonsOf(t.id)} />
+                <LessonList lessons={lessonsOf(t.id, lessons)} />
               </div>
             )}
             {open === t.id && (
