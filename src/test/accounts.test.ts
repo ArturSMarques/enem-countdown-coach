@@ -174,3 +174,14 @@ describe("completing the sign-up after Google", () => {
     expect(sql).toMatch(/grant execute on function public\.criar_meu_perfil[^;]+to authenticated;/);
   });
 });
+
+describe("cadastro com e-mail que já tem conta", () => {
+  it("reconhece a resposta do Supabase sem identidades", async () => {
+    const { isExistingAccount } = await import("@/lib/account");
+    expect(isExistingAccount({ identities: [] })).toBe(true);
+    expect(isExistingAccount({ identities: [{ provider: "email" }] })).toBe(false);
+    expect(isExistingAccount({ identities: null })).toBe(false);
+    expect(isExistingAccount({})).toBe(false);
+    expect(isExistingAccount(null)).toBe(false);
+  });
+});

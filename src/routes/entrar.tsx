@@ -27,6 +27,8 @@ const input = "mt-1 w-full rounded-xl border bg-background px-3 py-2.5 text-base
 function SignInPage() {
   const { modo } = Route.useSearch();
   const [mode, setMode] = useState<Mode>(modo ?? "entrar");
+  // E-mail typed in one form, carried to the next (e.g. "account already exists" → sign in).
+  const [email, setEmail] = useState("");
   if (!accountsEnabled)
     return (
       <div>
@@ -55,9 +57,18 @@ function SignInPage() {
       </div>
       <div className="px-5 pb-10 pt-4">
         {mode !== "senha" && <GoogleButton />}
-        {mode === "entrar" && <SignInForm onForgot={() => setMode("senha")} />}
-        {mode === "criar" && <SignUpForm />}
-        {mode === "senha" && <ResetForm />}
+        {mode === "entrar" && (
+          <SignInForm key={email} initialEmail={email} onForgot={() => setMode("senha")} />
+        )}
+        {mode === "criar" && (
+          <SignUpForm
+            onExisting={(e, next) => {
+              setEmail(e);
+              setMode(next);
+            }}
+          />
+        )}
+        {mode === "senha" && <ResetForm key={email} initialEmail={email} />}
       </div>
     </div>
   );
@@ -86,9 +97,9 @@ function GoogleButton() {
   );
 }
 
-function SignInForm({ onForgot }: { onForgot: () => void }) {
+function SignInForm({ onForgot, initialEmail }: { onForgot: () => void; initialEmail: string }) {
   const nav = useNavigate();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [senha, setSenha] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -148,13 +159,18 @@ function SignInForm({ onForgot }: { onForgot: () => void }) {
   );
 }
 
-function SignUpForm() {
+function SignUpForm({
+  onExisting,
+}: {
+  onExisting: (email: string, next: "entrar" | "senha") => void;
+}) {
   const [f, setF] = useState({ apelido: "", email: "", senha: "", responsavelEmail: "" });
   const [adulto, setAdulto] = useState<boolean | null>(null);
   const [avatar, setAvatar] = useState(DEFAULT_AVATAR);
   const [aceitou, setAceitou] = useState(false);
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState<null | { confirmar: boolean }>(null);
+  const [exists, setExists] = useState(false);
   const [busy, setBusy] = useState(false);
 
   if (done)
@@ -200,6 +216,7 @@ function SignUpForm() {
         const r = await signUp({ ...f, adulto: adulto!, avatar });
         setBusy(false);
         if (r.error) setMsg(r.error);
+        else if (r.exists) setExists(true);
         else setDone({ confirmar: r.needsConfirmation });
       }}
     >
@@ -224,7 +241,10 @@ function SignUpForm() {
           type="email"
           autoComplete="email"
           value={f.email}
-          onChange={(e) => setF({ ...f, email: e.target.value })}
+          onChange={(e) => {
+            setF({ ...f, email: e.target.value });
+            setExists(false);
+          }}
           className={input}
         />
       </label>
@@ -288,6 +308,35 @@ function SignUpForm() {
           {msg}
         </p>
       )}
+      {exists && (
+        <div
+          role="alert"
+          className="rounded-xl border border-area-hum/50 bg-area-hum/10 p-3 text-sm"
+        >
+          <p className="font-semibold">Já existe uma conta com o e-mail {f.email.trim()}.</p>
+          <p className="mt-1 text-xs">
+            Nenhuma conta nova foi criada e nenhum e-mail foi enviado. Entre com a sua senha ou, se
+            não lembrar, peça uma nova. Se você criou a conta com o Google, use "Continuar com o
+            Google", lá em cima.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-primary-foreground"
+              onClick={() => onExisting(f.email.trim(), "entrar")}
+            >
+              Entrar
+            </button>
+            <button
+              type="button"
+              className="rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
+              onClick={() => onExisting(f.email.trim(), "senha")}
+            >
+              Esqueci minha senha
+            </button>
+          </div>
+        </div>
+      )}
       <button
         disabled={busy}
         className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60"
@@ -302,8 +351,8 @@ function SignUpForm() {
   );
 }
 
-function ResetForm() {
-  const [email, setEmail] = useState("");
+function ResetForm({ initialEmail }: { initialEmail: string }) {
+  const [email, setEmail] = useState(initialEmail);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   return (
     <form
