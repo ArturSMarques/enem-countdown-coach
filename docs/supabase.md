@@ -47,6 +47,8 @@ Na prática:
 
 ## 3.1 Provedor de e-mail com o Resend (para funcionar com qualquer e-mail)
 
+> **Feito.** O domínio `retaenem.com.br` está verificado no Resend (registros `resend._domainkey`, `send`, `rsend` e `_dmarc` no Registro.br), o Supabase envia por `smtp.resend.com` com o remetente `nao-responda@retaenem.com.br`, e a confirmação de e-mail está ligada. Os passos abaixo ficam como referência.
+
 Com um provedor, os e-mails chegam para qualquer endereço (Gmail, Outlook…), inclusive o link dos responsáveis. O código do app não muda. Os limites do plano grátis do Resend mudam com o tempo: confiram no site.
 
 **No Resend:**
