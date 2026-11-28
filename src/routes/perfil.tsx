@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AreaPentagon } from "@/components/AreaPentagon";
 import { Avatar, AvatarPicker } from "@/components/Avatar";
+import { ReminderSettings } from "@/components/ReminderSettings";
 import { RoleLinks, StudentClasses } from "@/components/school-bits";
 import { Chip, Loading, PageHeader } from "@/components/ui-bits";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
@@ -143,6 +144,7 @@ function ProfilePage() {
         </section>
 
         {profile && <StudentClasses />}
+        {profile && <ReminderSettings />}
         {profile && <AccountSettings />}
         {!profile && (
           <Link to="/onboarding" className="block text-center text-sm font-semibold text-primary">

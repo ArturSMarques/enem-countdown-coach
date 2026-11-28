@@ -87,3 +87,10 @@
 - [x] Terms version 5; revoking authorization also removes the student from classes and deletes the summary.
 - [ ] Team runs 0004_professores.sql and sets the first admin (docs/supabase.md, 5.3).
 - [ ] Optional later: ranking by class; export class summary.
+
+# Feedback and reminders (phase 14)
+- [x] "Reportar erro" on every question (after the answer) and "Dar sugestão" on every screen; open to everyone with server-side limits; team list at /admin → Feedback.
+- [x] E-mail reminders: student picks time and days in Perfil; daily plan in the message; skipped when the day is done; one-click stop link; test e-mail; sent by pg_cron + pg_net + Resend (key in Vault).
+- [x] Terms version 6.
+- [ ] Team runs 0005, saves the Resend key in Vault as `resend_lembretes` and runs supabase/lembretes-agendar.sql (docs/supabase.md, 5.4).
+- [ ] AI essay correction: postponed (decision 6: provider, budget, parental consent).

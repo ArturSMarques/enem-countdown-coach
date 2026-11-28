@@ -44,8 +44,9 @@ function GuardianPage() {
             passa a ficar guardado no servidor, ligado a um apelido, e ele passa a participar do
             ranking, em que outros alunos veem só o apelido, o avatar e os pontos. Ele também pode
             entrar numa turma pelo código do professor: o professor vê só um resumo do estudo (dias
-            estudados, questões, acerto, desempenho por área e tópicos com erros), nunca o e-mail. O
-            app não pede nome, telefone nem escola.
+            estudados, questões, acerto, desempenho por área e tópicos com erros), nunca o e-mail.
+            Se quiser, ele também pode ligar lembretes de estudo por e-mail. O app não pede nome,
+            telefone nem escola.
           </p>
           <p className="mt-2 text-muted-foreground">
             Você pode retirar a autorização quando quiser, por esta mesma página: o progresso, as

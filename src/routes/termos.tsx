@@ -69,6 +69,12 @@ function Terms() {
           pode tirar do ranking quem trapacear. Você pode escolher não aparecer no ranking. O
           ranking é só um incentivo: não vale nota nem prêmio.
         </LegalSection>
+        <LegalSection title="Mensagens e lembretes">
+          Os botões "Reportar erro" e "Dar sugestão" servem para avisar a equipe sobre problemas e
+          ideias; use com respeito e sem dados pessoais. Mensagens ofensivas ou em massa podem ser
+          apagadas. Os lembretes por e-mail são opcionais e podem ser desligados a qualquer momento,
+          pelo link do e-mail ou pelo Perfil.
+        </LegalSection>
         <LegalSection title="Turmas, professores e curadoria (só com conta)">
           Ao entrar numa turma, você concorda que o professor dela veja o resumo do seu estudo
           descrito na Política de Privacidade; você pode sair quando quiser. Professores, curadores

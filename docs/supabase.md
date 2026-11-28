@@ -181,9 +181,31 @@ As regras (3 s, 24 h, 30 por minuto, 600 pontos por hora, 2.000 por dia) estão 
 
 No Table Editor: `papeis` (quem tem qual papel e quem concedeu), `turmas` e `turma_alunos`, `resumos` (o resumo que o aluno envia) e `aulas` (com quem aprovou e quando).
 
+## 5.4 Feedback e lembretes por e-mail (fase 14)
+
+**Feedback** ("Reportar erro" e "Dar sugestão"):
+1. No **SQL Editor**, rodem `supabase/migrations/0005_feedback_lembretes.sql`.
+2. As mensagens aparecem para os administradores em **/admin → Feedback**. Lá dá para marcar como resolvida e escrever uma nota.
+
+**Lembretes** (o aluno liga no Perfil, escolhe horário e dias):
+1. No Resend, criem uma **segunda chave** em **API Keys → Create API Key**, com o nome `lembretes`, a permissão **Sending access** e o domínio `retaenem.com.br`. Usem uma chave separada da do SMTP: assim dá para trocar uma sem mexer na outra.
+2. Guardem essa chave no **Vault** do Supabase (o cofre de segredos), com o nome exato `resend_lembretes`.
+   - Pela tela: procurem **Vault** no menu do projeto (fica em *Integrations → Vault*), cliquem em **Add new secret**, ponham o nome `resend_lembretes` e colem a chave.
+   - Se não acharem a tela, no SQL Editor rodem `select vault.create_secret('COLE_A_CHAVE_AQUI', 'resend_lembretes');` e depois **apaguem essa consulta** da lista de consultas salvas.
+   - A chave nunca vai para o código, o GitHub ou o chat.
+3. No SQL Editor, rodem `supabase/lembretes-agendar.sql`. Ele liga as extensões `pg_cron` e `pg_net` e agenda o envio a cada 15 minutos.
+4. Testem: no site, em **Perfil → Lembretes por e-mail**, liguem, cliquem em **Salvar** e depois em **Enviar um teste agora**.
+
+Como funciona:
+- O lembrete sai uma vez por dia, no horário escolhido (06:00 a 22:45, horário de Brasília), só nos dias marcados, e **não sai se o plano do dia já estiver concluído**.
+- Cada rodada envia no máximo 50 lembretes. Os limites de envio do plano grátis do Resend mudam com o tempo: confiram no site do Resend se a turma crescer.
+- Todo e-mail tem o link `retaenem.com.br/descadastrar?t=…`, que desliga os lembretes com um clique, sem entrar na conta.
+- Para conferir os envios: `select * from cron.job_run_details order by start_time desc limit 10;` e `select id, status_code, content from net._http_response order by id desc limit 10;`. Para parar tudo: `select cron.unschedule('reta-enem-lembretes');`.
+
 ## 6. Conferir
 
 - `bun run test` cobre, sem internet: as regras do cadastro, a junção do progresso do aparelho com o da conta, os avatares e as conquistas.
 - As regras de acesso do SQL foram testadas num PostgreSQL local que imita o Supabase, em 19 cenários: quem vê o quê, autorização, revogação e exclusão.
+- A fase 14 (0005) foi testada do mesmo jeito, em 44 cenários: feedback com e sem conta (limites por hora, tamanho, tipos), só o admin lê e resolve; lembretes só para quem salva o progresso, horário e dias válidos, teste limitado a 1 a cada 10 minutos, envio pelo Resend com a chave do Vault, uma vez por dia, sem envio quando o plano do dia já foi concluído, link de parar sem conta, e apagamento ao revogar ou excluir a conta.
 - A fase 13 (0004) foi testada do mesmo jeito, em 67 cenários: papéis só pelo admin e só para adultos, admin não tira o próprio papel, turma exige nome público, código válido, menor sem autorização não entra, professor de outra turma e aluno comum não veem resumos, revogação tira das turmas e apaga o resumo, curadoria (aprovar exige nome, uma recomendada por tópico, ordem, recusar some para os alunos) e visitantes leem só as aulas aprovadas.
 - O ranking (0003) foi testado do mesmo jeito, em 42 cenários: pontos calculados pelo servidor, 0 ponto para resposta rápida, sem tempo, repetida ou acima dos limites, lote grande recusado, menor sem autorização bloqueado, gabarito e suspeitas fechados, conta sinalizada e quem escolheu não aparecer fora do ranking, semana/mês/geral e apagamento ao revogar ou excluir a conta.
