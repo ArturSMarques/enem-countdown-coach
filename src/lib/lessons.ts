@@ -4,6 +4,10 @@ import { normalizeYouTubeURL } from "./youtube";
  * Aulas específicas escolhidas pelo professor, por tópico e por nível (seção 10.2). Elas se somam
  * aos links de busca e de canal, que continuam.
  *
+ * Desde a fase 13 as aulas são escolhidas no painel /curadoria e ficam no Supabase (tabela aulas;
+ * o app lê as aprovadas por src/lib/lessons-store.ts). Esta lista continua valendo como reserva
+ * embutida no app: o que estiver aqui aparece mesmo sem servidor.
+ *
  * REGRA DE OURO: nunca invente um ID de vídeo. Um ID só entra aqui quando vier de uma busca real na
  * YouTube Data API (`bun run aulas:candidatas`, docs/aulas-candidatas.md) ou de um link colado pelo
  * professor. Título e canal são os do próprio YouTube (crédito obrigatório). A escolha final é do
@@ -52,6 +56,8 @@ export type Lesson = {
   selecionadaEm: string;
   /** A aula recomendada do tópico (no máximo uma por tópico). */
   recomendada?: boolean;
+  /** Posição escolhida pelo curador dentro do tópico (aulas vindas do painel de curadoria). */
+  ordem?: number;
 };
 
 export const LESSONS: Lesson[] = [];
@@ -66,14 +72,15 @@ export const lessonURL = (l: Pick<Lesson, "videoId">) =>
 export const isVideoId = (id: string) =>
   /^[A-Za-z0-9_-]{11}$/.test(id) && normalizeYouTubeURL(lessonURL({ videoId: id }))?.videoId === id;
 
-/** Lessons of a topic, recommended first, then by level. */
+/** Lessons of a topic, recommended first, then by level, then in the curator's order. */
 export function lessonsOf(topicId: string, list: Lesson[] = LESSONS): Lesson[] {
   return list
     .filter((l) => l.topicId === topicId)
     .sort(
       (a, b) =>
         Number(Boolean(b.recomendada)) - Number(Boolean(a.recomendada)) ||
-        LESSON_LEVELS.indexOf(a.nivel) - LESSON_LEVELS.indexOf(b.nivel),
+        LESSON_LEVELS.indexOf(a.nivel) - LESSON_LEVELS.indexOf(b.nivel) ||
+        (a.ordem ?? 0) - (b.ordem ?? 0),
     );
 }
 

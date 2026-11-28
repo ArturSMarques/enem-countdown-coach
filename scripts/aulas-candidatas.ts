@@ -14,6 +14,7 @@ import { TOPICS } from "../src/lib/data";
 import { incidenceTotal } from "../src/lib/incidence";
 import {
   candidatesMarkdown,
+  candidatesSQL,
   filterCandidates,
   isoDurationSeconds,
   type Candidate,
@@ -99,9 +100,14 @@ const parts = [
   "**Para o professor:** assista e marque as escolhidas, com o nível. Critérios: didática e correção, alinhamento ao Enem, qualidade de áudio e imagem, material atual e canal reconhecido. Métrica (visualizações) só ajuda a achar candidatas; não decide qual é a melhor.",
   "",
 ];
+const found: { topicId: string; list: Candidate[] }[] = [];
 for (const t of topics) {
   process.stdout.write(`${t.id}… `);
-  parts.push(candidatesMarkdown(t, await candidatesFor(t.name)));
+  const list = await candidatesFor(t.name);
+  found.push({ topicId: t.id, list });
+  parts.push(candidatesMarkdown(t, list));
 }
 writeFileSync(new URL("../docs/aulas-candidatas.md", import.meta.url), parts.join("\n"));
-console.log(`\ndocs/aulas-candidatas.md: ${topics.length} tópicos`);
+// Para importar no painel /curadoria (fase 13): rode este arquivo no SQL Editor do Supabase.
+writeFileSync(new URL("../supabase/aulas-candidatas.sql", import.meta.url), candidatesSQL(found));
+console.log(`\ndocs/aulas-candidatas.md e supabase/aulas-candidatas.sql: ${topics.length} tópicos`);

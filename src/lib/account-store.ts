@@ -6,6 +6,7 @@ import { mergeStates } from "./merge-state";
 import { todayISO } from "./planner";
 import type { Period } from "./ranking-config";
 import { answerBatches, parseRanking, type RankingRow } from "./ranking";
+import { studySummary } from "./study-summary";
 import {
   currentState,
   migrate,
@@ -35,6 +36,9 @@ export type AccountState = {
   lastSync: number | null;
   /** Points the server gave to the last answers sent to the ranking. */
   lastPoints: { pontos: number; at: number } | null;
+  /** Roles given by an administrator (phase 13) and the name students see. */
+  roles: ("admin" | "professor" | "curador")[];
+  publicName: string | null;
 };
 
 const INITIAL: AccountState = {
@@ -44,6 +48,8 @@ const INITIAL: AccountState = {
   sync: "idle",
   lastSync: null,
   lastPoints: null,
+  roles: [],
+  publicName: null,
 };
 const SERVER: AccountState = { ...INITIAL, status: "off" };
 let acc = INITIAL;
@@ -87,7 +93,14 @@ async function handleSession(sb: SupabaseClient, session: Session | null) {
   if (!session) {
     stopSaving?.();
     stopSaving = null;
-    set({ status: "signed-out", session: null, profile: null, sync: "idle" });
+    set({
+      status: "signed-out",
+      session: null,
+      profile: null,
+      sync: "idle",
+      roles: [],
+      publicName: null,
+    });
     return;
   }
   set({ session });
@@ -101,7 +114,27 @@ async function handleSession(sb: SupabaseClient, session: Session | null) {
     return;
   }
   set({ status: "student", profile: data as Profile });
+  void refreshRoles();
   await syncNow();
+}
+
+/**
+ * Roles and public name (supabase/migrations/0004_professores.sql). Without that SQL, or offline,
+ * the account simply has no roles.
+ */
+export async function refreshRoles(): Promise<void> {
+  const sb = supabase();
+  if (!sb || !acc.session) return;
+  const { data, error } = await sb.rpc("meus_papeis");
+  const row = Array.isArray(data)
+    ? (data[0] as { papeis?: unknown; nome_publico?: unknown } | undefined)
+    : undefined;
+  if (error || !row) return;
+  const roles = (Array.isArray(row.papeis) ? row.papeis : []).filter(
+    (r): r is AccountState["roles"][number] =>
+      r === "admin" || r === "professor" || r === "curador",
+  );
+  set({ roles, publicName: typeof row.nome_publico === "string" ? row.nome_publico : null });
 }
 
 /** Joins this device's progress with the account's and saves the result in both places. */
@@ -154,6 +187,23 @@ async function upload(state: State) {
     atualizado_em: new Date().toISOString(),
   });
   set(error ? { sync: "error" } : { sync: "saved", lastSync: Date.now() });
+  if (!error) void uploadSummary(state);
+}
+
+/**
+ * The study summary that the teacher of the student's classes sees (phase 13). Computed here, on
+ * the student's device, from the progress that is already saved in the account. A failure (SQL 0004
+ * not applied yet, or offline) is ignored: the progress itself was saved.
+ */
+async function uploadSummary(state: State) {
+  const sb = supabase();
+  const { session, profile } = acc;
+  if (!sb || !session || !canSync(profile)) return;
+  await sb.from("resumos").upsert({
+    user_id: session.user.id,
+    resumo: studySummary(state, todayISO()),
+    atualizado_em: new Date().toISOString(),
+  });
 }
 
 /**

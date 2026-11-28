@@ -69,6 +69,13 @@ function Terms() {
           pode tirar do ranking quem trapacear. Você pode escolher não aparecer no ranking. O
           ranking é só um incentivo: não vale nota nem prêmio.
         </LegalSection>
+        <LegalSection title="Turmas, professores e curadoria (só com conta)">
+          Ao entrar numa turma, você concorda que o professor dela veja o resumo do seu estudo
+          descrito na Política de Privacidade; você pode sair quando quiser. Professores, curadores
+          e administradores recebem o papel da equipe do Reta Enem e se comprometem a usar os
+          painéis só para fins educativos, sem copiar ou divulgar dados dos alunos e sem expor
+          ninguém. O papel pode ser retirado a qualquer momento.
+        </LegalSection>
         <LegalSection title="Seus dados">
           Sem conta, o seu progresso fica salvo só neste aparelho; com conta, uma cópia fica no
           servidor. Veja os detalhes na{" "}

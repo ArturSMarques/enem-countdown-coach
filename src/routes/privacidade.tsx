@@ -1,3 +1,4 @@
+import { TEACHER_NEVER_SEES, TEACHER_SEES } from "@/lib/school";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
@@ -84,6 +85,28 @@ function Privacy() {
             responsável; se a autorização for retirada, as respostas do ranking são apagadas.
           </p>
         </LegalSection>
+        <LegalSection title="Turmas e professores (só com conta)">
+          <p>
+            Se você entrar numa turma pelo código que o professor passar, o app mostra antes quem é
+            o professor e o que ele vai ver. Ele vê só um resumo do seu estudo:
+          </p>
+          <ul className="list-disc pl-5">
+            {TEACHER_SEES.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+          <p>
+            {TEACHER_NEVER_SEES} Esse resumo é calculado no seu aparelho, a partir do progresso que
+            já fica salvo na conta, e guardado no servidor para o professor da turma consultar. Você
+            pode sair da turma quando quiser, pelo Perfil; o professor também pode tirar alunos da
+            turma. Menores de idade só entram numa turma depois da autorização do responsável.
+          </p>
+          <p>
+            Professores e curadores de aulas recebem esse papel do administrador do Reta Enem. O
+            nome que eles escolhem (por exemplo, "Prof. Ana") aparece para os alunos: na turma e no
+            selo "Selecionada por" das aulas que aprovarem.
+          </p>
+        </LegalSection>
         <LegalSection title="Entrar com o Google (opcional)">
           <p>
             Se você escolher "Continuar com o Google", o Google informa ao serviço de login o seu
@@ -96,7 +119,8 @@ function Privacy() {
         <LegalSection title="Para que servem">
           <p>
             Só para o app funcionar: montar o seu plano, escolher questões, calcular o seu nível,
-            mostrar o seu desempenho e, com conta, montar o ranking.
+            mostrar o seu desempenho e, com conta, montar o ranking e o resumo que o professor da
+            sua turma vê.
           </p>
         </LegalSection>
         <LegalSection title="Uso sem internet">
@@ -146,9 +170,10 @@ function Privacy() {
           <p>
             Muitos usuários são menores de idade, e os dados deles têm proteção especial. Quem tem
             menos de 18 anos informa o e-mail de um responsável, que recebe um link para autorizar.
-            Até a autorização, o progresso fica só no aparelho e o estudante não aparece no ranking.
-            O responsável pode retirar a autorização quando quiser, e então o progresso e as
-            respostas do ranking salvos no servidor são apagados.
+            Até a autorização, o progresso fica só no aparelho, e o estudante não aparece no ranking
+            nem entra em turmas. O responsável pode retirar a autorização quando quiser, e então o
+            progresso, as respostas do ranking e o resumo de estudo salvos no servidor são apagados,
+            e o estudante sai das turmas.
           </p>
         </LegalSection>
         <LegalSection title="Mudanças">

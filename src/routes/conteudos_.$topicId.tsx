@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LessonItem } from "@/components/LessonList";
 import { suggestedLesson } from "@/lib/lessons";
+import { useLessons } from "@/lib/lessons-store";
 import { ArrowLeft, BookOpenCheck, PlayCircle } from "lucide-react";
 import { MasteryDetail } from "@/components/MasteryBadge";
 import { QuestionCard } from "@/components/QuestionCard";
@@ -44,6 +45,7 @@ const QUICK_TEST = 3;
 function TopicPage() {
   const { topicId } = Route.useParams();
   const { state, ready } = useAppState();
+  const lessons = useLessons();
   // Answers given in this visit's review (a review can repeat questions answered before).
   const [reviewChoices, setReviewChoices] = useState<Record<string, number>>({});
   if (!ready) return <Loading />;
@@ -154,11 +156,11 @@ function TopicPage() {
         </p>
       )}
 
-      {suggestedLesson(topicId) && (
+      {suggestedLesson(topicId, lessons) && (
         <section className="mt-6 card-soft p-4 text-sm">
           <h2 className="text-base font-bold">Aula recomendada</h2>
           <div className="mt-2">
-            <LessonItem lesson={suggestedLesson(topicId)!} />
+            <LessonItem lesson={suggestedLesson(topicId, lessons)!} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
             Assistir ajuda a entender, mas o seu nível no tópico vem das questões que você responde.

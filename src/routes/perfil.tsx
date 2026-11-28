@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AreaPentagon } from "@/components/AreaPentagon";
 import { Avatar, AvatarPicker } from "@/components/Avatar";
+import { RoleLinks, StudentClasses } from "@/components/school-bits";
 import { Chip, Loading, PageHeader } from "@/components/ui-bits";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { canSync, completeProfileProblem, NICKNAME_RULE, PASSWORD_MIN } from "@/lib/account";
@@ -77,6 +78,7 @@ function ProfilePage() {
         </section>
 
         <AccountCallout />
+        <RoleLinks />
 
         <section className="card-soft p-4" aria-labelledby="resumo">
           <h2 id="resumo" className="text-base font-bold">
@@ -140,6 +142,7 @@ function ProfilePage() {
           </ul>
         </section>
 
+        {profile && <StudentClasses />}
         {profile && <AccountSettings />}
         {!profile && (
           <Link to="/onboarding" className="block text-center text-sm font-semibold text-primary">
