@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import confetti from "canvas-confetti";
-import { Flame, Moon, Settings2, Sun, Sunrise, Sunset } from "lucide-react";
+import { Flame, LogIn, Moon, Settings2, Sun, Sunrise, Sunset } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Avatar } from "@/components/Avatar";
 import { BlockCard } from "@/components/BlockCard";
@@ -57,9 +57,56 @@ export const Route = createFileRoute("/")({
   component: Today,
 });
 
+/**
+ * Account entry in the header, easy to find: "Entrar" when signed out, the avatar with the nickname
+ * when signed in, "Completar cadastro" after a first Google login. Without accounts on the site,
+ * the avatar keeps leading to the device profile.
+ */
+function AccountButton() {
+  const account = useAccount();
+  const pill = "flex h-9 items-center gap-1.5 rounded-full text-sm font-bold transition-colors";
+  if (account.status === "signed-out")
+    return (
+      <Link
+        to="/entrar"
+        className={`${pill} bg-primary px-3.5 text-primary-foreground hover:bg-primary/90`}
+      >
+        <LogIn className="h-4 w-4" aria-hidden />
+        Entrar
+      </Link>
+    );
+  if (account.status === "no-profile")
+    return (
+      <Link
+        to="/perfil"
+        className={`${pill} border border-primary/40 bg-primary/10 px-3 text-primary hover:bg-primary/15`}
+      >
+        Completar cadastro
+      </Link>
+    );
+  if (account.status === "student" && account.profile)
+    return (
+      <Link
+        to="/perfil"
+        aria-label={`Perfil de ${account.profile.apelido}`}
+        className={`${pill} border bg-card py-0.5 pl-0.5 pr-3 hover:bg-muted`}
+      >
+        <Avatar id={account.profile.avatar} size={32} />
+        <span className="max-w-[4.5rem] truncate min-[380px]:max-w-[7.5rem]">
+          {account.profile.apelido}
+        </span>
+      </Link>
+    );
+  // Accounts off (everything on this device) or still loading: the device profile.
+  return (
+    <Link to="/perfil" aria-label="Perfil" className="rounded-full p-1 hover:bg-muted">
+      <Avatar id={undefined} size={32} label="Perfil" />
+    </Link>
+  );
+}
+
 function Today() {
   const { state, ready } = useAppState();
-  const account = useAccount();
   const nav = useNavigate();
   const today = todayISO();
   const blocks = state.plan[today] ?? [];
@@ -96,11 +143,11 @@ function Today() {
 
   return (
     <div className="px-5 pt-6">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold capitalize text-muted-foreground">
+      <div className="flex items-center justify-between gap-2">
+        <p className="min-w-0 text-sm font-semibold text-muted-foreground first-letter:uppercase">
           {fmtDay(today, { weekday: "long", day: "numeric", month: "long" })}
         </p>
-        <div className="flex gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             aria-label="Alternar tema"
             onClick={() => setTheme(dark ? "light" : "dark")}
@@ -108,13 +155,7 @@ function Today() {
           >
             {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
-          <Link
-            to="/perfil"
-            aria-label={account.profile ? `Perfil de ${account.profile.apelido}` : "Perfil"}
-            className="rounded-full p-1 hover:bg-muted"
-          >
-            <Avatar id={account.profile?.avatar} size={32} label="Perfil" />
-          </Link>
+          <AccountButton />
           <Link
             to="/onboarding"
             aria-label="Ajustes"
