@@ -1,3 +1,4 @@
+import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { Link } from "@tanstack/react-router";
 import { Check, PlayCircle, X } from "lucide-react";
 import { useRef } from "react";
@@ -238,6 +239,11 @@ export function QuestionCard({
             </div>
           )}
         </>
+      )}
+      {revealed && (
+        <div className="mt-3 border-t pt-2">
+          <FeedbackDialog questionId={question.id} />
+        </div>
       )}
     </article>
   );

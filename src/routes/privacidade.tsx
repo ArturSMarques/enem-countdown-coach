@@ -64,8 +64,9 @@ function Privacy() {
             idade, isso só acontece depois da autorização do responsável.
           </p>
           <p>
-            O banco de dados, o login e os e-mails da conta (confirmação, autorização e nova senha)
-            são do Supabase, o fornecedor contratado para isso. Regras de acesso no próprio banco
+            O banco de dados e o login são do Supabase, o fornecedor contratado para isso. Os
+            e-mails (confirmação, autorização, nova senha e lembretes) saem pelo Resend, um serviço
+            de envio de e-mails, com o remetente retaenem.com.br. Regras de acesso no próprio banco
             garantem que cada pessoa só veja os próprios dados.
           </p>
         </LegalSection>
@@ -83,6 +84,25 @@ function Privacy() {
             aparecem. Você pode escolher não aparecer no ranking quando quiser, na própria página do
             ranking. Menores de idade só enviam respostas e aparecem depois da autorização do
             responsável; se a autorização for retirada, as respostas do ranking são apagadas.
+          </p>
+        </LegalSection>
+        <LegalSection title="Mensagens para a equipe">
+          <p>
+            Pelos botões "Reportar erro nesta questão" e "Dar sugestão ou reportar erro", qualquer
+            pessoa pode mandar uma mensagem curta. Guardamos o tipo, o texto, a tela (e a questão,
+            quando houver) e a data. Sem conta, nada identifica quem enviou. Com conta, a mensagem
+            fica ligada a ela para a equipe entender o contexto; se você excluir a conta, a mensagem
+            fica sem essa ligação. Só a equipe do Reta Enem lê as mensagens. Não escreva dados
+            pessoais nelas.
+          </p>
+        </LegalSection>
+        <LegalSection title="Lembretes por e-mail (opcional, só com conta)">
+          <p>
+            Se você ligar os lembretes no Perfil, guardamos o horário, os dias escolhidos e a data
+            do último envio. O lembrete vai para o e-mail da conta, pelo Resend, com o plano do dia
+            e quantos dias faltam para o ENEM. Todo e-mail tem um link para parar, que funciona sem
+            entrar na conta; também dá para desligar no Perfil. Menores de idade só recebem
+            lembretes depois da autorização do responsável.
           </p>
         </LegalSection>
         <LegalSection title="Turmas e professores (só com conta)">

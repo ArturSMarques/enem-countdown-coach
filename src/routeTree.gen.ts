@@ -16,6 +16,7 @@ import { Route as ConteudosRouteImport } from './routes/conteudos'
 import { Route as CreditosRouteImport } from './routes/creditos'
 import { Route as CronogramaRouteImport } from './routes/cronograma'
 import { Route as CuradoriaRouteImport } from './routes/curadoria'
+import { Route as DescadastrarRouteImport } from './routes/descadastrar'
 import { Route as DesempenhoRouteImport } from './routes/desempenho'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as NovaSenhaRouteImport } from './routes/nova-senha'
@@ -63,6 +64,11 @@ const CronogramaRoute = CronogramaRouteImport.update({
 const CuradoriaRoute = CuradoriaRouteImport.update({
   id: '/curadoria',
   path: '/curadoria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescadastrarRoute = DescadastrarRouteImport.update({
+  id: '/descadastrar',
+  path: '/descadastrar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesempenhoRoute = DesempenhoRouteImport.update({
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/creditos': typeof CreditosRoute
   '/cronograma': typeof CronogramaRoute
   '/curadoria': typeof CuradoriaRoute
+  '/descadastrar': typeof DescadastrarRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
   '/nova-senha': typeof NovaSenhaRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/creditos': typeof CreditosRoute
   '/cronograma': typeof CronogramaRoute
   '/curadoria': typeof CuradoriaRoute
+  '/descadastrar': typeof DescadastrarRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
   '/nova-senha': typeof NovaSenhaRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/creditos': typeof CreditosRoute
   '/cronograma': typeof CronogramaRoute
   '/curadoria': typeof CuradoriaRoute
+  '/descadastrar': typeof DescadastrarRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
   '/nova-senha': typeof NovaSenhaRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/cronograma'
     | '/curadoria'
+    | '/descadastrar'
     | '/desempenho'
     | '/entrar'
     | '/nova-senha'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/cronograma'
     | '/curadoria'
+    | '/descadastrar'
     | '/desempenho'
     | '/entrar'
     | '/nova-senha'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/cronograma'
     | '/curadoria'
+    | '/descadastrar'
     | '/desempenho'
     | '/entrar'
     | '/nova-senha'
@@ -275,6 +287,7 @@ export interface RootRouteChildren {
   CreditosRoute: typeof CreditosRoute
   CronogramaRoute: typeof CronogramaRoute
   CuradoriaRoute: typeof CuradoriaRoute
+  DescadastrarRoute: typeof DescadastrarRoute
   DesempenhoRoute: typeof DesempenhoRoute
   EntrarRoute: typeof EntrarRoute
   NovaSenhaRoute: typeof NovaSenhaRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/curadoria'
       fullPath: '/curadoria'
       preLoaderRoute: typeof CuradoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descadastrar': {
+      id: '/descadastrar'
+      path: '/descadastrar'
+      fullPath: '/descadastrar'
+      preLoaderRoute: typeof DescadastrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/desempenho': {
@@ -443,6 +463,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditosRoute: CreditosRoute,
   CronogramaRoute: CronogramaRoute,
   CuradoriaRoute: CuradoriaRoute,
+  DescadastrarRoute: DescadastrarRoute,
   DesempenhoRoute: DesempenhoRoute,
   EntrarRoute: EntrarRoute,
   NovaSenhaRoute: NovaSenhaRoute,

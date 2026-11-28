@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/Avatar";
 import {
@@ -8,7 +8,10 @@ import {
   primaryBtnClass,
   RoleGate,
 } from "@/components/school-bits";
-import { Loading, PageHeader } from "@/components/ui-bits";
+import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { TOPIC_BY_ID } from "@/lib/data";
+import { adminFeedback, FEEDBACK_LABEL, resolveFeedback, type FeedbackRow } from "@/lib/feedback";
+import { QUESTION_BY_ID } from "@/lib/questions";
 import { useAccount } from "@/lib/account-store";
 import { adminSearch, adminSetRole, ROLE_LABEL, ROLES, type AdminRow } from "@/lib/school";
 
@@ -16,22 +19,143 @@ export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "Administração — Reta Final ENEM" },
-      { name: "description", content: "Conceder e retirar os papéis de professor e curador." },
+      { name: "description", content: "Papéis de professor e curador, e mensagens dos alunos." },
     ],
   }),
   component: AdminPage,
 });
 
 function AdminPage() {
+  const [tab, setTab] = useState<"papeis" | "feedback">("papeis");
   return (
     <div>
-      <PageHeader title="Administração" subtitle="Papéis de professor, curador e administrador" />
+      <PageHeader title="Administração" subtitle="Papéis e mensagens dos alunos" />
       <div className="space-y-4 px-5 pb-10">
         <RoleGate role="admin">
-          <Roles />
+          <div className="flex gap-2">
+            <Chip active={tab === "papeis"} onClick={() => setTab("papeis")}>
+              Papéis
+            </Chip>
+            <Chip active={tab === "feedback"} onClick={() => setTab("feedback")}>
+              Feedback
+            </Chip>
+          </div>
+          {tab === "papeis" ? <Roles /> : <FeedbackList />}
         </RoleGate>
       </div>
     </div>
+  );
+}
+
+/** "Reportar erro" and "Dar sugestão" messages, for the team to review and mark as solved. */
+function FeedbackList() {
+  const [solved, setSolved] = useState(false);
+  const [rows, setRows] = useState<FeedbackRow[] | null>(null);
+  const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
+  const [notes, setNotes] = useState<Record<number, string>>({});
+
+  const load = async (s: boolean) => {
+    setRows(null);
+    const r = await adminFeedback(s);
+    if (r.error) setMsg({ text: r.error, ok: false });
+    setRows(r.rows);
+  };
+  useEffect(() => {
+    void load(solved);
+  }, [solved]);
+
+  const mark = async (row: FeedbackRow, resolved: boolean) => {
+    const error = await resolveFeedback(row.id, resolved, notes[row.id] ?? row.nota ?? "");
+    setMsg(
+      error
+        ? { text: error, ok: false }
+        : { text: resolved ? "Marcado como resolvido." : "Reaberto.", ok: true },
+    );
+    await load(solved);
+  };
+
+  return (
+    <section className="card-soft p-4 text-sm" aria-labelledby="feedback-titulo">
+      <h2 id="feedback-titulo" className="text-base font-bold">
+        Mensagens dos alunos
+      </h2>
+      <div className="mt-2 flex gap-2">
+        <Chip active={!solved} onClick={() => setSolved(false)}>
+          Abertas
+        </Chip>
+        <Chip active={solved} onClick={() => setSolved(true)}>
+          Resolvidas
+        </Chip>
+      </div>
+      <Feedback msg={msg} />
+      {rows === null ? (
+        <Loading />
+      ) : rows.length === 0 ? (
+        <p className="mt-3 text-xs text-muted-foreground">
+          {solved ? "Nenhuma mensagem resolvida ainda." : "Nenhuma mensagem aberta. 🎉"}
+        </p>
+      ) : (
+        <ul className="mt-3 divide-y">
+          {rows.map((row) => {
+            const q = row.questao ? QUESTION_BY_ID[row.questao] : undefined;
+            const topic = q ? TOPIC_BY_ID[q.topicId] : undefined;
+            return (
+              <li key={row.id} className="space-y-1.5 py-3">
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-bold text-foreground">{FEEDBACK_LABEL[row.tipo]}</span> ·{" "}
+                  {new Date(row.criado_em).toLocaleString("pt-BR", {
+                    day: "numeric",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}{" "}
+                  · {row.apelido ?? "sem conta"}
+                  {row.pagina ? ` · tela ${row.pagina}` : ""}
+                </p>
+                {row.questao && (
+                  <p className="text-xs">
+                    Questão <span className="font-mono">{row.questao}</span>
+                    {topic && (
+                      <>
+                        {" · "}
+                        <Link
+                          to="/conteudos/$topicId"
+                          params={{ topicId: topic.id }}
+                          className="font-semibold text-primary"
+                        >
+                          {topic.name}
+                        </Link>
+                      </>
+                    )}
+                    {q && (
+                      <span className="block text-muted-foreground">“{q.text.slice(0, 140)}”</span>
+                    )}
+                  </p>
+                )}
+                <p className="whitespace-pre-wrap rounded-lg bg-muted p-2">{row.texto}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    className={`${fieldClass} mt-0 min-w-0 flex-1`}
+                    placeholder="Nota da equipe (opcional)"
+                    maxLength={500}
+                    value={notes[row.id] ?? row.nota ?? ""}
+                    onChange={(e) => setNotes({ ...notes, [row.id]: e.target.value })}
+                    aria-label="Nota da equipe"
+                  />
+                  <button
+                    type="button"
+                    className={row.resolvido ? btnClass : primaryBtnClass}
+                    onClick={() => void mark(row, !row.resolvido)}
+                  >
+                    {row.resolvido ? "Reabrir" : "Resolvido"}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
 

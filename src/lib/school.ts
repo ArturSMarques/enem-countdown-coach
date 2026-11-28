@@ -40,7 +40,7 @@ export function rpcErrorText(error: Pick<PostgrestError, "code" | "message"> | n
   if (!error) return null;
   if (error.code === "P0001" && error.message) return error.message;
   if (error.code === "PGRST202" || error.message?.includes("Could not find the function"))
-    return "Esta parte ainda não foi ativada no servidor (falta rodar o SQL 0004).";
+    return "Esta parte ainda não foi ativada no servidor (falta rodar o SQL no Supabase).";
   return "Não foi possível concluir agora. Confira a internet e tente de novo.";
 }
 

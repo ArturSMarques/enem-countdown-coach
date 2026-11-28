@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomNav } from "@/components/BottomNav";
+import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { useAppState } from "@/lib/store";
 
 function NotFoundComponent() {
@@ -169,6 +170,9 @@ function RootComponent() {
       <AccountBoot />
       <div className="mx-auto min-h-screen max-w-2xl pb-28">
         <Outlet />
+        <div className="mt-8 flex justify-center px-5">
+          <FeedbackDialog />
+        </div>
       </div>
       <BottomNav />
     </QueryClientProvider>

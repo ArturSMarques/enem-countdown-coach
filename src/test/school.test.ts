@@ -97,7 +97,7 @@ describe("códigos de turma", () => {
     expect(rpcErrorText({ code: "P0001", message: "Código não encontrado." })).toBe(
       "Código não encontrado.",
     );
-    expect(rpcErrorText({ code: "PGRST202", message: "x" })).toMatch(/SQL 0004/);
+    expect(rpcErrorText({ code: "PGRST202", message: "x" })).toMatch(/falta rodar o SQL/);
     expect(rpcErrorText({ code: "42501", message: "permission denied for table x" })).not.toMatch(
       /permission/,
     );
