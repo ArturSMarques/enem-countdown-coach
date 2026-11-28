@@ -1,6 +1,6 @@
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { authErrorText, canSync, type Profile } from "./account";
+import { authErrorText, canSync, isExistingAccount, type Profile } from "./account";
 import { TERMS_VERSION } from "./legal";
 import { mergeStates } from "./merge-state";
 import { todayISO } from "./planner";
@@ -285,7 +285,7 @@ export async function signUp(input: {
   adulto: boolean;
   responsavelEmail: string;
   avatar: string;
-}): Promise<{ error: Result; needsConfirmation: boolean }> {
+}): Promise<{ error: Result; needsConfirmation: boolean; exists?: boolean }> {
   const sb = supabase();
   if (!sb) return { error: off, needsConfirmation: false };
   const { data: free } = await sb.rpc("apelido_disponivel", { p_apelido: input.apelido.trim() });
@@ -306,6 +306,8 @@ export async function signUp(input: {
     },
   });
   if (error) return { error: authErrorText(error.message), needsConfirmation: false };
+  // E-mail already registered: nothing was created or sent (see isExistingAccount).
+  if (isExistingAccount(data.user)) return { error: null, needsConfirmation: false, exists: true };
   if (!input.adulto) await sendGuardianLink(input.responsavelEmail.trim());
   return { error: null, needsConfirmation: !data.session };
 }

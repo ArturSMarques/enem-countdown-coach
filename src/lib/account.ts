@@ -41,6 +41,15 @@ export function completeProfileProblem(
   return signUpProblem({ ...i, email: ownEmail, senha: "x".repeat(PASSWORD_MIN) });
 }
 
+/**
+ * Supabase does not return an error when someone signs up with an e-mail that already has an
+ * account (so strangers cannot find out which e-mails are registered): it answers with a user that
+ * has no identities and sends no e-mail. That is the only sign, so the screen can tell the person.
+ */
+export const isExistingAccount = (
+  user: { identities?: unknown[] | null } | null | undefined,
+): boolean => Boolean(user && Array.isArray(user.identities) && user.identities.length === 0);
+
 /** Profile as stored in the account (see supabase/migrations/0001_contas.sql). */
 export type Profile = {
   id: string;
