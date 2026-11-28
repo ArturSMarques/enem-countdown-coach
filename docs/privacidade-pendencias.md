@@ -13,7 +13,7 @@ Antes de existirem **contas, ranking compartilhado ou IA externa** (seções 11 
 ## Decisões pendentes
 
 - [x] **Consentimento dos responsáveis (decisão 2):** a equipe escolheu cadastro aberto, com o responsável autorizando por um link enviado ao e-mail dele (fase 11). Mesmo assim, vale **validar essa forma com a escola ou o orientador** antes de divulgar.
-- [ ] **Provedor de e-mail:** o envio grátis do Supabase só entrega para e-mails da equipe do projeto e tem limite de 2 por hora. Para menores de fora da equipe receberem a autorização, é preciso configurar um provedor (docs/supabase.md, item 3).
+- [x] **Provedor de e-mail:** Resend configurado como SMTP do Supabase, com o domínio `retaenem.com.br` verificado (DKIM, SPF e DMARC no Registro.br). O e-mail de confirmação chegou a um Gmail de fora da equipe. Falta só conferir o link do responsável e o de nova senha (docs/supabase.md, item 3.1).
 - [ ] **Contato:** hoje aparece "fale com a equipe do projeto pela escola". Antes das contas, é preciso um e-mail ou canal oficial para pedidos de acesso, correção e exclusão.
 - [x] **Servidor de dados e login (decisão 1):** Supabase (fase 11), com regras de acesso por linha.
 
