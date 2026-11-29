@@ -94,3 +94,13 @@
 - [x] Terms version 6.
 - [ ] Team runs 0005, saves the Resend key in Vault as `resend_lembretes` and runs supabase/lembretes-agendar.sql (docs/supabase.md, 5.4).
 - [ ] AI essay correction: postponed (decision 6: provider, budget, parental consent).
+
+# New home: map and interface (v3, phases 15–21: docs/PROMPT-RETA-ENEM-V3-MAPA-E-INTERFACE.md)
+- [x] Phase 15: two visual proposals for the new home (A · Trilha, B · Cartões) in docs/propostas/inicio.html (360/768/1280 px, light and dark, new student, "Recomendado para você", button style, proposed menu).
+- [ ] Team chooses the visual (decision 1) before phase 16.
+- [ ] Phase 16: routes / and /hoje, CountdownCard, new navigation (bottom bar + "Mais", sidebar on desktop).
+- [ ] Phase 17: study map (progress-map.ts).
+- [ ] Phase 18: lessons watched (state version 4).
+- [ ] Phase 19: interface of the other screens (batches A, B, C).
+- [ ] Phase 20: favicon and icons (waiting for the team's file).
+- [ ] Phase 21: accessibility, performance and closing review.
