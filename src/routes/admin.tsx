@@ -14,11 +14,12 @@ import { adminFeedback, FEEDBACK_LABEL, resolveFeedback, type FeedbackRow } from
 import { QUESTION_BY_ID } from "@/lib/questions";
 import { useAccount } from "@/lib/account-store";
 import { adminSearch, adminSetRole, ROLE_LABEL, ROLES, type AdminRow } from "@/lib/school";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Administração — Reta Final ENEM" },
+      { title: pageTitle("Administração") },
       { name: "description", content: "Papéis de professor e curador, e mensagens dos alunos." },
     ],
   }),

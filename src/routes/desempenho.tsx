@@ -16,17 +16,18 @@ import { areaScores, pendingSentence, pendingTopics } from "@/lib/performance";
 import { fmtDay, subjectArea, todayISO, weakSubjects } from "@/lib/planner";
 import { LEVEL_LABEL, LEVELS } from "@/lib/question-types";
 import { addPerf, recalc, removePerf, useAppState } from "@/lib/store";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/desempenho")({
   head: () => ({
     meta: [
-      { title: "Questões e simulados — Reta Final ENEM" },
+      { title: pageTitle("Questões e simulados") },
       {
         name: "description",
         content:
           "Seu desempenho nas cinco áreas do ENEM e o que melhorar em cada tópico, com dicas e atalhos.",
       },
-      { property: "og:title", content: "Desempenho — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Desempenho") },
       {
         property: "og:description",
         content: "Pentágono por área e pendências a melhorar, com dicas para estudar.",

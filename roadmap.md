@@ -97,8 +97,8 @@
 
 # New home: map and interface (v3, phases 15–21: docs/PROMPT-RETA-ENEM-V3-MAPA-E-INTERFACE.md)
 - [x] Phase 15: two visual proposals for the new home (A · Trilha, B · Cartões) in docs/propostas/inicio.html (360/768/1280 px, light and dark, new student, "Recomendado para você", button style, proposed menu).
-- [ ] Team chooses the visual (decision 1) before phase 16.
-- [ ] Phase 16: routes / and /hoje, CountdownCard, new navigation (bottom bar + "Mais", sidebar on desktop).
+- [x] Team chose option B · Cartões, light theme as default, phone + tablet + desktop (decision 1).
+- [x] Phase 16: routes / (Início) and /hoje, shared pieces (CountdownCard, TopBar, TermsNotice, ProgressStrip), navigation from src/lib/nav.ts (floating pill bar + "Mais" on phone/tablet, pill bar at the top on desktop), 3D buttons, light default theme, app name in src/lib/brand.ts.
 - [ ] Phase 17: study map (progress-map.ts).
 - [ ] Phase 18: lessons watched (state version 4).
 - [ ] Phase 19: interface of the other screens (batches A, B, C).

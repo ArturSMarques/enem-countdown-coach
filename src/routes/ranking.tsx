@@ -15,11 +15,12 @@ import { LEAGUES } from "@/lib/league-config";
 import { PERIODS, RANKING_RULES, type Period } from "@/lib/ranking-config";
 import { rankingLeague, type RankingRow } from "@/lib/ranking";
 import { accountsEnabled } from "@/lib/supabase";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/ranking")({
   head: () => ({
     meta: [
-      { title: "Ranking — Reta Final ENEM" },
+      { title: pageTitle("Ranking") },
       { name: "description", content: "Ranking da semana, do mês e geral, só com apelidos." },
     ],
   }),

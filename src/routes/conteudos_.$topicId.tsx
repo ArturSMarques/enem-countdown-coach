@@ -17,11 +17,12 @@ import { QUESTIONS } from "@/lib/questions";
 import { answerQuestion, recordAnswers, useAppState } from "@/lib/store";
 import { reviewQuestions, reviewsDue } from "@/lib/review";
 import { useState } from "react";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/conteudos_/$topicId")({
   head: ({ params }) => {
     const topic = TOPIC_BY_ID[params.topicId];
-    const title = topic ? `${topic.name} — Reta Final ENEM` : "Conteúdo — Reta Final ENEM";
+    const title = topic ? pageTitle(topic.name) : pageTitle("Conteúdo");
     return {
       meta: [
         { title },

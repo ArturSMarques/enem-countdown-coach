@@ -8,11 +8,12 @@ import { MasteryChip, MasteryDetail } from "@/components/MasteryBadge";
 import { todayISO } from "@/lib/planner";
 import { useAppState } from "@/lib/store";
 import { topicMastery } from "@/lib/topic-mastery";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/conteudos")({
   head: () => ({
     meta: [
-      { title: "Conteúdos prioritários — Reta Final ENEM" },
+      { title: pageTitle("Conteúdos prioritários") },
       {
         name: "description",
         content:

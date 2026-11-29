@@ -5,16 +5,17 @@ import { BANCAS } from "@/lib/credits";
 import type { Banca } from "@/lib/question-types";
 import { QUESTIONS } from "@/lib/questions";
 import { NEW_QUESTIONS } from "@/lib/questions-novas";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/creditos")({
   head: () => ({
     meta: [
-      { title: "Créditos e fontes — Reta Final ENEM" },
+      { title: pageTitle("Créditos e fontes") },
       {
         name: "description",
         content: "De onde vêm as questões e os conteúdos do Reta Enem, e como eles são revisados.",
       },
-      { property: "og:title", content: "Créditos e fontes — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Créditos e fontes") },
       { property: "og:type", content: "website" },
     ],
   }),

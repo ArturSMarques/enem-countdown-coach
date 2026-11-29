@@ -9,11 +9,12 @@ import {
   type PendingStudent,
 } from "@/lib/account-store";
 import { fmtDay } from "@/lib/planner";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/responsavel")({
   head: () => ({
     meta: [
-      { title: "Autorização do responsável — Reta Final ENEM" },
+      { title: pageTitle("Autorização do responsável") },
       { name: "description", content: "Autorize o uso da conta de um estudante menor de idade." },
     ],
   }),

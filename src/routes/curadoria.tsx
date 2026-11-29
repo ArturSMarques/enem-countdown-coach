@@ -25,11 +25,12 @@ import {
   type CurationRow,
 } from "@/lib/school";
 import { fetchVideoInfo, type VideoInfo } from "@/lib/youtube";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/curadoria")({
   head: () => ({
     meta: [
-      { title: "Curadoria de aulas — Reta Final ENEM" },
+      { title: pageTitle("Curadoria de aulas") },
       { name: "description", content: "Aprovar, recusar e ordenar as aulas de cada tópico." },
     ],
   }),

@@ -31,6 +31,7 @@ import {
   suggestGoals,
 } from "@/lib/course-weights";
 import { Chip } from "@/components/ui-bits";
+import { APP_NAME, pageTitle } from "@/lib/brand";
 
 /** "Baixar meus dados": saves everything kept on this device as a JSON file. */
 function downloadData() {
@@ -48,13 +49,13 @@ function downloadData() {
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
     meta: [
-      { title: "Plano personalizado — Reta Final ENEM" },
+      { title: pageTitle("Plano personalizado") },
       {
         name: "description",
         content:
           "Data da prova, horas e horários de estudo, dificuldade e meta de nota em cada área.",
       },
-      { property: "og:title", content: "Plano personalizado — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Plano personalizado") },
       {
         property: "og:description",
         content: "Monte um plano de estudos para o ENEM do seu jeito: tempo, horários e metas.",
@@ -113,7 +114,7 @@ function Onboarding() {
 
   return (
     <div className="px-5 pb-10 pt-8">
-      <p className="text-sm font-bold uppercase tracking-widest text-primary">Reta Final ENEM</p>
+      <p className="text-sm font-bold uppercase tracking-widest text-primary">{APP_NAME}</p>
       <h1 className="mt-2 text-3xl font-extrabold leading-tight">
         Vamos montar seu plano personalizado
       </h1>
