@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Novo Início do Reta Enem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Fase 15: duas propostas para o novo Início (mapa e menu) do Reta Enem, em celular, tablet e computador, nos temas claro e escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Página da proposta: documento de decisão, sóbrio, com as telas do app em molduras.
+   As molduras usam os tokens do próprio app (src/styles.css); a página em volta tem os seus. */
+:root {
+  --pg-bg: oklch(0.965 0.01 85);
+  --pg-fg: oklch(0.24 0.03 250);
+  --pg-muted: oklch(0.5 0.025 250);
+  --pg-line: oklch(0.88 0.012 85);
+  --pg-card: oklch(0.995 0.003 85);
+  --pg-accent: oklch(0.5 0.1 180);
+  --pg-accent-fg: oklch(0.985 0.01 180);
+  --pg-frame: oklch(0.3 0.02 250);
+  --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pg-bg: oklch(0.17 0.018 240); --pg-fg: oklch(0.94 0.01 85); --pg-muted: oklch(0.72 0.02 240);
+    --pg-line: oklch(1 0 0 / 12%); --pg-card: oklch(0.22 0.02 240); --pg-accent: oklch(0.72 0.11 180);
+    --pg-accent-fg: oklch(0.2 0.03 200); --pg-frame: oklch(0.1 0.01 240); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --pg-bg: oklch(0.17 0.018 240); --pg-fg: oklch(0.94 0.01 85); --pg-muted: oklch(0.72 0.02 240);
+  --pg-line: oklch(1 0 0 / 12%); --pg-card: oklch(0.22 0.02 240); --pg-accent: oklch(0.72 0.11 180);
+  --pg-accent-fg: oklch(0.2 0.03 200); --pg-frame: oklch(0.1 0.01 240); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--pg-bg); color: var(--pg-fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.page { max-width: 1440px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+.intro h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+.intro p { max-width: 68ch; color: var(--pg-muted); margin: 8px 0 0; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pg-accent); }
+.controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px 0; margin-top: 18px; background: var(--pg-bg); border-bottom: 1px solid var(--pg-line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--pg-bg); }
+.seg { display: inline-flex; border: 1px solid var(--pg-line); border-radius: 999px; padding: 3px; background: var(--pg-card); }
+.seg button { font: 600 13px var(--sans); color: var(--pg-fg); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--pg-accent); color: var(--pg-accent-fg); }
+.seg-label { font-size: 12px; color: var(--pg-muted); font-weight: 600; margin-right: 6px; }
+.ctl { display: flex; align-items: center; flex-wrap: wrap; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--pg-accent); outline-offset: 2px; }
+.option-head { margin-top: 26px; display: grid; gap: 6px; }
+.option-head h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+.option-head p { margin: 0; max-width: 75ch; color: var(--pg-muted); }
+.stage { display: grid; gap: 28px; margin-top: 18px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .stage { grid-template-columns: 380px minmax(0, 1fr); } }
+.device { display: grid; gap: 8px; min-width: 0; }
+.device-label { font-size: 12px; font-weight: 700; color: var(--pg-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.bezel { background: var(--pg-frame); border-radius: 34px; padding: 10px; width: 380px; max-width: 100%; justify-self: start; }
+.bezel .screen { border-radius: 26px; overflow: hidden; height: 760px; }
+.scaler { width: 100%; overflow: hidden; border-radius: 14px; border: 1px solid var(--pg-line); background: var(--pg-frame); }
+.scaler .screen { transform-origin: 0 0; height: 800px; }
+.screen { position: relative; overflow: hidden; }
+.screen > .app { height: 100%; overflow: hidden; }
+.app .scroller { height: 100%; overflow-y: auto; overflow-x: hidden; }
+.notes { margin-top: 36px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.note { background: var(--pg-card); border: 1px solid var(--pg-line); border-radius: 18px; padding: 20px; min-width: 0; }
+.note h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.note p, .note li { color: var(--pg-fg); }
+.note ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.note .muted { color: var(--pg-muted); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--pg-line); vertical-align: top; }
+.cmp th { font-weight: 700; color: var(--pg-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.table-wrap { overflow-x: auto; }
+.choice-cta { margin-top: 28px; padding: 22px; border-radius: 18px; border: 2px dashed var(--pg-line); }
+.choice-cta h3 { font-size: 20px; }
+
+/* ===================== O APP (tokens de src/styles.css) ===================== */
+.app {
+  --background: oklch(0.975 0.008 85); --foreground: oklch(0.24 0.03 250); --card: oklch(0.995 0.003 85);
+  --primary: oklch(0.5 0.1 180); --primary-press: oklch(0.38 0.09 180); --primary-foreground: oklch(0.985 0.01 180);
+  --secondary: oklch(0.94 0.015 85); --muted: oklch(0.945 0.012 85); --muted-foreground: oklch(0.5 0.025 250);
+  --accent: oklch(0.93 0.04 180); --accent-foreground: oklch(0.3 0.06 180); --success: oklch(0.6 0.14 155);
+  --border: oklch(0.9 0.012 85); --border-strong: oklch(0.82 0.015 85);
+  --area-mat: oklch(0.58 0.13 250); --area-nat: oklch(0.6 0.13 155); --area-ling: oklch(0.65 0.14 40);
+  --area-hum: oklch(0.7 0.13 80); --area-red: oklch(0.6 0.15 5); --gold: oklch(0.7 0.12 80);
+  --lv0: oklch(0.9 0.01 85); --lv1: oklch(0.82 0.1 80); --lv2: oklch(0.66 0.12 250); --lv3: oklch(0.55 0.1 180); --lv4: oklch(0.6 0.14 155);
+  --shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent), 0 8px 24px -16px color-mix(in oklab, var(--foreground) 22%, transparent);
+  font-family: var(--sans); color: var(--foreground); background: var(--background); font-size: 14px; line-height: 1.45;
+  container-type: inline-size; position: relative;
+}
+.app.dark {
+  --background: oklch(0.19 0.02 240); --foreground: oklch(0.94 0.01 85); --card: oklch(0.235 0.022 240);
+  --primary: oklch(0.72 0.11 180); --primary-press: oklch(0.55 0.1 180); --primary-foreground: oklch(0.2 0.03 200);
+  --secondary: oklch(0.28 0.02 240); --muted: oklch(0.27 0.02 240); --muted-foreground: oklch(0.72 0.02 240);
+  --accent: oklch(0.32 0.05 180); --accent-foreground: oklch(0.9 0.04 180); --success: oklch(0.72 0.14 155);
+  --border: oklch(1 0 0 / 10%); --border-strong: oklch(1 0 0 / 18%);
+  --area-mat: oklch(0.7 0.12 250); --area-nat: oklch(0.72 0.13 155); --area-ling: oklch(0.74 0.13 40);
+  --area-hum: oklch(0.8 0.12 80); --area-red: oklch(0.72 0.14 5);
+  --lv0: oklch(0.33 0.02 240); --lv1: oklch(0.78 0.11 80); --lv2: oklch(0.7 0.12 250); --lv3: oklch(0.72 0.11 180); --lv4: oklch(0.74 0.14 155);
+  --shadow: 0 1px 2px oklch(0 0 0 / 30%), 0 10px 28px -16px oklch(0 0 0 / 60%);
+  color-scheme: dark;
+}
+.app * { box-sizing: border-box; }
+.app svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.app .wrap { padding: 14px 16px 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.app .wrap > *, .app .b-grid > *, .app .a-col > * { min-width: 0; }
+.app h1, .app h2, .app h3 { font-family: var(--display); margin: 0; }
+.app .muted { color: var(--muted-foreground); }
+.app .card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; min-width: 0; }
+.app .row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.app .between { justify-content: space-between; }
+.app .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.app .tag.alta { background: color-mix(in oklab, var(--gold) 24%, transparent); color: var(--foreground); }
+.app .tag.rev { background: var(--accent); color: var(--accent-foreground); }
+.app .tag.now { background: var(--primary); color: var(--primary-foreground); }
+.app .iconbtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--muted-foreground); background: transparent; border: 0; }
+.app .avatar { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; background: var(--area-mat); }
+.app .h-sec { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.app .sub { font-size: 12px; color: var(--muted-foreground); }
+
+/* Botões com borda inferior (afundam ao clicar) */
+.app .btn { font: 800 15px var(--sans); border-radius: 16px; padding: 12px 18px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative; top: 0; transition: top 80ms ease, box-shadow 80ms ease; text-decoration: none; }
+.app .btn.primary { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 4px 0 var(--primary-press); }
+.app .btn.secondary { background: var(--card); color: var(--primary); border: 2px solid var(--border-strong); box-shadow: 0 4px 0 var(--border-strong); }
+.app .btn:active { top: 3px; }
+.app .btn.primary:active { box-shadow: 0 1px 0 var(--primary-press); }
+.app .btn.secondary:active { box-shadow: 0 1px 0 var(--border-strong); }
+.app .btn[disabled] { background: var(--muted); color: var(--muted-foreground); box-shadow: 0 4px 0 var(--border-strong); cursor: not-allowed; }
+.app .btn.block { width: 100%; }
+.app .btn.sm { font-size: 13px; padding: 8px 14px; border-radius: 12px; }
+.app .pill-btn { border-radius: 999px; }
+.app button:focus-visible, .app a:focus-visible, .app [tabindex]:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .app .btn, .app * { transition: none !important; animation: none !important; } .app .btn:active { top: 0; } }
+
+/* Barras e anéis */
+.app .bar { height: 8px; border-radius: 99px; background: var(--muted); overflow: hidden; display: flex; }
+.app .bar > span { display: block; height: 100%; }
+.app .stack { height: 10px; border-radius: 99px; overflow: hidden; display: flex; gap: 2px; background: transparent; }
+.app .stack > span { height: 100%; display: block; }
+.app .stack > span:first-child { border-radius: 99px 0 0 99px; }
+.app .stack > span:last-child { border-radius: 0 99px 99px 0; }
+.app .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--muted-foreground); }
+.app .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 4px; vertical-align: 0; }
+
+/* Faixa de topo */
+.app .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.app .statstrip { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+.app .stat { display: inline-flex; align-items: center; gap: 5px; }
+.app .stat .i { width: 16px; height: 16px; }
+.app .league { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 160px; white-space: nowrap; }
+.app .league .bar { flex: 1; min-width: 50px; height: 6px; }
+
+/* Contagem regressiva (menor) */
+.app .count { display: grid; gap: 4px; }
+.app .count .big { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.05; }
+.app .count .big b { color: var(--primary); }
+
+/* Nav inferior (celular) */
+.app .bottomnav { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: color-mix(in oklab, var(--card) 94%, transparent); border-top: 1px solid var(--border); padding: 6px 4px 10px; z-index: 5; }
+.app .bottomnav a { display: grid; justify-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); text-decoration: none; position: relative; padding: 4px 0; border-radius: 12px; }
+.app .bottomnav a[aria-current="page"] { color: var(--primary); }
+.app .bottomnav a[aria-current="page"] .i { background: var(--accent); border-radius: 999px; padding: 3px 10px; width: 38px; height: 24px; }
+.app .badge { position: absolute; top: 0; right: calc(50% - 22px); min-width: 16px; height: 16px; border-radius: 99px; background: var(--area-red); color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; padding: 0 4px; }
+
+/* Barra lateral (computador) */
+.app .layout { display: block; min-height: 100%; }
+.app .sidebar { display: none; }
+@container (min-width: 700px) { .app .count .big { font-size: 30px; } }
+@container (min-width: 1000px) {
+  .app .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+  .app .sidebar { display: flex; flex-direction: column; gap: 14px; padding: 18px 12px; border-right: 1px solid var(--border); background: var(--card); position: sticky; top: 0; height: 800px; overflow-y: auto; align-self: start; }
+  .app .bottomnav, .app .pillnav.mobile { display: none; }
+  .app .wrap { padding: 22px 28px 40px; }
+}
+.app .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 17px; padding: 0 8px; }
+.app .brand svg { width: 30px; height: 30px; }
+.app .navgroup { display: grid; gap: 2px; }
+.app .navgroup p { margin: 0 0 4px; padding: 0 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.app .navgroup a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; color: var(--foreground); text-decoration: none; font-weight: 600; font-size: 14px; }
+.app .navgroup a[aria-current="page"] { background: var(--accent); color: var(--accent-foreground); font-weight: 800; }
+.app .navgroup a .count-pill { margin-left: auto; font-size: 11px; font-weight: 800; background: var(--muted); color: var(--muted-foreground); border-radius: 99px; padding: 1px 7px; }
+.app .navgroup a.role { color: var(--muted-foreground); font-size: 13px; }
+
+/* ===== Opção A: Trilha ===== */
+.app .units { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.app .unit { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 8px; }
+.app .unit-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex: none; }
+.app .unit-name { font-weight: 800; font-size: 15px; }
+.app .unit.open { outline: 2px solid color-mix(in oklab, var(--primary) 45%, transparent); }
+.app .trail { list-style: none; margin: 4px 0 0; padding: 6px 0; display: grid; gap: 4px; position: relative; }
+.app .step { display: grid; justify-items: center; gap: 4px; width: 150px; text-align: center; position: relative; }
+.app .step:nth-child(4n+1) { justify-self: center; }
+.app .step:nth-child(4n+2) { justify-self: end; margin-right: 14%; }
+.app .step:nth-child(4n+3) { justify-self: center; }
+.app .step:nth-child(4n) { justify-self: start; margin-left: 14%; }
+.app .node { width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center; position: relative; background: var(--card); border: 0; cursor: pointer; box-shadow: 0 4px 0 var(--border-strong); color: var(--foreground); }
+.app .node:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border-strong); }
+.app .node svg.ring { position: absolute; inset: 0; width: 64px; height: 64px; }
+.app .node .num { font-family: var(--display); font-weight: 800; font-size: 13px; }
+.app .node.here { box-shadow: 0 4px 0 var(--primary-press), 0 0 0 4px color-mix(in oklab, var(--primary) 30%, transparent); }
+.app .node .dot { position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-radius: 99px; background: var(--accent); color: var(--accent-foreground); display: grid; place-items: center; border: 2px solid var(--card); }
+.app .node .dot .i { width: 11px; height: 11px; stroke-width: 3; }
+.app .step-name { font-size: 12px; font-weight: 700; line-height: 1.2; }
+.app .step-lv { font-size: 11px; color: var(--muted-foreground); }
+.app .here-flag { position: absolute; top: -24px; font-size: 10px; font-weight: 800; color: var(--primary-foreground); background: var(--primary); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.app .tabs { display: inline-flex; gap: 4px; background: var(--muted); padding: 3px; border-radius: 12px; }
+.app .tabs button { border: 0; background: transparent; font: 700 13px var(--sans); color: var(--muted-foreground); padding: 6px 12px; border-radius: 10px; cursor: pointer; }
+.app .tabs button[aria-selected="true"] { background: var(--card); color: var(--foreground); box-shadow: var(--shadow); }
+.app .reco { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.app .reco li { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: var(--background); }
+.app .reco .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.app .reco .txt { min-width: 0; flex: 1; }
+.app .reco .txt b { display: block; font-size: 14px; }
+.app .shortcuts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.app .shortcuts a { display: grid; gap: 4px; padding: 10px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); color: var(--foreground); text-decoration: none; min-width: 0; }
+.app .shortcuts a b { font-size: 13px; }
+.app .shortcuts a span { font-size: 11px; color: var(--muted-foreground); line-height: 1.25; }
+.app .shortcuts .i { color: var(--primary); }
+@container (min-width: 700px) {
+  .app .shortcuts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@container (min-width: 1000px) {
+  .app .a-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .app .a-col { display: grid; gap: 16px; min-width: 0; }
+  .app .shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.app .a-col { display: grid; gap: 16px; min-width: 0; }
+
+/* ===== Opção B: Cartões ===== */
+.app .b-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.app .b-grid > div > *, .app .a-col > section, .app .wrap section { min-width: 0; }
+.app .hello { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -0.02em; line-height: 1.05; }
+.app .hscroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; list-style: none; }
+.app .hscroll > * { scroll-snap-align: start; flex: none; }
+.app .fcard { width: 200px; min-height: 150px; border-radius: 22px; padding: 14px; color: #fff; display: grid; align-content: space-between; gap: 10px; text-decoration: none; box-shadow: 0 5px 0 color-mix(in oklab, black 22%, var(--c)); background: var(--c); position: relative; overflow: hidden; }
+.app.dark .fcard { box-shadow: 0 5px 0 color-mix(in oklab, black 45%, var(--c)); }
+.app .fcard h3 { font-size: 20px; font-weight: 800; line-height: 1.05; color: #fff; }
+.app .fcard p { margin: 0; font-size: 12px; font-weight: 600; opacity: 0.95; }
+.app .fcard .big-i { position: absolute; right: -10px; bottom: -14px; width: 84px; height: 84px; opacity: 0.22; stroke-width: 1.6; }
+.app .fcard.mat { --c: oklch(0.5 0.13 250); } .app .fcard.nat { --c: oklch(0.52 0.12 155); } .app .fcard.ling { --c: oklch(0.56 0.15 40); }
+.app .fcard.hum { --c: oklch(0.55 0.12 70); } .app .fcard.red { --c: oklch(0.52 0.15 5); } .app .fcard.pri { --c: oklch(0.45 0.09 180); }
+.app .pills { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; list-style: none; }
+.app .pills button { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; flex: none; border: 2px solid var(--border-strong); background: var(--card); color: var(--foreground); font: 700 13px var(--sans); padding: 7px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 3px 0 var(--border-strong); }
+.app .pills button[aria-pressed="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); box-shadow: 0 3px 0 color-mix(in oklab, var(--foreground) 60%, black); }
+.app .areacard { border-radius: 24px; padding: 18px; color: #fff; background: var(--c); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; box-shadow: 0 6px 0 color-mix(in oklab, black 25%, var(--c)); }
+.app .areacard h3 { font-size: 24px; font-weight: 800; color: #fff; line-height: 1.05; }
+.app .areacard p { margin: 2px 0 0; font-size: 13px; opacity: 0.95; }
+.app .areacard .stack { background: rgba(255,255,255,0.25); margin-top: 8px; }
+.app .tgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.app .tcard { background: var(--card); border-radius: 18px; padding: 12px; box-shadow: var(--shadow); display: grid; gap: 6px; text-align: left; border: 2px solid transparent; cursor: pointer; color: var(--foreground); font: inherit; width: 100%; }
+.app .tcard.here { border-color: var(--primary); }
+.app .tcard .nm { font-weight: 800; font-size: 13px; line-height: 1.2; }
+.app .pillnav { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border-radius: 999px; box-shadow: 0 8px 28px -10px color-mix(in oklab, var(--foreground) 40%, transparent), 0 0 0 1px var(--border); padding: 6px; z-index: 5; }
+.app .pillnav a { display: grid; justify-items: center; font-size: 10px; font-weight: 700; color: var(--muted-foreground); text-decoration: none; padding: 5px 0; border-radius: 999px; position: relative; }
+.app .pillnav a[aria-current="page"] { background: var(--foreground); color: var(--background); }
+.app .topnav { display: none; }
+@container (min-width: 700px) {
+  .app .tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app .fcard { width: 220px; }
+}
+@container (min-width: 1000px) {
+  .app .b-layout { display: block; }
+  .app .topnav { display: flex; align-items: center; gap: 4px; margin: 14px auto 0; width: max-content; background: var(--card); border-radius: 999px; padding: 6px; box-shadow: 0 8px 28px -12px color-mix(in oklab, var(--foreground) 35%, transparent), 0 0 0 1px var(--border); position: sticky; top: 12px; z-index: 6; }
+  .app .topnav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--muted-foreground); text-decoration: none; }
+  .app .topnav a[aria-current="page"] { background: var(--foreground); color: var(--background); }
+  .app .topnav .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+  .app .pillnav { display: none; }
+  .app .b-wrap { max-width: 1120px; margin: 0 auto; padding: 22px 28px 40px; }
+  .app .b-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+  .app .hscroll, .app .pills { margin: 0; padding-left: 0; padding-right: 0; }
+  .app .tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app .fcard { width: 238px; }
+}
+
+/* Aluno novo */
+.app .pick { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.app .pick button { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: var(--card); border: 2px solid var(--border-strong); box-shadow: 0 4px 0 var(--border-strong); cursor: pointer; font: inherit; color: var(--foreground); }
+.app .pick button[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 4px 0 var(--primary-press); background: var(--accent); }
+.app .pick .t { font-weight: 800; font-size: 15px; display: block; }
+.app .pick .d { font-size: 12px; color: var(--muted-foreground); }
+.app .pick .check { margin-left: auto; width: 24px; height: 24px; border-radius: 99px; border: 2px solid var(--border-strong); display: grid; place-items: center; color: transparent; flex: none; }
+.app .pick button[aria-pressed="true"] .check { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.app .pick.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app .pick.cards button { flex-direction: column; align-items: flex-start; min-height: 132px; position: relative; transform: rotate(var(--tilt, 0deg)); }
+.app .pick.cards li:nth-child(odd) button { --tilt: -1.2deg; }
+.app .pick.cards li:nth-child(even) button { --tilt: 1.2deg; }
+.app .pick.cards button[aria-pressed="true"] { --tilt: 0deg; }
+.app .pick.cards .check { position: absolute; top: 12px; right: 12px; }
+@container (min-width: 700px) { .app .pick.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 1000px) { .app .pick.cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } .app .pick:not(.cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.app .empty-map { display: grid; gap: 6px; padding: 14px; border-radius: 16px; border: 2px dashed var(--border-strong); color: var(--muted-foreground); font-size: 13px; }
+.app .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px -12px rgba(0,0,0,0.35); padding: 10px 16px 20px; z-index: 8; display: grid; gap: 10px; }
+.app .sheet .grab { width: 40px; height: 5px; border-radius: 99px; background: var(--border-strong); justify-self: center; }
+.app .scrim { position: absolute; inset: 0; background: rgba(0,0,0,0.35); z-index: 7; }
+</style>
+
+</head>
+<body>
+<div class="page">
+  <header class="intro">
+    <p class="eyebrow">Reta Enem · fase 15 · proposta visual</p>
+    <h1>Como deve ser o novo Início?</h1>
+    <p>Duas opções para a tela inicial virar menu e mapa de estudo. As telas abaixo usam a identidade do Reta Enem (cores, fontes e ícones do app) e os dados reais: os 72 tópicos, as matérias, a incidência nas provas e a data do ENEM 2027. O aluno do exemplo tem um histórico de respostas criado para a demonstração, e o nível de cada tópico foi calculado pelas mesmas funções que o app usa. Toque nos botões, nas etapas e nas abas: as telas respondem.</p>
+  </header>
+
+  <nav class="controls" aria-label="Controles da proposta">
+    <div class="ctl"><span class="seg-label" id="l-op">Opção</span>
+      <div class="seg" role="group" aria-labelledby="l-op">
+        <button type="button" id="op-a" data-op="a" aria-pressed="true">A · Trilha</button>
+        <button type="button" id="op-b" data-op="b" aria-pressed="false">B · Cartões</button>
+      </div></div>
+    <div class="ctl"><span class="seg-label" id="l-th">Tema das telas</span>
+      <div class="seg" role="group" aria-labelledby="l-th">
+        <button type="button" id="th-l" data-th="light" aria-pressed="true">Claro</button>
+        <button type="button" id="th-d" data-th="dark" aria-pressed="false">Escuro</button>
+      </div></div>
+    <div class="ctl"><span class="seg-label" id="l-st">Aluno</span>
+      <div class="seg" role="group" aria-labelledby="l-st">
+        <button type="button" id="st-h" data-st="hist" aria-pressed="true">Com histórico</button>
+        <button type="button" id="st-n" data-st="new" aria-pressed="false">Novo</button>
+      </div></div>
+    <div class="ctl"><span class="seg-label" id="l-dv">Telas</span>
+      <div class="seg" role="group" aria-labelledby="l-dv">
+        <button type="button" id="dv-2" data-dv="pc" aria-pressed="true">Celular + computador</button>
+        <button type="button" id="dv-t" data-dv="tab" aria-pressed="false">Tablet</button>
+      </div></div>
+  </nav>
+
+  <section class="option-head" aria-live="polite">
+    <h2 id="op-title"></h2>
+    <p id="op-desc"></p>
+  </section>
+
+  <div class="stage" id="stage">
+    <div class="device" id="dev-phone">
+      <span class="device-label">Celular · 360 px</span>
+      <div class="bezel"><div class="screen" id="scr-phone" style="width:360px"></div></div>
+    </div>
+    <div class="device" id="dev-pc">
+      <span class="device-label">Computador · 1280 px (reduzido para caber)</span>
+      <div class="scaler" id="sc-pc"><div class="screen" id="scr-pc" style="width:1280px"></div></div>
+    </div>
+    <div class="device" id="dev-tab" hidden>
+      <span class="device-label">Tablet · 768 px (reduzido para caber)</span>
+      <div class="scaler" id="sc-tab"><div class="screen" id="scr-tab" style="width:768px"></div></div>
+    </div>
+  </div>
+
+  <section class="notes" aria-label="Detalhes da proposta">
+    <div class="note">
+      <h3>Comparação</h3>
+      <div class="table-wrap"><table class="cmp">
+        <thead><tr><th></th><th>A · Trilha</th><th>B · Cartões</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ideia</b></td><td>Lista de matérias com progresso, e a matéria aberta vira uma trilha de etapas.</td><td>Atalhos e áreas em cartões grandes e coloridos, tópicos em grade.</td></tr>
+          <tr><td><b>Melhor para</b></td><td>Ver o caminho e o que falta em cada matéria.</td><td>Achar rápido uma função (plano, simulado, questões, aulas).</td></tr>
+          <tr><td><b>Tom</b></td><td>Mais calmo e sério.</td><td>Mais vibrante, sem perder a seriedade.</td></tr>
+          <tr><td><b>Computador</b></td><td>Barra lateral fixa com 4 grupos.</td><td>Barra de navegação em pílula no topo.</td></tr>
+          <tr><td><b>Risco</b></td><td>Pode parecer longa com muitas matérias (Natureza tem 30 tópicos).</td><td>Cores fortes cansam se usadas em tudo; ficam só nos atalhos e áreas.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">A navegação pode ser misturada: dá para usar o visual de uma opção com a barra da outra.</p>
+    </div>
+    <div class="note">
+      <h3>Menu proposto (vale para as duas)</h3>
+      <p><b>Celular, barra de baixo:</b> Início, Hoje, Conteúdos, Questões e Mais. São os quatro lugares mais usados no dia a dia. "Mais" abre uma folha com Cronograma, Desempenho, Simulado, Aulas, Ranking, Perfil, Ajustes, Termos, Privacidade e Créditos.</p>
+      <p><b>Computador, barra lateral em 4 grupos:</b></p>
+      <ul>
+        <li><b>Estudar:</b> Início, Hoje, Cronograma, Conteúdos, Aulas</li>
+        <li><b>Treinar:</b> Questões, Simulado</li>
+        <li><b>Acompanhar:</b> Desempenho, Ranking</li>
+        <li><b>Conta:</b> Perfil, Ajustes e, só para quem tem o papel, Professor, Curadoria e Administração</li>
+      </ul>
+      <p class="muted">Toda tela fica a no máximo 2 toques do Início. Os distintivos mostram só o que ajuda: blocos que faltam hoje e revisões pendentes.</p>
+    </div>
+    <div class="note">
+      <h3>Como o progresso é mostrado</h3>
+      <ul>
+        <li>Cada tópico tem o nível calculado pelas respostas (Não iniciado, Básico, Desenvolvendo, Avançado, Dominado), em um anel de 5 passos, sempre com o nome do nível escrito ao lado.</li>
+        <li>A barra empilhada mostra quantos tópicos estão em cada nível. A legenda aparece junto.</li>
+        <li>Sem respostas suficientes, aparece "ainda sem dados", nunca 0%. Redação mostra "sem dados" até existir correção de redação.</li>
+        <li>A ordem dos tópicos segue a incidência nas provas de 2024 a 2026. É só uma recomendação: nada fica trancado.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Botões</h3>
+      <p>Principal preenchido e secundário com contorno, os dois com uma borda inferior que "afunda" ao tocar. Com movimento reduzido ou economia de dados, o efeito fica desligado.</p>
+      <div class="app" id="btn-demo" style="border-radius:16px;padding:16px;display:flex;gap:12px;flex-wrap:wrap;container-type:normal">
+        <button class="btn primary" type="button">Continuar</button>
+        <button class="btn secondary" type="button">Ver aulas</button>
+        <button class="btn primary" type="button" disabled>Escolha uma área</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="choice-cta">
+    <h3>Como escolher</h3>
+    <p>Respondam no chat ou no pull request com <b>A</b> ou <b>B</b>, e o que querem trocar de uma para a outra (por exemplo, "B, mas com a barra lateral da A"). A fase 16 só começa depois dessa escolha.</p>
+  </section>
+</div>
+
+<script>
+const D = {"today":"2026-11-29","exam":{"year":2027,"days":["2027-11-07","2027-11-14"],"status":"estimada","left":343,"phase":"Base"},"motivation":"Uma questão a mais hoje é um ponto a mais na prova.","levels":[{"id":"nao_iniciado","label":"Não iniciado"},{"id":"basico","label":"Básico"},{"id":"desenvolvendo","label":"Desenvolvendo"},{"id":"avancado","label":"Avançado"},{"id":"dominado","label":"Dominado"}],"areas":[{"id":"mat","name":"Matemática","short":"MAT"},{"id":"nat","name":"Ciências da Natureza","short":"NAT"},{"id":"red","name":"Redação","short":"RED"},{"id":"ling","name":"Linguagens","short":"LIN"},{"id":"hum","name":"Ciências Humanas","short":"HUM"}],"topics":[{"id":"mat-porc","name":"Porcentagem","area":"mat","subject":"Matemática","priority":"alta","incidence":8,"bank":6,"level":"avancado","next":"Faltam questões novas neste tópico: o banco tem 6 e \"Dominado\" exige pelo menos 8.","capped":true,"answers":6,"due":true},{"id":"mat-razao","name":"Razão, proporção e escala","area":"mat","subject":"Matemática","priority":"alta","incidence":18,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: acertar uma questão média.","capped":true,"answers":10,"due":true},{"id":"mat-regra3","name":"Regra de três","area":"mat","subject":"Matemática","priority":"baixa","incidence":2,"bank":3,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"mat-estat","name":"Estatística (média, moda, mediana)","area":"mat","subject":"Matemática","priority":"alta","incidence":10,"bank":5,"level":"avancado","next":"Faltam questões novas neste tópico: o banco tem 5 e \"Dominado\" exige pelo menos 8.","capped":true,"answers":5,"due":true},{"id":"mat-prob","name":"Probabilidade e análise combinatória","area":"mat","subject":"Matemática","priority":"alta","incidence":15,"bank":6,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 69%).","capped":true,"answers":14,"due":true},{"id":"mat-graf","name":"Análise de gráficos e tabelas","area":"mat","subject":"Matemática","priority":"alta","incidence":11,"bank":3,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 2 questões, acerto de 75% (hoje 60%).","capped":true,"answers":3,"due":true},{"id":"mat-geop","name":"Geometria plana","area":"mat","subject":"Matemática","priority":"alta","incidence":14,"bank":6,"level":"avancado","next":"Faltam questões novas neste tópico: o banco tem 6 e \"Dominado\" exige pelo menos 8.","capped":true,"answers":14,"due":true},{"id":"mat-geoe","name":"Geometria espacial","area":"mat","subject":"Matemática","priority":"alta","incidence":12,"bank":4,"level":"basico","next":"Para chegar a Desenvolvendo: acerto de 50% (hoje 13%).","capped":true,"answers":4,"due":true},{"id":"mat-func","name":"Funções (1º e 2º grau, exponencial, log)","area":"mat","subject":"Matemática","priority":"alta","incidence":12,"bank":6,"level":"avancado","next":"Faltam questões novas neste tópico: o banco tem 6 e \"Dominado\" exige pelo menos 8.","capped":true,"answers":6,"due":true},{"id":"fis-cine","name":"Cinemática","area":"nat","subject":"Física","priority":"baixa","incidence":2,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 1 questão, acerto de 75% (hoje 67%), acertar uma questão média.","capped":true,"answers":4,"due":true},{"id":"fis-din","name":"Dinâmica (leis de Newton) e quantidade de movimento","area":"nat","subject":"Física","priority":"media","incidence":5,"bank":3,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"fis-ener","name":"Energia, trabalho e potência","area":"nat","subject":"Física","priority":"media","incidence":3,"bank":4,"level":"basico","next":"Para chegar a Desenvolvendo: acerto de 50% (hoje 33%).","capped":true,"answers":4,"due":true},{"id":"fis-elet","name":"Eletricidade (circuitos, potência)","area":"nat","subject":"Física","priority":"alta","incidence":10,"bank":6,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 54%).","capped":true,"answers":6,"due":true},{"id":"fis-termo","name":"Termologia e termodinâmica","area":"nat","subject":"Física","priority":"alta","incidence":6,"bank":4,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"fis-ondas","name":"Ondas e som","area":"nat","subject":"Física","priority":"alta","incidence":9,"bank":4,"level":"basico","next":"Para chegar a Desenvolvendo: acerto de 50% (hoje 43%).","capped":true,"answers":4,"due":true},{"id":"qui-esteq","name":"Estequiometria","area":"nat","subject":"Química","priority":"media","incidence":4,"bank":5,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 70%).","capped":true,"answers":5,"due":true},{"id":"qui-sol","name":"Soluções e concentração","area":"nat","subject":"Química","priority":"baixa","incidence":2,"bank":4,"level":"basico","next":"Para chegar a Desenvolvendo: acerto de 50% (hoje 17%).","capped":true,"answers":4,"due":true},{"id":"qui-termoq","name":"Termoquímica","area":"nat","subject":"Química","priority":"baixa","incidence":2,"bank":3,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 2 questões.","capped":true,"answers":3,"due":true},{"id":"qui-org","name":"Química orgânica","area":"nat","subject":"Química","priority":"alta","incidence":7,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 1 questão, acerto de 75% (hoje 50%), acertar uma questão média.","capped":true,"answers":4,"due":true},{"id":"qui-eletroq","name":"Eletroquímica e oxirredução","area":"nat","subject":"Química","priority":"media","incidence":4,"bank":3,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"bio-eco","name":"Ecologia","area":"nat","subject":"Biologia","priority":"alta","incidence":13,"bank":6,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 67%).","capped":true,"answers":15,"due":true},{"id":"bio-gen","name":"Genética","area":"nat","subject":"Biologia","priority":"media","incidence":3,"bank":5,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"bio-cito","name":"Citologia e metabolismo celular","area":"nat","subject":"Biologia","priority":"media","incidence":5,"bank":2,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"bio-fisio","name":"Fisiologia humana e imunologia","area":"nat","subject":"Biologia","priority":"alta","incidence":6,"bank":4,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"his-br","name":"História do Brasil","area":"hum","subject":"História","priority":"alta","incidence":22,"bank":6,"level":"basico","next":"Para chegar a Desenvolvendo: acerto de 50% (hoje 42%).","capped":true,"answers":12,"due":true},{"id":"geo-amb","name":"Meio ambiente e sustentabilidade","area":"hum","subject":"Geografia","priority":"alta","incidence":12,"bank":6,"level":"basico","next":"Para chegar a Desenvolvendo: acerto de 50% (hoje 18%).","capped":true,"answers":6,"due":true},{"id":"geo-geopol","name":"Geopolítica e globalização","area":"hum","subject":"Geografia","priority":"alta","incidence":7,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 1 questão.","capped":true,"answers":4,"due":true},{"id":"filo","name":"Ética e filosofia política","area":"hum","subject":"Filosofia","priority":"alta","incidence":7,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 1 questão.","capped":true,"answers":4,"due":true},{"id":"socio","name":"Sociologia: cultura, cidadania e movimentos sociais","area":"hum","subject":"Sociologia","priority":"alta","incidence":18,"bank":4,"level":"avancado","next":"Faltam questões novas neste tópico: o banco tem 4 e \"Dominado\" exige pelo menos 8.","capped":true,"answers":10,"due":false},{"id":"lin-interp","name":"Interpretação de texto e argumentação","area":"ling","subject":"Português","priority":"alta","incidence":9,"bank":7,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 67%).","capped":true,"answers":7,"due":true},{"id":"lin-gen","name":"Gêneros textuais e funções da linguagem","area":"ling","subject":"Português","priority":"alta","incidence":24,"bank":5,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 50%).","capped":true,"answers":14,"due":true},{"id":"lin-fig","name":"Figuras de linguagem","area":"ling","subject":"Português","priority":"media","incidence":3,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 1 questão, acerto de 75% (hoje 60%).","capped":true,"answers":4,"due":true},{"id":"lin-gram","name":"Variação linguística e gramática aplicada","area":"ling","subject":"Português","priority":"alta","incidence":20,"bank":4,"level":"desenvolvendo","next":"Para chegar a Avançado: acerto de 75% (hoje 65%).","capped":true,"answers":11,"due":true},{"id":"red-estr","name":"Estrutura dissertativo-argumentativa","area":"red","subject":"Redação","priority":"alta","incidence":0,"bank":3,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 2 questões, acertar uma questão média.","capped":true,"answers":3,"due":true},{"id":"red-comp","name":"As 5 competências","area":"red","subject":"Redação","priority":"alta","incidence":0,"bank":5,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"red-rep","name":"Repertório sociocultural","area":"red","subject":"Redação","priority":"alta","incidence":0,"bank":3,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"red-int","name":"Proposta de intervenção","area":"red","subject":"Redação","priority":"alta","incidence":0,"bank":4,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"mat-alg","name":"Equações, sistemas e expressões algébricas","area":"mat","subject":"Matemática","priority":"alta","incidence":7,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"mat-medidas","name":"Grandezas, medidas e conversão de unidades","area":"mat","subject":"Matemática","priority":"alta","incidence":7,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"mat-num","name":"Números: frações, decimais e notação científica","area":"mat","subject":"Matemática","priority":"media","incidence":5,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"mat-trig","name":"Trigonometria","area":"mat","subject":"Matemática","priority":"media","incidence":4,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"mat-geoan","name":"Geometria analítica","area":"mat","subject":"Matemática","priority":"media","incidence":4,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"mat-seq","name":"Sequências (PA e PG)","area":"mat","subject":"Matemática","priority":"baixa","incidence":2,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"mat-fin","name":"Matemática financeira","area":"mat","subject":"Matemática","priority":"baixa","incidence":2,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"fis-opt","name":"Óptica","area":"nat","subject":"Física","priority":"media","incidence":3,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"fis-hidro","name":"Hidrostática e hidrodinâmica","area":"nat","subject":"Física","priority":"media","incidence":3,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"fis-mag","name":"Eletromagnetismo","area":"nat","subject":"Física","priority":"baixa","incidence":2,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"fis-mod","name":"Física moderna e radiações","area":"nat","subject":"Física","priority":"baixa","incidence":2,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"qui-sep","name":"Propriedades da matéria e separação de misturas","area":"nat","subject":"Química","priority":"alta","incidence":7,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":false},{"id":"qui-amb","name":"Química ambiental","area":"nat","subject":"Química","priority":"alta","incidence":6,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"qui-atom","name":"Ligações químicas e interações intermoleculares","area":"nat","subject":"Química","priority":"media","incidence":5,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"qui-acid","name":"Ácidos, bases, sais e pH","area":"nat","subject":"Química","priority":"baixa","incidence":2,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"qui-eq","name":"Equilíbrio químico","area":"nat","subject":"Química","priority":"baixa","incidence":2,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"qui-cin","name":"Cinética química","area":"nat","subject":"Química","priority":"baixa","incidence":1,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"qui-rad","name":"Radioatividade","area":"nat","subject":"Química","priority":"baixa","incidence":1,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"bio-biotec","name":"Biotecnologia e engenharia genética","area":"nat","subject":"Biologia","priority":"alta","incidence":6,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"bio-saude","name":"Saúde: doenças, parasitoses e prevenção","area":"nat","subject":"Biologia","priority":"media","incidence":5,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"bio-evo","name":"Evolução","area":"nat","subject":"Biologia","priority":"media","incidence":4,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"bio-bot","name":"Diversidade dos seres vivos (botânica e zoologia)","area":"nat","subject":"Biologia","priority":"media","incidence":3,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"his-geral","name":"História geral: Antiguidade, Idade Média e Idade Moderna","area":"hum","subject":"História","priority":"alta","incidence":16,"bank":1,"level":"basico","next":"Faltam 1 questão com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":2,"due":true},{"id":"his-cont","name":"História contemporânea (séculos XIX a XXI)","area":"hum","subject":"História","priority":"alta","incidence":9,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"geo-urb","name":"Urbanização e espaço urbano","area":"hum","subject":"Geografia","priority":"alta","incidence":9,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"geo-nat","name":"Geografia física: relevo, clima, solos e água","area":"hum","subject":"Geografia","priority":"alta","incidence":6,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"geo-agr","name":"Espaço agrário e questão fundiária","area":"hum","subject":"Geografia","priority":"media","incidence":4,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"geo-carto","name":"Cartografia e geotecnologias","area":"hum","subject":"Geografia","priority":"media","incidence":3,"bank":1,"level":"nao_iniciado","next":"Responda uma questão deste tópico para começar.","capped":true,"answers":0,"due":false},{"id":"filo-ant","name":"Filosofia antiga","area":"hum","subject":"Filosofia","priority":"alta","incidence":8,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"filo-cont","name":"Filosofia moderna e contemporânea","area":"hum","subject":"Filosofia","priority":"alta","incidence":14,"bank":1,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 2 questões, acerto de 75% (hoje 67%), acertar uma questão média.","capped":true,"answers":3,"due":true},{"id":"lin-lit","name":"Literatura brasileira e escolas literárias","area":"ling","subject":"Literatura","priority":"alta","incidence":22,"bank":1,"level":"basico","next":"Faltam 1 questão com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":2,"due":true},{"id":"lin-arte","name":"Artes: visuais, música, dança e patrimônio","area":"ling","subject":"Artes","priority":"alta","incidence":16,"bank":1,"level":"basico","next":"Faltam 1 questão com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":2,"due":true},{"id":"lin-estr","name":"Língua estrangeira (inglês ou espanhol)","area":"ling","subject":"Língua estrangeira","priority":"alta","incidence":15,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true},{"id":"lin-ef","name":"Educação física e cultura corporal","area":"ling","subject":"Educação física","priority":"alta","incidence":13,"bank":1,"level":"desenvolvendo","next":"Para chegar a Avançado: mais 2 questões, acertar uma questão média.","capped":true,"answers":3,"due":false},{"id":"lin-tic","name":"Tecnologias da informação e comunicação","area":"ling","subject":"Português","priority":"alta","incidence":13,"bank":1,"level":"basico","next":"Faltam 2 questões com bom desempenho para chegar a Desenvolvendo.","capped":true,"answers":1,"due":true}],"reviewsDue":["mat-porc","mat-graf","filo-ant","lin-estr","qui-org","geo-amb","mat-geoe","mat-estat","red-estr","fis-hidro","bio-bot","geo-agr","lin-interp","filo","mat-alg","mat-seq","mat-func","qui-termoq","fis-mod","fis-ener","geo-geopol","lin-fig","lin-lit","his-geral","lin-arte","mat-geop","lin-tic","qui-amb","qui-sol","fis-cine","fis-mag","qui-atom","lin-gram","fis-ondas","his-br","filo-cont","geo-urb","mat-prob","mat-razao","bio-eco","fis-elet","lin-gen","qui-cin","his-cont","qui-esteq","qui-rad","mat-medidas"],"pending":[{"topicId":"lin-gen","misses":7},{"topicId":"his-br","misses":6},{"topicId":"bio-eco","misses":5},{"topicId":"geo-amb","misses":4},{"topicId":"mat-prob","misses":4}],"league":{"name":"Intermediário","xp":2807,"next":{"name":"Avançado","minXp":4000,"missing":1193},"progress":0.5228},"streak":6,"todayPlan":{"total":3,"done":1,"minutesLeft":50},"answeredToday":0,"totalAnswers":216};
+const ICONS = {"calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","atom":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z\"/><path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","dna":"<path d=\"m10 16 1.5 1.5\"/><path d=\"m14 8-1.5-1.5\"/><path d=\"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993\"/><path d=\"m16.5 10.5 1 1\"/><path d=\"m17 6-2.891-2.891\"/><path d=\"M2 15c6.667-6 13.333 0 20-6\"/><path d=\"m20 9 .891.891\"/><path d=\"M3.109 14.109 4 15\"/><path d=\"m6.5 12.5 1 1\"/><path d=\"m7 18 2.891 2.891\"/><path d=\"M9 22c1.798-1.998 2.518-3.995 2.807-5.993\"/>","landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","book-open":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","book-marked":"<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","languages":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","pen-line":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","calendar-days":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","circle-play":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","settings-2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","log-in":"<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+const AREA_ICON = { mat: "calculator", nat: "flask-conical", ling: "book-open", hum: "landmark", red: "pen-line" };
+const SUBJECT_ICON = { "Matemática": "calculator", "Física": "atom", "Química": "flask-conical", "Biologia": "dna", "História": "landmark", "Geografia": "globe", "Filosofia": "scale", "Sociologia": "users", "Português": "book-open", "Literatura": "book-marked", "Artes": "palette", "Língua estrangeira": "languages", "Educação física": "activity", "Redação": "pen-line" };
+const LV_ORDER = ["nao_iniciado", "basico", "desenvolvendo", "avancado", "dominado"];
+const LV_LABEL = Object.fromEntries(D.levels.map((l) => [l.id, l.label]));
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007565"/><path fill="#fff" d="M15.37 44H20.54V36.49H23.35L27.35 44H33.02L28.47 35.67C30.88 34.58 32.26 32.44 32.26 29.42C32.26 24.97 29.23 22.17 24.31 22.17H15.37ZM20.54 32.4V26.36H23.21C25.64 26.36 26.9 27.39 26.9 29.42C26.9 31.46 25.64 32.4 23.22 32.4Z M33.73 44H48.86V39.78H38.9V35.04H48.09V30.9H38.9V26.39H48.88V22.17H33.73Z"/><rect x="14" y="49" width="36" height="4" rx="2" fill="#c8942d"/></svg>';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+const fmt = (n) => n.toLocaleString("pt-BR");
+const S = { op: "a", th: "light", st: "hist", dv: "pc", openSubject: null, openArea: null, tab: "ativo", pick: null, detail: null };
+
+// ---------- dados derivados (o que progress-map.ts fará na fase 17) ----------
+const isNew = () => S.st === "new";
+const lvl = (t) => (isNew() ? "nao_iniciado" : t.level);
+const good = (l) => l === "avancado" || l === "dominado";
+function subjectsOf(area) {
+  const names = [...new Set(D.topics.filter((t) => t.area === area).map((t) => t.subject))];
+  return names.map((name) => {
+    const ts = D.topics.filter((t) => t.area === area && t.subject === name).sort((a, b) => b.incidence - a.incidence || a.name.localeCompare(b.name));
+    return { name, area, topics: ts };
+  });
+}
+function stats(ts) {
+  const counts = Object.fromEntries(LV_ORDER.map((l) => [l, 0]));
+  ts.forEach((t) => counts[lvl(t)]++);
+  const started = ts.length - counts.nao_iniciado;
+  return { total: ts.length, counts, good: counts.avancado + counts.dominado, started, noData: started === 0 };
+}
+const areaTopics = (a) => D.topics.filter((t) => t.area === a);
+// Próximo recomendado: revisão pendente de maior incidência; senão o tópico de alta incidência ainda não iniciado.
+function nextTopic() {
+  if (isNew()) return null;
+  const due = D.topics.filter((t) => t.due).sort((a, b) => b.incidence - a.incidence);
+  return due[0] || D.topics.filter((t) => t.level === "nao_iniciado").sort((a, b) => b.incidence - a.incidence)[0];
+}
+const DUE_SHOWN = 5;
+
+// ---------- peças ----------
+function ring(level, size = 64, area = "mat") {
+  const step = LV_ORDER.indexOf(level);
+  const r = size / 2 - 4, c = 2 * Math.PI * r, seg = c / 4, gap = 4;
+  let arcs = "";
+  for (let i = 0; i < 4; i++) {
+    const on = i < step;
+    arcs += `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${on ? `var(--lv${Math.min(step, 4)})` : "var(--muted)"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${seg - gap} ${c - seg + gap}" stroke-dashoffset="${-i * seg + c / 4}" />`;
+  }
+  return `<svg class="ring" viewBox="0 0 ${size} ${size}" aria-hidden="true">${arcs}</svg>`;
+}
+function pctRing(value, size = 56, color = "currentColor", label = "") {
+  const r = size / 2 - 5, c = 2 * Math.PI * r;
+  const v = value == null ? 0 : value;
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true" style="flex:none">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="6"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c * v) / 100} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="${value == null ? 10 : 14}" fill="currentColor">${value == null ? "—" : value + "%"}</text></svg>${label}`;
+}
+function stackBar(st, onColor = false) {
+  if (st.noData) return `<div class="stack" role="img" aria-label="Ainda sem dados" style="background:${onColor ? "rgba(255,255,255,.25)" : "var(--muted)"}"></div>`;
+  const parts = LV_ORDER.filter((l) => st.counts[l] > 0).map((l, i) => `<span style="flex:${st.counts[l]};background:var(--lv${LV_ORDER.indexOf(l)})"></span>`).join("");
+  const label = LV_ORDER.filter((l) => st.counts[l]).map((l) => `${st.counts[l]} ${LV_LABEL[l]}`).join(", ");
+  return `<div class="stack" role="img" aria-label="${label}">${parts}</div>`;
+}
+const legend = () => `<div class="legend" aria-hidden="true">${LV_ORDER.map((l, i) => `<span><i style="background:var(--lv${i})"></i>${LV_LABEL[l]}</span>`).join("")}</div>`;
+function progressText(st) {
+  if (st.noData) return "Ainda sem dados";
+  return `${st.good} de ${st.total} em Avançado ou Dominado`;
+}
+function statStrip() {
+  if (isNew()) return `<div class="statstrip"><span class="stat">${ic("flame")} 0 dias seguidos</span><span class="stat">${ic("zap")} 0 XP</span><span class="league"><span>Liga Fundamentos</span><span class="bar" role="img" aria-label="0 de 400 XP"><span style="width:0"></span></span></span></div>`;
+  const L = D.league;
+  return `<div class="statstrip" aria-label="Seu progresso">
+    <span class="stat" title="Dias seguidos">${ic("flame")} ${D.streak} dias seguidos</span>
+    <span class="stat">${ic("zap")} ${fmt(L.xp)} XP</span>
+    <span class="league"><span>Liga ${L.name}</span><span class="bar" role="img" aria-label="Faltam ${fmt(L.next.missing)} XP para a liga ${L.next.name}"><span style="width:${Math.round(L.progress * 100)}%;background:var(--gold)"></span></span><span class="sub">${L.next.name}</span></span>
+  </div>`;
+}
+function countdown(compact) {
+  const E = D.exam;
+  const fmtD = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
+  return `<section class="count" aria-label="Contagem regressiva">
+    <div class="big">Faltam <b>${E.left}</b> dias para o ENEM ${E.year}</div>
+    <div class="sub">${fmtD(E.days[0])} e ${fmtD(E.days[1])} (data ${E.status}) · fase ${E.phase}${compact ? "" : ` · “${esc(D.motivation)}”`}</div>
+  </section>`;
+}
+function topbar(withBrand = false) {
+  const date = new Date(D.today + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  return `<div class="topbar"><span class="sub" style="font-weight:700;font-size:13px">${date[0].toUpperCase() + date.slice(1)}</span>
+    <span class="row" style="gap:2px"><span class="iconbtn">${ic("moon")}</span><span class="avatar" aria-label="Perfil de ana_estuda">A</span><span class="iconbtn">${ic("settings-2")}</span></span></div>`;
+}
+function continueCard(variant) {
+  if (isNew()) return "";
+  const t = nextTopic();
+  const lvT = LV_LABEL[t.level];
+  return `<section class="card" aria-labelledby="cont-${variant}" style="display:grid;gap:12px;${variant === "b" ? "" : ""}">
+    <div class="row between" style="flex-wrap:wrap;row-gap:2px"><h2 class="h-sec" id="cont-${variant}">Continue de onde parou</h2><span class="sub">Hoje: ${D.todayPlan.done} de ${D.todayPlan.total} blocos</span></div>
+    <div class="row" style="gap:12px">
+      <span class="unit-ico" style="background:var(--area-${t.area})">${ic(SUBJECT_ICON[t.subject] || AREA_ICON[t.area])}</span>
+      <span style="min-width:0"><b style="font-size:16px;display:block">Revisar ${esc(t.name)}</b><span class="sub">${t.subject} · nível ${lvT} · 3 questões, uns 5 minutos</span></span>
+    </div>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn primary ${variant === "b" ? "pill-btn" : ""}" type="button" style="flex:1 1 160px">Revisar agora ${ic("arrow-right")}</button><button class="btn secondary ${variant === "b" ? "pill-btn" : ""}" type="button" style="flex:1 1 120px">Plano de hoje</button></div>
+  </section>`;
+}
+function recommended(variant) {
+  if (isNew()) return "";
+  const due = D.topics.filter((t) => t.due).sort((a, b) => b.incidence - a.incidence).slice(0, 3);
+  const pend = D.pending.filter((p) => !due.some((t) => t.id === p.topicId)).slice(0, 2).map((p) => ({ ...D.topics.find((t) => t.id === p.topicId), misses: p.misses }));
+  const before = D.topics.filter((t) => !t.due && t.level !== "nao_iniciado").sort((a, b) => b.incidence - a.incidence).slice(0, 4);
+  const item = (t, kind) => `<li><span class="ico" style="background:color-mix(in oklab,var(--area-${t.area}) 18%,transparent);color:var(--area-${t.area})">${ic(kind === "rev" ? "rotate-ccw" : kind === "pend" ? "target" : "check")}</span>
+    <span class="txt"><b>${esc(t.name)}</b><span class="sub">${kind === "rev" ? "Revisão pendente · 3 questões" : kind === "pend" ? `${t.misses} erros recentes · veja a dica e a aula` : `Revisado · nível ${LV_LABEL[t.level]}`}</span></span>
+    ${kind === "prev" ? "" : `<button class="btn secondary sm ${variant === "b" ? "pill-btn" : ""}" type="button">${kind === "rev" ? "Revisar" : "Abrir"}</button>`}</li>`;
+  const body = S.tab === "ativo" ? due.map((t) => item(t, "rev")).join("") + pend.map((t) => item(t, "pend")).join("") : before.map((t) => item(t, "prev")).join("");
+  return `<section class="card" aria-labelledby="reco-${variant}" style="display:grid;gap:10px">
+    <div class="row between" style="flex-wrap:wrap"><h2 class="h-sec" id="reco-${variant}">Recomendado para você</h2>
+      <div class="tabs" role="tablist" aria-label="Recomendações"><button role="tab" type="button" data-tab="ativo" aria-selected="${S.tab === "ativo"}">Ativo</button><button role="tab" type="button" data-tab="anterior" aria-selected="${S.tab === "anterior"}">Anterior</button></div></div>
+    <ul class="reco" role="tabpanel">${body}</ul>
+    ${S.tab === "ativo" ? `<p class="sub" style="margin:0">Revisões pela revisão espaçada e pendências do Desempenho. Hoje: ${DUE_SHOWN} revisões no topo da fila.</p>` : `<p class="sub" style="margin:0">Tópicos que você já praticou e estão em dia.</p>`}
+  </section>`;
+}
+function shortcuts() {
+  const n = isNew();
+  const items = [
+    ["sun", "Hoje", n ? "3 blocos de 25 min" : `${D.todayPlan.total - D.todayPlan.done} blocos restantes`],
+    ["calendar-days", "Cronograma", "Amanhã: 3 blocos"],
+    ["library", "Conteúdos", n ? "72 tópicos" : `${D.topics.filter((t) => good(t.level)).length} em Avançado`],
+    ["list-checks", "Questões", n ? "5 do dia" : `${D.answeredToday} respondidas hoje`],
+    ["timer", "Simulado", "10 ou 20 questões"],
+    ["circle-play", "Aulas", "Por tópico"],
+    ["chart-column", "Desempenho", n ? "Ainda sem dados" : `${D.pending.length} pendências`],
+    ["trophy", "Ranking", "Com conta"],
+    ["user", "Perfil", "Conquistas e conta"],
+  ];
+  return `<section aria-labelledby="menu-x" style="display:grid;gap:10px"><h2 class="h-sec" id="menu-x">Menu</h2>
+    <ul class="shortcuts">${items.map(([i, t, s]) => `<li><a href="#" onclick="return false">${ic(i)}<b>${t}</b><span>${s}</span></a></li>`).join("")}</ul></section>`;
+}
+function bottomNav() {
+  const dueN = isNew() ? 0 : DUE_SHOWN;
+  const left = isNew() ? 3 : D.todayPlan.total - D.todayPlan.done;
+  const it = [["house", "Início", 1, 0], ["sun", "Hoje", 0, left], ["library", "Conteúdos", 0, 0], ["list-checks", "Questões", 0, 0], ["layout-grid", "Mais", 0, 0]];
+  return `<nav class="bottomnav" aria-label="Navegação">${it.map(([i, t, cur, b]) => `<a href="#" onclick="return false" ${cur ? 'aria-current="page"' : ""}>${ic(i)}${t}${b ? `<span class="badge" aria-label="${b} pendentes">${b}</span>` : ""}</a>`).join("")}</nav>`;
+}
+function sidebar() {
+  const left = isNew() ? 3 : D.todayPlan.total - D.todayPlan.done;
+  const g = (title, items) => `<div class="navgroup"><p>${title}</p>${items.map(([i, t, cur, c, role]) => `<a href="#" onclick="return false" ${cur ? 'aria-current="page"' : ""} class="${role ? "role" : ""}">${ic(i)}${t}${c ? `<span class="count-pill">${c}</span>` : ""}</a>`).join("")}</div>`;
+  return `<aside class="sidebar" aria-label="Menu"><div class="brand">${LOGO}Reta Enem</div>
+    ${g("Estudar", [["house", "Início", 1], ["sun", "Hoje", 0, left], ["calendar-days", "Cronograma"], ["library", "Conteúdos"], ["circle-play", "Aulas"]])}
+    ${g("Treinar", [["list-checks", "Questões"], ["timer", "Simulado"]])}
+    ${g("Acompanhar", [["chart-column", "Desempenho", 0, isNew() ? 0 : D.pending.length], ["trophy", "Ranking"]])}
+    ${g("Conta", [["user", "Perfil"], ["settings-2", "Ajustes"], ["clipboard-list", "Professor", 0, 0, 1]])}
+    <p class="sub" style="margin:auto 8px 0">"Professor" aparece só para quem tem o papel.</p></aside>`;
+}
+
+// ---------- Opção A ----------
+function aUnits() {
+  const nt = nextTopic();
+  const subs = ["mat", "nat", "ling", "hum", "red"].flatMap((a) => subjectsOf(a));
+  const openName = S.openSubject ?? (nt ? nt.subject : "Matemática");
+  return `<section aria-labelledby="map-a" style="display:grid;gap:10px">
+    <div class="row between"><h2 class="h-sec" id="map-a">Seu mapa de estudo</h2><span class="sub">Ordem por incidência</span></div>
+    ${legend()}
+    <ol class="units">${subs.map((s) => {
+      const st = stats(s.topics);
+      const open = s.name === openName;
+      const inProgress = nt && nt.subject === s.name;
+      const red = s.area === "red";
+      return `<li class="unit ${open ? "open" : ""}">
+        <div class="row">
+          <span class="unit-ico" style="background:var(--area-${s.area})">${ic(SUBJECT_ICON[s.name] || AREA_ICON[s.area])}</span>
+          <button type="button" data-subject="${esc(s.name)}" aria-expanded="${open}" style="all:unset;cursor:pointer;min-width:0;flex:1" aria-label="${esc(s.name)}: ${red ? "sem dados até existir correção de redação" : progressText(st)}">
+            <span class="unit-name">${esc(s.name)}</span><br><span class="sub">${red ? "Sem dados até existir correção de redação" : progressText(st)} · ${st.total} tópicos</span></button>
+          ${inProgress ? `<button class="btn primary sm" type="button">Continuar</button>` : `<span class="iconbtn" aria-hidden="true">${ic(open ? "chevron-down" : "chevron-right")}</span>`}
+        </div>
+        ${stackBar(st)}
+        ${open ? aTrail(s, nt) : ""}
+      </li>`;
+    }).join("")}</ol></section>`;
+}
+function aTrail(s, nt) {
+  return `<ol class="trail" aria-label="Trilha de ${esc(s.name)}, do que mais cai para o que menos cai">${s.topics.map((t, i) => {
+    const l = lvl(t);
+    const here = nt && nt.id === t.id;
+    const label = `${t.name}, ${t.priority === "alta" ? "alta incidência, " : ""}nível ${LV_LABEL[l]}${t.due && !isNew() ? ", revisão pendente" : ""}${here ? ", você está aqui" : ""}`;
+    return `<li class="step">
+      ${here ? `<span class="here-flag">${ic("map-pin").replace('class="i ', 'class="i " style="width:10px;height:10px" ')} Você está aqui</span>` : ""}
+      <button class="node ${here ? "here" : ""}" type="button" data-topic="${t.id}" aria-label="${esc(label)}">${ring(l)}<span class="num">${i + 1}</span>${t.due && !isNew() ? `<span class="dot">${ic("rotate-ccw")}</span>` : ""}</button>
+      <span class="step-name">${esc(t.name)}</span>
+      <span class="step-lv">${LV_LABEL[l]}${t.priority === "alta" ? ` · <span class="tag alta">Alta</span>` : ""}</span>
+    </li>`;
+  }).join("")}</ol>`;
+}
+function newUserPick(cards) {
+  const areas = ["mat", "nat", "ling", "hum", "red"];
+  return `<section class="card" aria-labelledby="pick-${cards ? "b" : "a"}" style="display:grid;gap:14px">
+    <div><h2 class="h-sec" id="pick-${cards ? "b" : "a"}" style="font-size:22px">Por onde você quer começar?</h2>
+    <p class="sub" style="margin:4px 0 0">Escolha uma área. Você pode estudar qualquer outra quando quiser.</p></div>
+    <ul class="pick ${cards ? "cards" : ""}">${areas.map((a) => {
+      const ts = areaTopics(a);
+      const alta = ts.filter((t) => t.priority === "alta").length;
+      const name = D.areas.find((x) => x.id === a).name;
+      return `<li><button type="button" data-pick="${a}" aria-pressed="${S.pick === a}">
+        <span class="unit-ico" style="background:var(--area-${a})">${ic(AREA_ICON[a])}</span>
+        <span><span class="t">${name}</span><span class="d">${ts.length} tópicos · ${alta} de alta incidência</span></span>
+        <span class="check">${ic("check")}</span></button></li>`;
+    }).join("")}</ul>
+    <button class="btn primary block ${cards ? "pill-btn" : ""}" type="button" ${S.pick ? "" : "disabled"}>${S.pick ? "Continuar" : "Escolha uma área para continuar"}</button>
+  </section>`;
+}
+function detailSheet() {
+  if (!S.detail) return "";
+  const t = D.topics.find((x) => x.id === S.detail);
+  const l = lvl(t);
+  const next = isNew() ? "Responda 3 questões deste tópico para ver o seu nível." : t.next || "Você está no nível mais alto deste tópico.";
+  return `<div class="scrim" data-close="1"></div><div class="sheet" role="dialog" aria-label="${esc(t.name)}">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="row between"><div><span class="sub">${t.subject}${t.priority === "alta" ? " · alta incidência" : ""}</span><h3 style="font-size:20px">${esc(t.name)}</h3></div>
+      <button class="iconbtn" type="button" data-close="1" aria-label="Fechar">${ic("x")}</button></div>
+    <div class="row" style="background:var(--muted);border-radius:14px;padding:10px"><span class="node" style="width:48px;height:48px;box-shadow:none;cursor:default">${ring(l, 48)}</span>
+      <span><b>Nível ${LV_LABEL[l]}</b><br><span class="sub">${esc(next)}</span></span></div>
+    ${t.capped ? `<p class="sub" style="margin:0">Faltam questões novas neste tópico para chegar a Dominado.</p>` : ""}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${t.due && !isNew() ? `<button class="btn primary" type="button" style="grid-column:1/-1">Revisar (3 questões)</button>` : ""}
+      <button class="btn ${t.due && !isNew() ? "secondary" : "primary"}" type="button" style="grid-column:1/-1">Estudar o tópico</button>
+      <button class="btn secondary sm" type="button">Fazer questões</button><button class="btn secondary sm" type="button">Ver aulas</button>
+    </div></div>`;
+}
+function optionA(w) {
+  const main = isNew()
+    ? `${countdown(false)}${newUserPick(false)}<section aria-labelledby="map-an" style="display:grid;gap:8px"><h2 class="h-sec" id="map-an">Seu mapa de estudo</h2><div class="empty-map">${ic("map-pin")}<b style="color:var(--foreground)">Ainda sem dados</b>O mapa mostra o seu nível em cada matéria depois das primeiras questões. Nada fica trancado: você pode abrir qualquer tópico em Conteúdos.</div></section>${shortcuts()}`
+    : `<div class="a-grid"><div class="a-col">${countdown(false)}${continueCard("a")}${aUnits()}</div><div class="a-col">${recommended("a")}${shortcuts()}</div></div>`;
+  return [`<div class="layout">${sidebar()}<div class="wrap">${topbar()}${statStrip()}${main}</div></div>`, `${bottomNav()}${detailSheet()}`];
+}
+
+// ---------- Opção B ----------
+function bFeatureCards() {
+  const n = isNew();
+  const cards = [
+    ["pri", "sun", "Plano de hoje", n ? "3 blocos · 75 min" : `${D.todayPlan.total - D.todayPlan.done} blocos · ${D.todayPlan.minutesLeft} min`],
+    ["mat", "list-checks", "Questões", n ? "5 do dia, para começar" : `${D.answeredToday} de 5 do dia`],
+    ["ling", "timer", "Simulado", "10 ou 20 questões · 3 min cada"],
+    ["hum", "circle-play", "Aulas", "Selecionadas por tópico"],
+    ["nat", "calendar-days", "Cronograma", "Amanhã: 3 blocos"],
+  ];
+  return `<section aria-label="Atalhos"><ul class="hscroll">${cards.map(([c, i, t, s]) => `<li><a class="fcard ${c}" href="#" onclick="return false"><h3>${t}</h3><p>${s}</p>${ic(i, "big-i")}</a></li>`).join("")}</ul></section>`;
+}
+function bMap() {
+  const nt = nextTopic();
+  const area = S.openArea ?? (nt ? nt.area : "mat");
+  const areas = ["mat", "nat", "ling", "hum", "red"];
+  const ts = areaTopics(area);
+  const st = stats(ts);
+  const subs = subjectsOf(area);
+  const sub = S.openSubject && subs.some((s) => s.name === S.openSubject) ? S.openSubject : subs[0].name;
+  const topics = subs.find((s) => s.name === sub).topics;
+  const name = D.areas.find((x) => x.id === area).name;
+  const pct = st.noData || area === "red" ? null : Math.round((st.good / st.total) * 100);
+  return `<section aria-labelledby="map-b" style="display:grid;gap:12px">
+    <h2 class="h-sec" id="map-b" style="font-size:22px">Seu mapa</h2>
+    <ul class="pills" aria-label="Áreas">${areas.map((a) => `<li><button type="button" data-area="${a}" aria-pressed="${a === area}">${ic(AREA_ICON[a])}${D.areas.find((x) => x.id === a).name}</button></li>`).join("")}</ul>
+    <div class="areacard fcard ${area}" style="width:auto;min-height:0">
+      <span style="color:#fff">${pctRing(pct, 72, "#fff")}</span>
+      <div style="min-width:0"><h3>${name}</h3><p>${area === "red" ? "Sem dados até existir correção de redação" : progressText(st)} · ${st.total} tópicos</p>${stackBar(st, true)}</div>
+    </div>
+    ${legend()}
+    ${subs.length > 1 ? `<ul class="pills" aria-label="Matérias">${subs.map((s) => `<li><button type="button" data-subject="${esc(s.name)}" aria-pressed="${s.name === sub}">${ic(SUBJECT_ICON[s.name])}${esc(s.name)}</button></li>`).join("")}</ul>` : ""}
+    <ul class="tgrid" aria-label="Tópicos de ${esc(sub)}, do que mais cai para o que menos cai">${topics.map((t) => {
+      const l = lvl(t);
+      const here = nt && nt.id === t.id;
+      const label = `${t.name}, ${t.priority === "alta" ? "alta incidência, " : ""}nível ${LV_LABEL[l]}${t.due && !isNew() ? ", revisão pendente" : ""}${here ? ", próximo" : ""}`;
+      return `<li><button class="tcard ${here ? "here" : ""}" type="button" data-topic="${t.id}" aria-label="${esc(label)}">
+        <span class="row between"><span class="node" style="width:40px;height:40px;box-shadow:none">${ring(l, 40)}</span>
+          <span class="row" style="gap:4px">${here ? `<span class="tag now">Próximo</span>` : ""}${t.due && !isNew() ? `<span class="tag rev">${ic("rotate-ccw").replace('class="i ', 'class="i " style="width:11px;height:11px" ')}Revisão</span>` : ""}</span></span>
+        <span class="nm">${esc(t.name)}</span>
+        <span class="sub">${LV_LABEL[l]}${t.priority === "alta" ? " · Alta incidência" : ""}</span></button></li>`;
+    }).join("")}</ul></section>`;
+}
+function bPillNav() {
+  const left = isNew() ? 3 : D.todayPlan.total - D.todayPlan.done;
+  const it = [["house", "Início", 1, 0], ["sun", "Hoje", 0, left], ["library", "Conteúdos", 0, 0], ["list-checks", "Questões", 0, 0], ["layout-grid", "Mais", 0, 0]];
+  return `<nav class="pillnav mobile" aria-label="Navegação">${it.map(([i, t, cur, b]) => `<a href="#" onclick="return false" ${cur ? 'aria-current="page"' : ""}>${ic(i)}${t}${b ? `<span class="badge" style="right:calc(50% - 20px)">${b}</span>` : ""}</a>`).join("")}</nav>`;
+}
+function bTopNav() {
+  const it = [["house", "Início", 1], ["sun", "Hoje"], ["library", "Conteúdos"], ["list-checks", "Questões"], ["timer", "Simulado"], ["chart-column", "Desempenho"]];
+  return `<nav class="topnav" aria-label="Navegação"><span class="brand" style="padding:0 8px 0 4px">${LOGO}</span>${it.map(([i, t, c]) => `<a href="#" onclick="return false" ${c ? 'aria-current="page"' : ""}>${ic(i)}${t}</a>`).join("")}<span class="sep"></span><a href="#" onclick="return false">${ic("layout-grid")}Mais</a><span class="avatar" style="margin-left:6px">A</span></nav>`;
+}
+function optionB() {
+  const hello = isNew() ? "Bem-vindo ao Reta Enem" : "Boa noite, ana_estuda";
+  const left = isNew()
+    ? `${newUserPick(true)}${bFeatureCards()}`
+    : `${continueCard("b")}${bFeatureCards()}${bMap()}`;
+  const right = isNew() ? `<section class="card" style="display:grid;gap:8px"><h2 class="h-sec">Recomendado para você</h2><div class="empty-map">Aparece depois das primeiras questões: revisões e pendências, com um toque para começar.</div></section>` : recommended("b");
+  return [`${bTopNav()}<div class="b-wrap wrap">
+    <div class="row between" style="flex-wrap:wrap;gap:8px"><h1 class="hello">${hello}</h1>${statStrip()}</div>
+    <div class="card fcard pri" style="width:auto;min-height:0;color:#fff;box-shadow:0 5px 0 color-mix(in oklab, black 22%, var(--c))">${countdown(true).replace('class="count"', 'class="count" style="color:#fff"').replace('class="sub"', 'class="sub" style="color:#fff;opacity:.92"').replace(/<b>/, '<b style="color:#fff">')}</div>
+    <div class="b-grid"><div style="display:grid;gap:16px;min-width:0">${left}</div><div style="display:grid;gap:16px;min-width:0">${right}${shortcutsB()}</div></div>
+  </div>`, `${bPillNav()}${detailSheet()}`];
+}
+function shortcutsB() {
+  const items = [["chart-column", "Desempenho", isNew() ? "Ainda sem dados" : `${D.pending.length} pendências`], ["trophy", "Ranking", "Com conta"], ["user", "Perfil", "Conquistas"], ["settings-2", "Ajustes", "Plano e tema"]];
+  return `<section aria-labelledby="mais-b" style="display:grid;gap:8px"><h2 class="h-sec" id="mais-b">Mais</h2><ul class="shortcuts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${items.map(([i, t, s]) => `<li><a href="#" onclick="return false">${ic(i)}<b>${t}</b><span>${s}</span></a></li>`).join("")}</ul></section>`;
+}
+
+// ---------- montagem ----------
+const TEXT = {
+  a: ["Opção A · Trilha", "Lista de matérias com o progresso de cada uma, como unidades de um curso. A matéria em andamento tem o botão Continuar, e ao abrir uma matéria os tópicos aparecem como etapas de um caminho, do que mais cai para o que menos cai. No computador, barra lateral com os 4 grupos do menu."],
+  b: ["Opção B · Cartões", "Atalhos em cartões grandes e coloridos que rolam para o lado, pílulas para escolher a área e a matéria, e os tópicos em uma grade de cartões com o nível de cada um. No computador, a navegação vira uma barra em pílula no topo."],
+};
+function render() {
+  document.getElementById("op-title").textContent = TEXT[S.op][0];
+  document.getElementById("op-desc").textContent = TEXT[S.op][1];
+  const targets = [["scr-phone", true], ["scr-pc", S.dv === "pc"], ["scr-tab", S.dv === "tab"]];
+  for (const [id, show] of targets) {
+    const el = document.getElementById(id);
+    if (!show) continue;
+    const old = el.querySelector(".scroller");
+    const keepScroll = old ? old.scrollTop : 0;
+    const [body, overlay] = S.op === "a" ? optionA() : optionB();
+    el.innerHTML = `<div class="app ${S.th === "dark" ? "dark" : ""}"><div class="scroller">${body}</div>${overlay}</div>`;
+    el.querySelector(".scroller").scrollTop = keepScroll;
+  }
+  document.getElementById("dev-pc").hidden = S.dv !== "pc";
+  document.getElementById("dev-tab").hidden = S.dv !== "tab";
+  document.getElementById("btn-demo").className = `app ${S.th === "dark" ? "dark" : ""}`;
+  for (const b of document.querySelectorAll("[data-op]")) b.setAttribute("aria-pressed", String(b.dataset.op === S.op));
+  for (const b of document.querySelectorAll("[data-th]")) b.setAttribute("aria-pressed", String(b.dataset.th === S.th));
+  for (const b of document.querySelectorAll("[data-st]")) b.setAttribute("aria-pressed", String(b.dataset.st === S.st));
+  for (const b of document.querySelectorAll("[data-dv]")) b.setAttribute("aria-pressed", String(b.dataset.dv === S.dv));
+  fit();
+}
+function fit() {
+  for (const [sc, w] of [["sc-pc", 1280], ["sc-tab", 768]]) {
+    const box = document.getElementById(sc);
+    const scr = box.firstElementChild;
+    const s = Math.min(1, box.clientWidth / w);
+    scr.style.transform = `scale(${s})`;
+    box.style.height = `${800 * s}px`;
+  }
+}
+document.querySelector(".controls").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.op) { S.op = b.dataset.op; S.detail = null; }
+  if (b.dataset.th) S.th = b.dataset.th;
+  if (b.dataset.st) { S.st = b.dataset.st; S.detail = null; S.pick = null; }
+  if (b.dataset.dv) S.dv = b.dataset.dv;
+  render();
+});
+document.getElementById("stage").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-subject],[data-topic],[data-tab],[data-pick],[data-area],[data-close]");
+  if (!b) return;
+  if (b.dataset.subject) S.openSubject = b.dataset.subject;
+  if (b.dataset.topic) S.detail = b.dataset.topic;
+  if (b.dataset.tab) S.tab = b.dataset.tab;
+  if (b.dataset.pick) S.pick = b.dataset.pick;
+  if (b.dataset.area) { S.openArea = b.dataset.area; S.openSubject = null; }
+  if (b.dataset.close) S.detail = null;
+  render();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.detail) { S.detail = null; render(); } });
+new ResizeObserver(fit).observe(document.getElementById("stage"));
+render();
+</script>
+
+</body>
+</html>
