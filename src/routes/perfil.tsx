@@ -25,11 +25,12 @@ import { areaScores, pendingSentence, pendingTopics } from "@/lib/performance";
 import { todayISO } from "@/lib/planner";
 import { clearAllData, streakOf, useAppState } from "@/lib/store";
 import { accountsEnabled } from "@/lib/supabase";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/perfil")({
   head: () => ({
     meta: [
-      { title: "Perfil — Reta Final ENEM" },
+      { title: pageTitle("Perfil") },
       { name: "description", content: "Seu resumo de estudo, conquistas e conta." },
     ],
   }),

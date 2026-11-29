@@ -10,17 +10,18 @@ import { LEAGUES, SHOW_TIME_FROM } from "@/lib/league-config";
 import type { LevelChoice } from "@/lib/quiz";
 import { QUESTION_BY_ID, QUESTIONS, type Question } from "@/lib/questions";
 import { answerQuestion, ensureDailyQuiz, moreQuestions, useAppState } from "@/lib/store";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/questoes")({
   head: () => ({
     meta: [
-      { title: "Questões do dia — Reta Final ENEM" },
+      { title: pageTitle("Questões do dia") },
       {
         name: "description",
         content:
           "Questões no estilo ENEM, com textos, gráficos, tabelas e imagens, em três níveis de dificuldade.",
       },
-      { property: "og:title", content: "Questões do dia — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Questões do dia") },
       {
         property: "og:description",
         content:

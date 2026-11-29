@@ -20,16 +20,17 @@ import {
   type SimuladoResult,
 } from "@/lib/simulado";
 import { recalc, recordAnswers, useAppState } from "@/lib/store";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/simulado")({
   head: () => ({
     meta: [
-      { title: "Mini-simulado — Reta Final ENEM" },
+      { title: pageTitle("Mini-simulado") },
       {
         name: "description",
         content: "Mini-simulados por área do ENEM, com cronômetro e correção comentada.",
       },
-      { property: "og:title", content: "Mini-simulado — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Mini-simulado") },
       { property: "og:type", content: "website" },
     ],
   }),

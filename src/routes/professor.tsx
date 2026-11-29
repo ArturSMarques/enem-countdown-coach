@@ -26,11 +26,12 @@ import {
   type TeacherClass,
 } from "@/lib/school";
 import { strongWeak } from "@/lib/study-summary";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/professor")({
   head: () => ({
     meta: [
-      { title: "Painel do professor — Reta Final ENEM" },
+      { title: pageTitle("Painel do professor") },
       { name: "description", content: "Turmas e resumo de estudo dos alunos." },
     ],
   }),

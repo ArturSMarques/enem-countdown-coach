@@ -64,6 +64,15 @@
   --popover-foreground: oklch(0.24 0.03 250);
   --primary: oklch(0.5 0.1 180);
   --primary-foreground: oklch(0.985 0.01 180);
+  --primary-press: oklch(0.38 0.09 180);
+  --border-strong: oklch(0.82 0.015 85);
+  /* Large colored shortcut tiles (white text, contrast above 6:1 in both themes). */
+  --tile-pri: oklch(0.45 0.09 180);
+  --tile-mat: oklch(0.48 0.13 250);
+  --tile-nat: oklch(0.48 0.12 155);
+  --tile-ling: oklch(0.5 0.15 40);
+  --tile-hum: oklch(0.48 0.1 70);
+  --tile-red: oklch(0.48 0.15 5);
   --secondary: oklch(0.94 0.015 85);
   --secondary-foreground: oklch(0.3 0.03 250);
   --muted: oklch(0.945 0.012 85);
@@ -105,6 +114,8 @@
   --popover-foreground: oklch(0.94 0.01 85);
   --primary: oklch(0.72 0.11 180);
   --primary-foreground: oklch(0.2 0.03 200);
+  --primary-press: oklch(0.55 0.1 180);
+  --border-strong: oklch(1 0 0 / 18%);
   --secondary: oklch(0.28 0.02 240);
   --secondary-foreground: oklch(0.92 0.01 85);
   --muted: oklch(0.27 0.02 240);
@@ -155,6 +166,56 @@
   0% { transform: scale(1); }
   40% { transform: scale(0.96); }
   100% { transform: scale(1); }
+}
+
+/*
+ * Buttons that "sink" when pressed (phase 16, option B): a bottom border that disappears on tap.
+ * Primary is filled; secondary has an outline. Pill-shaped, as in the chosen proposal.
+ */
+@layer components {
+  .btn-3d {
+    position: relative;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.25rem;
+    font-weight: 800;
+    font-size: 0.9375rem;
+    transition:
+      top 80ms ease,
+      box-shadow 80ms ease;
+  }
+  .btn-3d:active {
+    top: 3px;
+  }
+  .btn-3d-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 4px 0 var(--primary-press);
+  }
+  .btn-3d-primary:active {
+    box-shadow: 0 1px 0 var(--primary-press);
+  }
+  .btn-3d-secondary {
+    background: var(--card);
+    color: var(--primary);
+    border: 2px solid var(--border-strong);
+    box-shadow: 0 4px 0 var(--border-strong);
+  }
+  .btn-3d-secondary:active {
+    box-shadow: 0 1px 0 var(--border-strong);
+  }
+  .data-saver .btn-3d:active {
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d:active {
+    top: 0;
+  }
 }
 
 /* "Economia de dados" (Ajustes) and the system's "reduce motion": no animations or transitions. */

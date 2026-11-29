@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHeader } from "@/components/ui-bits";
 import { stopReminders } from "@/lib/reminders";
+import { pageTitle } from "@/lib/brand";
 
 /**
  * Link at the end of every reminder e-mail. It asks for one click instead of stopping on load,
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/descadastrar")({
   validateSearch: (s: Record<string, unknown>): { t?: string } =>
     typeof s["t"] === "string" ? { t: s["t"] } : {},
   head: () => ({
-    meta: [{ title: "Parar lembretes — Reta Final ENEM" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: pageTitle("Parar lembretes") }, { name: "robots", content: "noindex" }],
   }),
   component: Unsubscribe,
 });

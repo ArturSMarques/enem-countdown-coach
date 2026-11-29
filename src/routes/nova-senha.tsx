@@ -3,9 +3,10 @@ import { useState } from "react";
 import { PageHeader } from "@/components/ui-bits";
 import { PASSWORD_MIN } from "@/lib/account";
 import { updatePassword, useAccount } from "@/lib/account-store";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/nova-senha")({
-  head: () => ({ meta: [{ title: "Nova senha — Reta Final ENEM" }] }),
+  head: () => ({ meta: [{ title: pageTitle("Nova senha") }] }),
   component: NewPassword,
 });
 

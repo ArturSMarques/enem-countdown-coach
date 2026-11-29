@@ -3,13 +3,14 @@ import { LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
 import { CONTACT, DISCLAIMER, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { fmtDay } from "@/lib/planner";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/termos")({
   head: () => ({
     meta: [
-      { title: "Termos de Uso — Reta Final ENEM" },
+      { title: pageTitle("Termos de Uso") },
       { name: "description", content: "Termos de uso do Reta Enem, em linguagem simples." },
-      { property: "og:title", content: "Termos de Uso — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Termos de Uso") },
       { property: "og:type", content: "article" },
     ],
   }),

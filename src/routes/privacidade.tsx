@@ -4,16 +4,17 @@ import { LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
 import { CONTACT, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { fmtDay } from "@/lib/planner";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de Privacidade — Reta Final ENEM" },
+      { title: pageTitle("Política de Privacidade") },
       {
         name: "description",
         content: "Que dados o Reta Enem guarda, onde ficam e como apagar, em linguagem simples.",
       },
-      { property: "og:title", content: "Política de Privacidade — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Política de Privacidade") },
       { property: "og:type", content: "article" },
     ],
   }),

@@ -19,6 +19,7 @@ import { Route as CuradoriaRouteImport } from './routes/curadoria'
 import { Route as DescadastrarRouteImport } from './routes/descadastrar'
 import { Route as DesempenhoRouteImport } from './routes/desempenho'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as HojeRouteImport } from './routes/hoje'
 import { Route as NovaSenhaRouteImport } from './routes/nova-senha'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PerfilRouteImport } from './routes/perfil'
@@ -79,6 +80,11 @@ const DesempenhoRoute = DesempenhoRouteImport.update({
 const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HojeRoute = HojeRouteImport.update({
+  id: '/hoje',
+  path: '/hoje',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NovaSenhaRoute = NovaSenhaRouteImport.update({
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/descadastrar': typeof DescadastrarRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
+  '/hoje': typeof HojeRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/descadastrar': typeof DescadastrarRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
+  '/hoje': typeof HojeRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/descadastrar': typeof DescadastrarRoute
   '/desempenho': typeof DesempenhoRoute
   '/entrar': typeof EntrarRoute
+  '/hoje': typeof HojeRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/descadastrar'
     | '/desempenho'
     | '/entrar'
+    | '/hoje'
     | '/nova-senha'
     | '/onboarding'
     | '/perfil'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/descadastrar'
     | '/desempenho'
     | '/entrar'
+    | '/hoje'
     | '/nova-senha'
     | '/onboarding'
     | '/perfil'
@@ -266,6 +277,7 @@ export interface FileRouteTypes {
     | '/descadastrar'
     | '/desempenho'
     | '/entrar'
+    | '/hoje'
     | '/nova-senha'
     | '/onboarding'
     | '/perfil'
@@ -290,6 +302,7 @@ export interface RootRouteChildren {
   DescadastrarRoute: typeof DescadastrarRoute
   DesempenhoRoute: typeof DesempenhoRoute
   EntrarRoute: typeof EntrarRoute
+  HojeRoute: typeof HojeRoute
   NovaSenhaRoute: typeof NovaSenhaRoute
   OnboardingRoute: typeof OnboardingRoute
   PerfilRoute: typeof PerfilRoute
@@ -373,6 +386,13 @@ declare module '@tanstack/react-router' {
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoje': {
+      id: '/hoje'
+      path: '/hoje'
+      fullPath: '/hoje'
+      preLoaderRoute: typeof HojeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nova-senha': {
@@ -466,6 +486,7 @@ const rootRouteChildren: RootRouteChildren = {
   DescadastrarRoute: DescadastrarRoute,
   DesempenhoRoute: DesempenhoRoute,
   EntrarRoute: EntrarRoute,
+  HojeRoute: HojeRoute,
   NovaSenhaRoute: NovaSenhaRoute,
   OnboardingRoute: OnboardingRoute,
   PerfilRoute: PerfilRoute,

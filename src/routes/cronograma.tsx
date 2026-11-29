@@ -15,16 +15,17 @@ import {
   SHIFT_LABEL,
 } from "@/lib/planner";
 import { moveBlock, recalc, toggleBlock, useAppState } from "@/lib/store";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/cronograma")({
   head: () => ({
     meta: [
-      { title: "Cronograma — Reta Final ENEM" },
+      { title: pageTitle("Cronograma") },
       {
         name: "description",
         content: "Visão semanal e até o dia da prova, com cores por área e blocos arrastáveis.",
       },
-      { property: "og:title", content: "Cronograma — Reta Final ENEM" },
+      { property: "og:title", content: pageTitle("Cronograma") },
       {
         property: "og:description",
         content: "Seu cronograma até o ENEM, priorizado pelo que mais cai.",

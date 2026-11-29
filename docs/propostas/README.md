@@ -12,3 +12,5 @@ Para ver, baixe o arquivo e abra no navegador. O GitHub mostra só o código. A 
 **Dados:** os tópicos, as matérias, a incidência, a data do ENEM 2027, as ligas e os níveis de domínio vêm de `src/lib`. O aluno de exemplo tem um histórico de respostas criado para a demonstração. O nível de cada tópico foi calculado com as funções reais (`topicMastery`, `reviewsDue`, `pendingTopics`, `leagueOf`).
 
 **Identidade:** cores, fontes e o ícone "RE" são os do próprio app. Os ícones são do `lucide`, que o app já usa. As referências externas (Khan Academy, Duolingo, Knowunity, Brilliant) inspiraram só a organização. Nenhum logo, mascote, ilustração, cor de marca ou texto delas foi usado, e as capturas de tela dessas referências não estão no repositório.
+
+**Decisão da equipe:** opção **B · Cartões**, com o tema claro como padrão (o escuro continua opcional) e pensada para celular, tablet e computador. No computador, a navegação é a barra em pílula no topo. A fase 16 já segue essa escolha.

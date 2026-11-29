@@ -20,6 +20,7 @@ import {
 } from "@/lib/data";
 import { addLink, removeLink, useAppState } from "@/lib/store";
 import { normalizeResourceURL } from "@/lib/youtube";
+import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/aulas")({
   validateSearch: (s: Record<string, unknown>): { topic?: string | undefined } => ({
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/aulas")({
   }),
   head: () => ({
     meta: [
-      { title: "Aulas e criadores — Reta Final ENEM" },
+      { title: pageTitle("Aulas e criadores") },
       {
         name: "description",
         content: "Canais gratuitos recomendados para cada tópico do ENEM, e seus próprios links.",

@@ -6,6 +6,7 @@ import { PASSWORD_MIN, signUpProblem } from "@/lib/account";
 import { sendPasswordReset, signIn, signInWithGoogle, signUp } from "@/lib/account-store";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { accountsEnabled } from "@/lib/supabase";
+import { pageTitle } from "@/lib/brand";
 
 type Mode = "entrar" | "criar" | "senha";
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/entrar")({
   }),
   head: () => ({
     meta: [
-      { title: "Entrar — Reta Final ENEM" },
+      { title: pageTitle("Entrar") },
       { name: "description", content: "Entre ou crie sua conta para guardar o progresso." },
     ],
   }),
@@ -36,7 +37,7 @@ function SignInPage() {
         <p className="px-5 text-sm text-muted-foreground">
           Tudo continua funcionando, com o seu progresso salvo neste aparelho.{" "}
           <Link to="/" className="font-semibold text-primary">
-            Voltar para Hoje
+            Voltar para o Início
           </Link>
         </p>
       </div>
