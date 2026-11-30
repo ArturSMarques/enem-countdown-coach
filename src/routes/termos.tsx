@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalBody, LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
-import { CONTACT, DISCLAIMER, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
+import { CONTACT_EMAIL, DISCLAIMER, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { fmtDay } from "@/lib/planner";
 import { pageTitle } from "@/lib/brand";
 
@@ -101,7 +101,13 @@ function Terms() {
           Estes termos podem mudar quando o app ganhar novidades. Quando a mudança for importante, o
           app pede um novo aceite.
         </LegalSection>
-        <LegalSection title="Contato">Dúvidas ou pedidos: {CONTACT}.</LegalSection>
+        <LegalSection title="Contato">
+          Dúvidas ou pedidos: escreva para{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </LegalSection>
       </LegalBody>
     </div>
   );

@@ -2,7 +2,7 @@ import { TEACHER_NEVER_SEES, TEACHER_SEES } from "@/lib/school";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalBody, LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
-import { CONTACT, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
+import { CONTACT_EMAIL, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { fmtDay } from "@/lib/planner";
 import { pageTitle } from "@/lib/brand";
 
@@ -41,7 +41,11 @@ function Privacy() {
       >
         <LegalSection title="Quem é responsável">
           <p>
-            {RESPONSIBLE}, autora do site como Trabalho de Conclusão de Curso. Contato: {CONTACT}.
+            {RESPONSIBLE}, autora do site como Trabalho de Conclusão de Curso. Contato:{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary">
+              {CONTACT_EMAIL}
+            </a>
+            .
           </p>
         </LegalSection>
         <LegalSection title="Sem conta: o que fica neste aparelho">
@@ -190,7 +194,11 @@ function Privacy() {
               Perfil
             </Link>
             , trocar apelido, e-mail, senha e avatar e <strong>excluir a conta e os dados</strong>{" "}
-            do servidor.
+            do servidor. Para qualquer outro pedido ou dúvida sobre os seus dados, escreva para{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary">
+              {CONTACT_EMAIL}
+            </a>
+            .
           </p>
         </LegalSection>
         <LegalSection title="Menores de idade">

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { CONTACT_EMAIL } from "@/lib/legal";
 import {
   FEEDBACK_LABEL,
   FEEDBACK_RULES,
@@ -17,6 +18,7 @@ import {
 
 const SQL = readFileSync("supabase/migrations/0005_feedback_lembretes.sql", "utf8");
 const SCHEDULE = readFileSync("supabase/lembretes-agendar.sql", "utf8");
+const CONTACT_SQL = readFileSync("supabase/migrations/0006_contato.sql", "utf8");
 
 describe("SQL 0005: mesmas regras do app", () => {
   it("feedback: tamanho e limites por hora", () => {
@@ -125,5 +127,12 @@ describe("lembretes", () => {
     expect(daysText([5, 1, 3])).toBe("Seg, Qua e Sex");
     expect(daysText([6])).toBe("Sáb");
     expect(daysText([1, 2])).toBe("Seg e Ter");
+  });
+});
+
+describe("SQL 0006: contato nos lembretes", () => {
+  it("usa o mesmo e-mail de contato do app", () => {
+    expect(CONTACT_SQL).toContain(`select '${CONTACT_EMAIL}'`);
+    expect(CONTACT_SQL).toContain("Dúvidas: ");
   });
 });

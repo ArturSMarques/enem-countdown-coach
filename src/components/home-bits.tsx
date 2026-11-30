@@ -5,7 +5,7 @@ import { useAccount } from "@/lib/account-store";
 import { COURSE_BY_ID, courseLabel } from "@/lib/course-weights";
 import { AREA_ORDER, AREAS, MOTIVATION } from "@/lib/data";
 import { formatDays, resolveExam } from "@/lib/editions";
-import { acceptedCurrentTerms, DISCLAIMER } from "@/lib/legal";
+import { acceptedCurrentTerms, CONTACT_EMAIL, DISCLAIMER } from "@/lib/legal";
 import { leagueOf } from "@/lib/league";
 import {
   diffDays,
@@ -278,6 +278,9 @@ export function SiteFooter() {
         <Link to="/creditos" className="text-primary">
           Créditos e fontes
         </Link>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary">
+          Contato
+        </a>
       </p>
     </footer>
   );

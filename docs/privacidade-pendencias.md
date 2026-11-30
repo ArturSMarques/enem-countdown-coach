@@ -14,7 +14,7 @@ Antes de existirem **contas, ranking compartilhado ou IA externa** (seções 11 
 
 - [x] **Consentimento dos responsáveis (decisão 2):** a equipe escolheu cadastro aberto, com o responsável autorizando por um link enviado ao e-mail dele (fase 11). Mesmo assim, vale **validar essa forma com a escola ou o orientador** antes de divulgar.
 - [x] **Provedor de e-mail:** Resend configurado como SMTP do Supabase, com o domínio `retaenem.com.br` verificado (DKIM, SPF e DMARC no Registro.br). O e-mail de confirmação chegou a um Gmail de fora da equipe. Falta só conferir o link do responsável e o de nova senha (docs/supabase.md, item 3.1).
-- [ ] **Contato:** hoje aparece "fale com a equipe do projeto pela escola". Antes das contas, é preciso um e-mail ou canal oficial para pedidos de acesso, correção e exclusão.
+- [x] **Contato:** `contato@retaenem.com.br`, repassado para o Gmail da equipe (ImprovMX, com os registros MX no Registro.br). Aparece nos Termos, na Privacidade, no rodapé do site e nos lembretes por e-mail (`supabase/migrations/0006_contato.sql`). Quem lê: a equipe e o professor ou orientador; pedidos de acesso, correção e exclusão devem ser respondidos sem demora.
 - [x] **Servidor de dados e login (decisão 1):** Supabase (fase 11), com regras de acesso por linha.
 
 ## Regras para quando houver contas
