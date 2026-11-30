@@ -192,12 +192,15 @@ export function StudyMap({
   onArea,
   marked,
   onTopic,
+  lessonsSeen,
 }: {
   areas: AreaProgress[];
   area: Area;
   onArea: (a: Area) => void;
   marked: string | null;
   onTopic: (id: string) => void;
+  /** "X de Y aulas vistas" for a list of topics (kept apart from mastery). */
+  lessonsSeen: (topicIds: string[]) => { seen: number; total: number };
 }) {
   const a = areas.find((x) => x.area === area)!;
   const [subject, setSubject] = useState<string | null>(null);
@@ -262,6 +265,14 @@ export function StudyMap({
               : `${progressText(a)} · ${a.total} tópicos`}
           </p>
           {!essay && <LevelBar g={a} onColor />}
+          {(() => {
+            const w = lessonsSeen(a.topics.map((t) => t.topic.id));
+            return w.total > 0 ? (
+              <p className="text-xs font-semibold opacity-90">
+                Aulas: {w.seen} de {w.total} vistas (não muda o nível)
+              </p>
+            ) : null;
+          })()}
         </div>
       </div>
       {!essay && <LevelLegend />}
@@ -334,7 +345,15 @@ export function StudyMap({
 }
 
 /** Bottom sheet with the topic's level, what is missing, and where to go. */
-export function TopicSheet({ t, onClose }: { t: TopicProgress | null; onClose: () => void }) {
+export function TopicSheet({
+  t,
+  onClose,
+  lessonsSeen,
+}: {
+  t: TopicProgress | null;
+  onClose: () => void;
+  lessonsSeen: (topicIds: string[]) => { seen: number; total: number };
+}) {
   const essay = t?.topic.area === "red";
   return (
     <Sheet open={!!t} onOpenChange={(o) => !o && onClose()}>
@@ -365,6 +384,14 @@ export function TopicSheet({ t, onClose }: { t: TopicProgress | null; onClose: (
                 </p>
               </div>
             </div>
+            {(() => {
+              const w = lessonsSeen([t.topic.id]);
+              return w.total > 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  Aulas deste tópico: {w.seen} de {w.total} vistas. Assistir não muda o nível.
+                </p>
+              ) : null;
+            })()}
             <div className="grid grid-cols-2 gap-2">
               {t.due && (
                 <Link

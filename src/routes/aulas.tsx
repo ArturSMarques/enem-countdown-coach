@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LessonList } from "@/components/LessonList";
-import { lessonsOf } from "@/lib/lessons";
+import { lessonsOf, watchedStats, watchedText } from "@/lib/lessons";
 import { useLessons } from "@/lib/lessons-store";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -71,6 +71,15 @@ function Lessons() {
         ))}
       </div>
 
+      {(() => {
+        const inArea = lessons.filter((l) => TOPIC_BY_ID[l.topicId]?.area === area);
+        return inArea.length > 0 ? (
+          <p className="mt-2 px-5 text-xs font-semibold text-muted-foreground">
+            {AREAS[area].name}: {watchedText(watchedStats(inArea, state.lessonsWatched))}
+          </p>
+        ) : null;
+      })()}
+
       <div className="mt-3 px-5">
         <ExternalLinkHelp />
       </div>
@@ -80,9 +89,17 @@ function Lessons() {
           <div key={t.id} className="card-soft p-3.5">
             <button
               onClick={() => setOpen(open === t.id ? null : t.id)}
+              aria-expanded={open === t.id}
               className="flex w-full items-center justify-between gap-2 text-left"
             >
-              <span className="font-semibold">{t.name}</span>
+              <span className="min-w-0">
+                <span className="block font-semibold">{t.name}</span>
+                {open !== t.id && lessonsOf(t.id, lessons).length > 0 && (
+                  <span className="block text-xs text-muted-foreground">
+                    {watchedText(watchedStats(lessonsOf(t.id, lessons), state.lessonsWatched))}
+                  </span>
+                )}
+              </span>
               <AreaTag area={t.area} label={t.subject} />
             </button>
             {open === t.id && lessonsOf(t.id, lessons).length > 0 && (

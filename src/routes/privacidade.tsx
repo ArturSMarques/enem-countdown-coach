@@ -44,8 +44,9 @@ function Privacy() {
             No armazenamento do seu navegador (neste aparelho), o app guarda: as escolhas do plano
             (data da prova, horas, horários, dificuldade, metas e curso), o cronograma e os blocos
             concluídos, as respostas às questões (com o dia e o tempo gasto), os registros de
-            questões feitas fora do app, os seus links, a lista do dia da prova, os dias estudados,
-            o tema, a economia de dados e o aceite destes termos.
+            questões feitas fora do app, os seus links, as aulas que você marcou como vistas, a
+            lista do dia da prova, os dias estudados, o tema, a economia de dados e o aceite destes
+            termos.
           </p>
           <p>
             Sem conta, esses dados não saem do aparelho. Nunca pedimos nome, telefone, escola nem

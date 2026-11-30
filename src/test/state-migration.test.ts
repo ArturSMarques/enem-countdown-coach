@@ -108,7 +108,7 @@ describe("migration to version 3 (personalized plan)", () => {
 
   it("converts shift, difficulty and goal without losing anything", () => {
     const s = migrate(v2(v2cfg), today);
-    expect(s.version).toBe(3);
+    expect(s.version).toBe(STATE_VERSION);
     expect(s.config).toEqual({
       examDate: "2027-11-07",
       dateMode: "auto",
@@ -210,5 +210,53 @@ describe("terms acceptance", () => {
     expect(
       migrate({ ...v2(v2cfg), version: 3, termsAccepted }, "2026-11-27").termsAccepted,
     ).toEqual(termsAccepted);
+  });
+});
+
+describe("migration to version 4 (lessons watched)", () => {
+  const today = "2026-11-30";
+  const v3 = () => ({
+    ...v1("2027-11-07"),
+    version: 3,
+    attempts: [],
+    dataSaver: false,
+    termsAccepted: null,
+  });
+
+  it("a version 3 state gets an empty list of lessons watched and keeps everything else", () => {
+    const old = v3();
+    const s = migrate(old, today);
+    expect(s.version).toBe(4);
+    expect(STATE_VERSION).toBe(4);
+    expect(s.lessonsWatched).toEqual({});
+    expect(s.plan).toEqual(old.plan);
+    expect(s.quiz).toEqual(old.quiz);
+    expect(s.links).toEqual(old.links);
+  });
+
+  it("keeps valid marks and drops anything malformed", () => {
+    const s = migrate(
+      {
+        ...v3(),
+        version: 4,
+        lessonsWatched: {
+          "mat-porc:AAAAAAAAAAA": "2026-11-29",
+          semdoispontos: "2026-11-29",
+          "mat-porc:BBBBBBBBBBB": 5,
+          "mat-porc:CCCCCCCCCCC": "ontem",
+        },
+      },
+      today,
+    );
+    expect(s.lessonsWatched).toEqual({ "mat-porc:AAAAAAAAAAA": "2026-11-29" });
+    expect(migrate({ ...v3(), lessonsWatched: [] }, today).lessonsWatched).toEqual({});
+  });
+
+  it("migrating twice changes nothing", () => {
+    const once = migrate(
+      { ...v3(), lessonsWatched: { "mat-porc:AAAAAAAAAAA": "2026-11-29" } },
+      today,
+    );
+    expect(migrate(once, today)).toEqual(once);
   });
 });

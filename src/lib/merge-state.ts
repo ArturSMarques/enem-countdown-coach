@@ -39,6 +39,11 @@ export function mergeStates(local: State, remote: State): State {
 
   const quizDaily = { ...remote.quizDaily, ...local.quizDaily };
 
+  // Lessons watched: union; when both marked the same lesson, the earliest day stays.
+  const lessonsWatched = { ...remote.lessonsWatched };
+  for (const [k, day] of Object.entries(local.lessonsWatched ?? {}))
+    if (!lessonsWatched[k] || day < lessonsWatched[k]!) lessonsWatched[k] = day;
+
   const terms = [local.termsAccepted, remote.termsAccepted]
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
     .sort((a, b) => Number(b.version) - Number(a.version) || (a.day < b.day ? 1 : -1))[0];
@@ -57,6 +62,7 @@ export function mergeStates(local: State, remote: State): State {
     quiz,
     attempts,
     quizDaily,
+    lessonsWatched,
     checklistYear: local.checklistYear ?? remote.checklistYear,
     version: Math.max(local.version, remote.version),
   };
