@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AvatarPicker } from "@/components/Avatar";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { Chip, EmptyState, PageHeader, PillTabs } from "@/components/ui-bits";
 import { CloudOff } from "lucide-react";
 import { PASSWORD_MIN, signUpProblem } from "@/lib/account";
-import { sendPasswordReset, signIn, signInWithGoogle, signUp } from "@/lib/account-store";
+import { sendPasswordReset, signIn, signUp } from "@/lib/account-store";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { accountsEnabled } from "@/lib/supabase";
 import { pageTitle } from "@/lib/brand";
@@ -96,24 +97,10 @@ function SignInPage() {
   );
 }
 
-/** "Continuar com o Google": the Google account confirms the e-mail; the app then asks for the
- * nickname, age and terms once, on the profile page. */
 function GoogleButton() {
-  const [msg, setMsg] = useState("");
   return (
     <div>
-      <button
-        type="button"
-        onClick={async () => setMsg((await signInWithGoogle()) ?? "")}
-        className="btn-3d btn-3d-secondary w-full text-sm text-foreground"
-      >
-        Continuar com o Google
-      </button>
-      {msg && (
-        <p role="alert" className="mt-1 text-sm text-destructive">
-          {msg}
-        </p>
-      )}
+      <GoogleSignInButton />
       <p className="mt-4 flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
         ou use e-mail e senha
       </p>
