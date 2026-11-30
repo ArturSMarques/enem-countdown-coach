@@ -5,6 +5,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -162,6 +163,21 @@ function ThemeSync() {
   return null;
 }
 
+/**
+ * The page column. Most screens stay a single readable column; the Início uses two columns on
+ * wide screens (phase 17), so it gets more room.
+ */
+function MainColumn({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <div
+      className={`mx-auto min-h-screen pb-28 lg:pb-12 ${path === "/" ? "max-w-2xl lg:max-w-6xl" : "max-w-2xl"}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
@@ -170,12 +186,12 @@ function RootComponent() {
       <ServiceWorker />
       <AccountBoot />
       <AppNav />
-      <div className="mx-auto min-h-screen max-w-2xl pb-28 lg:pb-12">
+      <MainColumn>
         <Outlet />
         <div className="mt-8 flex justify-center px-5">
           <FeedbackDialog />
         </div>
-      </div>
+      </MainColumn>
     </QueryClientProvider>
   );
 }

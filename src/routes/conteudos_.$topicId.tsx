@@ -170,7 +170,7 @@ function TopicPage() {
       )}
 
       {reviewing && review.length > 0 && (
-        <section className="mt-6" aria-labelledby="review-title">
+        <section id="questoes" className="mt-6 scroll-mt-20" aria-labelledby="review-title">
           <h2 id="review-title" className="text-base font-bold">
             Revisão de hoje
           </h2>
@@ -196,7 +196,7 @@ function TopicPage() {
       )}
 
       {!reviewing && quick.length > 0 && (
-        <section className="mt-6">
+        <section id="questoes" className="mt-6 scroll-mt-20">
           <h2 className="text-base font-bold">Teste rápido</h2>
           <p className="text-xs text-muted-foreground">
             Questões do banco sobre este tópico. As respostas entram no Desempenho e definem o seu
