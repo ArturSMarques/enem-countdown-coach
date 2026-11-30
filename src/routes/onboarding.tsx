@@ -30,7 +30,7 @@ import {
   GOAL_SUGGESTION,
   suggestGoals,
 } from "@/lib/course-weights";
-import { Chip } from "@/components/ui-bits";
+import { Chip, PageHeader } from "@/components/ui-bits";
 import { APP_NAME, pageTitle } from "@/lib/brand";
 
 /** "Baixar meus dados": saves everything kept on this device as a JSON file. */
@@ -113,21 +113,18 @@ function Onboarding() {
   };
 
   return (
-    <div className="px-5 pb-10 pt-8">
-      <p className="text-sm font-bold uppercase tracking-widest text-primary">{APP_NAME}</p>
-      <h1 className="mt-2 text-3xl font-extrabold leading-tight">
-        Vamos montar seu plano personalizado
-      </h1>
-      <p className="mt-2 text-muted-foreground">
-        Com a data da prova, o seu tempo, a dificuldade de cada área e as suas metas, o app monta um
-        plano dia a dia. Você muda tudo depois em Ajustes.
-      </p>
+    <div className="pb-10">
+      <PageHeader
+        eyebrow={firstTime ? APP_NAME : "Ajustes"}
+        title={firstTime ? "Vamos montar seu plano personalizado" : "Seu plano e seus dados"}
+        subtitle="Com a data da prova, o seu tempo, a dificuldade de cada área e as suas metas, o app monta um plano dia a dia. Você muda tudo depois em Ajustes."
+      />
 
-      <div className="mt-8 space-y-5">
+      <div className="space-y-5 px-5">
         <section className="card-soft p-5" aria-labelledby="q-date">
-          <h2 id="q-date" className="text-sm font-bold">
+          <StepTitle id="q-date" step={1}>
             Data da prova
-          </h2>
+          </StepTitle>
           <div className="mt-3 flex flex-wrap gap-2">
             {(
               [
@@ -167,7 +164,7 @@ function Onboarding() {
             </div>
           )}
           {exam.edition && (
-            <div className="mt-4 rounded-xl bg-muted p-3 text-sm">
+            <div className="mt-4 rounded-2xl bg-muted p-3 text-sm">
               <p className="font-bold">
                 ENEM {exam.edition.year}: {formatDays(exam.edition.days)}
               </p>
@@ -182,9 +179,9 @@ function Onboarding() {
         </section>
 
         <section className="card-soft p-5" aria-labelledby="q-time">
-          <h2 id="q-time" className="text-sm font-bold">
+          <StepTitle id="q-time" step={2}>
             Quanto tempo por dia você consegue estudar?
-          </h2>
+          </StepTitle>
           <div className="mt-3 flex flex-wrap gap-2">
             {HOURS_OPTIONS.map((h) => (
               <Chip
@@ -203,7 +200,9 @@ function Onboarding() {
             </p>
           )}
 
-          <h2 className="mt-6 text-sm font-bold">Em que horários você estuda?</h2>
+          <h3 className="mt-6 font-display text-base font-extrabold">
+            Em que horários você estuda?
+          </h3>
           <p className="text-xs text-muted-foreground">
             Pode marcar mais de um. Cada horário recebe blocos de pelo menos 25 minutos; se o tempo
             do dia não der para todos, o plano alterna os horários ao longo da semana.
@@ -228,9 +227,9 @@ function Onboarding() {
         </section>
 
         <section className="card-soft p-5" aria-labelledby="q-diff">
-          <h2 id="q-diff" className="text-sm font-bold">
+          <StepTitle id="q-diff" step={3}>
             Quanta dificuldade você sente em cada área?
-          </h2>
+          </StepTitle>
           <p className="text-xs text-muted-foreground">
             De 1 (tranquilo) a 10 (muito difícil). Áreas mais difíceis ganham mais tempo no plano.
           </p>
@@ -265,16 +264,16 @@ function Onboarding() {
         </section>
 
         <section className="card-soft p-5" aria-labelledby="q-goals">
-          <h2 id="q-goals" className="text-sm font-bold">
+          <StepTitle id="q-goals" step={4}>
             Meta de nota em cada área (opcional)
-          </h2>
+          </StepTitle>
           <p className="text-xs text-muted-foreground">
             De 0 a 1000. Áreas com meta mais alta ganham mais tempo. Se deixar alguma em branco, ela
             recebe a média das outras.
           </p>
 
           {COURSES.length > 0 && (
-            <div className="mt-4 rounded-xl bg-muted p-3">
+            <div className="mt-4 rounded-2xl bg-muted p-3">
               <label htmlFor="course" className="text-xs font-semibold">
                 Curso que você quer (opcional)
               </label>
@@ -287,7 +286,7 @@ function Onboarding() {
                   else delete next.course;
                   setCfg(next);
                 }}
-                className="mt-1 w-full rounded-lg border bg-background px-2 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border-2 border-input bg-background px-2 py-2 text-sm"
               >
                 <option value="">Sem curso definido</option>
                 {COURSES.map((c) => (
@@ -323,7 +322,7 @@ function Onboarding() {
                         max={1000}
                         value={average}
                         onChange={(e) => setAverage(e.target.value)}
-                        className="mt-1 w-full rounded-lg border bg-background px-2 py-2 text-sm"
+                        className="mt-1 w-full rounded-xl border-2 border-input bg-background px-2 py-2 text-sm"
                       />
                     </div>
                     <button
@@ -331,7 +330,7 @@ function Onboarding() {
                       onClick={() =>
                         setGoals(goalInputsOf(suggestGoals(clampGoal(average), course.weights)))
                       }
-                      className="rounded-lg bg-primary px-3 py-2 text-sm font-bold text-primary-foreground"
+                      className="btn-3d btn-3d-primary px-4 py-2 text-sm"
                     >
                       Sugerir metas
                     </button>
@@ -356,7 +355,7 @@ function Onboarding() {
                   placeholder="Ex.: 700"
                   value={goals[a]}
                   onChange={(e) => setGoals({ ...goals, [a]: e.target.value })}
-                  className="mt-1 w-full rounded-xl border bg-background px-3 py-2 text-base"
+                  className="mt-1 w-full rounded-xl border-2 border-input bg-background px-3 py-2 text-base"
                 />
               </div>
             ))}
@@ -371,7 +370,7 @@ function Onboarding() {
           <section className="card-soft p-5" aria-labelledby="q-saver">
             <label className="flex items-start justify-between gap-3">
               <span>
-                <span id="q-saver" className="block text-sm font-bold">
+                <span id="q-saver" className="block font-display text-lg font-extrabold">
                   Economia de dados
                 </span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -391,7 +390,7 @@ function Onboarding() {
 
         {state.config && (
           <section className="card-soft p-5" aria-labelledby="q-data">
-            <h2 id="q-data" className="text-sm font-bold">
+            <h2 id="q-data" className="font-display text-lg font-extrabold">
               Seus dados
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -409,7 +408,7 @@ function Onboarding() {
               <button
                 type="button"
                 onClick={downloadData}
-                className="rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
+                className="btn-3d btn-3d-secondary px-3 py-1.5 text-xs"
               >
                 Baixar meus dados
               </button>
@@ -425,7 +424,7 @@ function Onboarding() {
                     nav({ to: "/onboarding" });
                   }
                 }}
-                className="rounded-lg border border-destructive/40 px-3 py-2 text-xs font-bold text-destructive"
+                className="rounded-full border-2 border-destructive/40 px-3 py-1.5 text-xs font-extrabold text-destructive hover:bg-destructive/10"
               >
                 Apagar todos os meus dados deste aparelho
               </button>
@@ -460,11 +459,40 @@ function Onboarding() {
         <button
           onClick={submit}
           disabled={mustAccept && !agreed}
-          className="w-full rounded-2xl bg-primary py-4 text-base font-bold text-primary-foreground shadow-lg transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-3d btn-3d-primary w-full py-4 text-base disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state.config ? "Salvar e recalcular plano" : "Criar meu plano"}
         </button>
       </div>
     </div>
+  );
+}
+
+/** Numbered question title: the four questions read as steps of one form. */
+function StepTitle({
+  id,
+  step,
+  children,
+}: {
+  id: string;
+  step: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <h2
+      id={id}
+      className="flex items-start gap-2.5 font-display text-lg font-extrabold leading-snug"
+    >
+      <span
+        className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary font-sans text-xs font-extrabold text-primary-foreground"
+        aria-hidden
+      >
+        {step}
+      </span>
+      <span>
+        {children}
+        <span className="sr-only"> (pergunta {step} de 4)</span>
+      </span>
+    </h2>
   );
 }

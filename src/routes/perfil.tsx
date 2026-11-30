@@ -4,7 +4,7 @@ import { AreaPentagon } from "@/components/AreaPentagon";
 import { Avatar, AvatarPicker } from "@/components/Avatar";
 import { ReminderSettings } from "@/components/ReminderSettings";
 import { RoleLinks, StudentClasses } from "@/components/school-bits";
-import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { Chip, Loading, PageHeader, StatCard } from "@/components/ui-bits";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { canSync, completeProfileProblem, NICKNAME_RULE, PASSWORD_MIN } from "@/lib/account";
 import {
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/perfil")({
 });
 
 const input = "mt-1 w-full rounded-xl border bg-background px-3 py-2 text-sm";
-const btn = "rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground";
+const btn = "btn-3d btn-3d-secondary px-3 py-1.5 text-xs";
 
 function ProfilePage() {
   const { state, ready } = useAppState();
@@ -56,6 +56,36 @@ function ProfilePage() {
   const achievements = achievementsOf(state, today);
   const pending = pendingTopics(state.attempts, today).slice(0, 3);
 
+  const conquistas = (
+    <section className="card-soft p-4" aria-labelledby="conquistas">
+      <h2 id="conquistas" className="font-display text-lg font-extrabold">
+        Conquistas{" "}
+        <span className="text-xs font-semibold text-muted-foreground">
+          {achievements.filter((a) => a.feita).length} de {achievements.length}
+        </span>
+      </h2>
+      <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {achievements.map((a) => (
+          <li
+            key={a.id}
+            className={`rounded-xl border p-3 text-xs ${a.feita ? "border-primary/40 bg-primary/10" : "bg-muted text-muted-foreground"}`}
+          >
+            <p className={`text-sm font-bold ${a.feita ? "text-primary" : ""}`}>
+              {a.feita ? "✓ " : ""}
+              {a.titulo}
+            </p>
+            <p className="mt-0.5">{a.condicao}</p>
+            {!a.feita && a.meta > 1 && (
+              <p className="mt-1 font-semibold">
+                {a.atual.toLocaleString("pt-BR")} de {a.meta.toLocaleString("pt-BR")}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
   return (
     <div>
       <PageHeader
@@ -63,12 +93,19 @@ function ProfilePage() {
         subtitle={profile ? "Sua conta e seu estudo" : "Seu estudo neste aparelho"}
       />
       <div className="space-y-4 px-5 pb-10">
-        <section className="card-soft flex items-center gap-4 p-4">
-          <Avatar id={profile?.avatar} size={64} />
+        <section className="card-soft flex items-center gap-4 p-4 sm:p-5">
+          <Avatar id={profile?.avatar} size={72} />
           <div className="min-w-0">
-            <p className="truncate text-lg font-extrabold">{profile?.apelido ?? "Você"}</p>
-            <p className="text-xs text-muted-foreground">
-              Liga {league.name} · {league.xp.toLocaleString("pt-BR")} XP
+            <p className="truncate font-display text-2xl font-extrabold leading-tight">
+              {profile?.apelido ?? "Você"}
+            </p>
+            <p className="mt-1 flex flex-wrap gap-1.5 text-xs font-bold">
+              <span className="rounded-full bg-primary/12 px-2 py-0.5 text-primary">
+                Liga {league.name}
+              </span>
+              <span className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground">
+                {league.xp.toLocaleString("pt-BR")} XP
+              </span>
             </p>
             <SyncLine />
             {profile && canSync(profile) && (
@@ -82,86 +119,69 @@ function ProfilePage() {
         <AccountCallout />
         <RoleLinks />
 
-        <section className="card-soft p-4" aria-labelledby="resumo">
-          <h2 id="resumo" className="text-base font-bold">
+        <section aria-labelledby="resumo">
+          <h2 id="resumo" className="mb-2 font-display text-lg font-extrabold">
             Resumo
           </h2>
-          <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
-            <Stat label="Dias seguidos" value={String(streakOf(state.studied))} />
-            <Stat
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <StatCard label="Dias seguidos" value={streakOf(state.studied)} />
+            <StatCard
               label="Horas estudadas"
               value={(minutes / 60).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
             />
-            <Stat label="Questões" value={String(answers)} />
-            <Stat label="Acerto" value={answers ? `${Math.round((hits / answers) * 100)}%` : "—"} />
-            <Stat label="XP" value={league.xp.toLocaleString("pt-BR")} />
-            <Stat label="Liga" value={league.name} />
-          </dl>
+            <StatCard label="Questões" value={answers} />
+            <StatCard
+              label="Acerto"
+              value={answers ? `${Math.round((hits / answers) * 100)}%` : "—"}
+            />
+            <StatCard label="XP" value={league.xp.toLocaleString("pt-BR")} />
+            <StatCard label="Liga" value={league.name} />
+          </div>
         </section>
 
-        <section className="card-soft p-4" aria-labelledby="desempenho">
-          <h2 id="desempenho" className="text-base font-bold">
-            Desempenho
-          </h2>
-          <AreaPentagon scores={areaScores(state.attempts, today)} />
-          {pending.length > 0 && (
-            <ul className="mt-3 space-y-1.5 text-sm">
-              {pending.map((p) => (
-                <li key={p.topicId}>{pendingSentence(p)}</li>
-              ))}
-            </ul>
-          )}
-          <Link to="/desempenho" className="mt-2 inline-block text-sm font-semibold text-primary">
-            Ver o desempenho completo
-          </Link>
-        </section>
-
-        <section className="card-soft p-4" aria-labelledby="conquistas">
-          <h2 id="conquistas" className="text-base font-bold">
-            Conquistas{" "}
-            <span className="text-xs font-semibold text-muted-foreground">
-              {achievements.filter((a) => a.feita).length} de {achievements.length}
-            </span>
-          </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {achievements.map((a) => (
-              <li
-                key={a.id}
-                className={`rounded-xl border p-3 text-xs ${a.feita ? "border-primary/40 bg-primary/10" : "bg-muted text-muted-foreground"}`}
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <div className="min-w-0 space-y-4">
+            <section className="card-soft p-4" aria-labelledby="desempenho">
+              <h2 id="desempenho" className="font-display text-lg font-extrabold">
+                Desempenho
+              </h2>
+              <AreaPentagon scores={areaScores(state.attempts, today)} />
+              {pending.length > 0 && (
+                <ul className="mt-3 space-y-1.5 text-sm">
+                  {pending.map((p) => (
+                    <li key={p.topicId}>{pendingSentence(p)}</li>
+                  ))}
+                </ul>
+              )}
+              <Link
+                to="/desempenho"
+                className="mt-2 inline-block text-sm font-semibold text-primary"
               >
-                <p className={`text-sm font-bold ${a.feita ? "text-primary" : ""}`}>
-                  {a.feita ? "✓ " : ""}
-                  {a.titulo}
-                </p>
-                <p className="mt-0.5">{a.condicao}</p>
-                {!a.feita && a.meta > 1 && (
-                  <p className="mt-1 font-semibold">
-                    {a.atual.toLocaleString("pt-BR")} de {a.meta.toLocaleString("pt-BR")}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
+                Ver o desempenho completo
+              </Link>
+            </section>
 
-        {profile && <StudentClasses />}
-        {profile && <ReminderSettings />}
-        {profile && <AccountSettings />}
+            {profile && conquistas}
+          </div>
+
+          <div className="min-w-0 space-y-4">
+            {profile ? (
+              <>
+                <StudentClasses />
+                <ReminderSettings />
+                <AccountSettings />
+              </>
+            ) : (
+              conquistas
+            )}
+          </div>
+        </div>
         {!profile && (
-          <Link to="/onboarding" className="block text-center text-sm font-semibold text-primary">
+          <Link to="/onboarding" className="btn-3d btn-3d-secondary w-full text-sm">
             Refazer o plano
           </Link>
         )}
       </div>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl bg-muted p-2">
-      <dt className="text-[11px] font-semibold text-muted-foreground">{label}</dt>
-      <dd className="text-base font-extrabold">{value}</dd>
     </div>
   );
 }
@@ -190,17 +210,17 @@ function AccountCallout() {
   if (!accountsEnabled || a.status === "off" || a.status === "loading") return null;
   if (a.status === "signed-out")
     return (
-      <section className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm">
-        <p className="font-semibold">Guarde seu progresso numa conta</p>
+      <section className="rounded-3xl border-2 border-primary/30 bg-primary/5 p-4 text-sm">
+        <p className="font-display text-base font-extrabold">Guarde seu progresso numa conta</p>
         <p className="mt-1 text-xs text-muted-foreground">
           Com conta, o progresso não se perde se você trocar de celular. O que já está neste
           aparelho vai junto.
         </p>
-        <div className="mt-2 flex gap-2">
+        <div className="mt-3 flex gap-2">
           <Link
             to="/entrar"
             search={{ modo: "criar" }}
-            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+            className="btn-3d btn-3d-primary px-3 py-1.5 text-xs"
           >
             Criar conta
           </Link>
@@ -215,7 +235,7 @@ function AccountCallout() {
   if (!p || canSync(p)) return null;
   return (
     <section
-      className="rounded-2xl border border-area-hum/50 bg-area-hum/10 p-4 text-sm"
+      className="rounded-3xl border-2 border-area-hum/50 bg-area-hum/10 p-4 text-sm"
       aria-live="polite"
     >
       <p className="font-semibold">Esperando a autorização do responsável</p>
@@ -277,7 +297,7 @@ function CompleteProfile() {
   return (
     <section className="card-soft space-y-4 p-4 text-sm" aria-labelledby="completar">
       <div>
-        <h2 id="completar" className="text-base font-bold">
+        <h2 id="completar" className="font-display text-lg font-extrabold">
           Complete seu cadastro
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -365,10 +385,7 @@ function CompleteProfile() {
             {msg}
           </p>
         )}
-        <button
-          disabled={busy}
-          className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60"
-        >
+        <button disabled={busy} className="btn-3d btn-3d-primary w-full disabled:opacity-60">
           {busy ? "Salvando…" : "Concluir cadastro"}
         </button>
       </form>
@@ -398,7 +415,7 @@ function AccountSettings() {
 
   return (
     <section className="card-soft space-y-4 p-4" aria-labelledby="config">
-      <h2 id="config" className="text-base font-bold">
+      <h2 id="config" className="font-display text-lg font-extrabold">
         Configurações da conta
       </h2>
       <div>
@@ -496,7 +513,7 @@ function AccountSettings() {
           Sair
         </button>
         <button
-          className="rounded-lg border border-destructive/40 px-3 py-2 text-xs font-bold text-destructive"
+          className="rounded-full border-2 border-destructive/40 px-3 py-1.5 text-xs font-extrabold text-destructive hover:bg-destructive/10"
           onClick={async () => {
             if (
               !confirm(

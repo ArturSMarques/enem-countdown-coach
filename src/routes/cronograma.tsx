@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { BlockCard } from "@/components/BlockCard";
-import { AreaTag, Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { AreaTag, Loading, PageHeader, PillTabs, Progress } from "@/components/ui-bits";
 import { AREA_ORDER, AREAS, TOPIC_BY_ID } from "@/lib/data";
 import {
   addDays,
@@ -76,21 +76,21 @@ function Schedule() {
         title="Cronograma"
         subtitle={`${total} dias até a prova`}
         right={
-          <button
-            onClick={recalc}
-            className="flex items-center gap-1.5 rounded-xl bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
-          >
-            <RefreshCw className="h-3.5 w-3.5" /> Repriorizar
+          <button onClick={recalc} className="btn-3d btn-3d-secondary px-4 py-2 text-sm">
+            <RefreshCw className="h-4 w-4" aria-hidden /> Repriorizar
           </button>
         }
       />
-      <div className="flex gap-2 px-5">
-        <Chip active={view === "semana"} onClick={() => setView("semana")}>
-          Semana
-        </Chip>
-        <Chip active={view === "prova"} onClick={() => setView("prova")}>
-          Até a prova
-        </Chip>
+      <div className="px-5">
+        <PillTabs
+          label="Período do cronograma"
+          value={view}
+          onChange={setView}
+          items={[
+            { id: "semana", label: "Semana" },
+            { id: "prova", label: "Até a prova" },
+          ]}
+        />
       </div>
       <p className="mt-3 px-5 text-xs text-muted-foreground">
         Fase atual: <strong>{phase}</strong>.
@@ -104,7 +104,7 @@ function Schedule() {
       </div>
 
       {moving && (
-        <div className="sticky top-0 z-30 mx-5 mt-3 rounded-2xl bg-primary p-3 text-sm font-semibold text-primary-foreground">
+        <div className="sticky top-0 z-30 mx-5 mt-3 rounded-2xl bg-primary p-3 text-sm font-semibold text-primary-foreground lg:top-[4.75rem]">
           Toque no dia de destino.{" "}
           <button className="underline" onClick={() => setMoving(null)}>
             Cancelar
@@ -113,7 +113,7 @@ function Schedule() {
       )}
 
       {view === "semana" ? (
-        <div className="mt-4 space-y-4 px-5">
+        <div className="mt-4 grid gap-4 px-5 lg:grid-cols-2 lg:items-start">
           {days.map((d) => {
             const blocks = state.plan[d] ?? [];
             const minutes = blocks.reduce((m, b) => m + b.minutes, 0);
@@ -139,7 +139,7 @@ function Schedule() {
                 }}
                 className={`rounded-3xl p-3 transition-colors ${overDay === d || moving ? "bg-accent" : "bg-muted/60"} ${isToday ? "ring-2 ring-primary" : ""}`}
               >
-                <h2 className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2 px-1 text-sm font-bold capitalize">
+                <h2 className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 px-1 font-display text-base font-extrabold capitalize">
                   <span>
                     {isToday ? "Hoje" : fmtDay(d, { weekday: "long" })}
                     <span className="ml-1.5 text-xs font-semibold text-muted-foreground">
@@ -154,6 +154,11 @@ function Schedule() {
                     )}
                   </span>
                 </h2>
+                {blocks.length > 0 && (
+                  <div className="mb-2 px-1">
+                    <Progress value={doneCount / blocks.length} />
+                  </div>
+                )}
                 <div className="space-y-2">
                   {blocks.length === 0 && (
                     <p className="px-1 text-xs text-muted-foreground">

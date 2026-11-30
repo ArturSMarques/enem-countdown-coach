@@ -103,7 +103,7 @@
 - [ ] Future suggestion: mind-map view (area → subject → topic as branches) on desktop; left out of phase 17 to keep the home clean.
 - [x] Phase 18: lessons watched (state version 4: `lessonsWatched`, migrate + merge + tests): "Marcar como vista" on every lesson, "X de Y aulas vistas" per topic, area, map card, topic sheet and home tile, always apart from mastery.
 - [x] Phase 19, batch A: kit in src/components/ui-bits.tsx (PageHeader, PillTabs, StatCard, EmptyState, skeleton Loading; AreaCard, LevelRing, LevelBar shared from map-bits) applied to Conteúdos, topic page (two columns on desktop), Aulas, Questões (pressable alternatives) and Simulado (option cards, fixed timer bar, result in cards).
-- [ ] Phase 19, batch B: Cronograma, Desempenho, Ranking, Perfil, Entrar, Onboarding.
+- [x] Phase 19, batch B: Cronograma (period pills, day progress, two columns on desktop), Desempenho (summary cards, two columns, empty note for manual records), Ranking (period pills, podium for the top 3, empty states), Perfil (header with avatar and league, stat cards, two columns), Entrar (centered card, Entrar/Criar conta pills) and Onboarding (numbered questions, 3D buttons); shared buttons and fields of school-bits now use the kit.
 - [ ] Phase 19, batch C: Professor, Curadoria, Admin, Termos, Privacidade, Créditos.
 - [ ] Phase 20: favicon and icons (waiting for the team's file).
 - [ ] Phase 21: accessibility, performance and closing review.

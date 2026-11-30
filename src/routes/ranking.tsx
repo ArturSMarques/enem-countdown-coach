@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Medal } from "lucide-react";
+import { CloudOff, Medal, ShieldCheck, Trophy, UserRound, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/Avatar";
-import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { EmptyState, Loading, PageHeader, PillTabs } from "@/components/ui-bits";
 import { canSync } from "@/lib/account";
 import {
   fetchMyPoints,
@@ -34,7 +34,7 @@ const leagueName = (points: number) =>
 function RankingPage() {
   const account = useAccount();
   return (
-    <div>
+    <div className="mx-auto max-w-xl">
       <PageHeader title="Ranking" subtitle="Só o apelido aparece" />
       <div className="space-y-4 px-5 pb-10">
         <Body status={account.status} />
@@ -48,7 +48,7 @@ function Body({ status }: { status: ReturnType<typeof useAccount>["status"] }) {
   const account = useAccount();
   if (!accountsEnabled || status === "off")
     return (
-      <Notice>
+      <Notice icon={CloudOff} title="Ranking indisponível neste site">
         O ranking precisa de conta, e as contas ainda não estão ativadas neste site. Seu XP e sua
         liga continuam funcionando neste aparelho.
       </Notice>
@@ -56,7 +56,7 @@ function Body({ status }: { status: ReturnType<typeof useAccount>["status"] }) {
   if (status === "loading") return <Loading />;
   if (status === "signed-out" || status === "no-profile")
     return (
-      <Notice>
+      <Notice icon={UserRound} title="O ranking é só com conta">
         Para ver o ranking e participar,{" "}
         <Link
           to={status === "signed-out" ? "/entrar" : "/perfil"}
@@ -69,7 +69,7 @@ function Body({ status }: { status: ReturnType<typeof useAccount>["status"] }) {
     );
   if (!canSync(account.profile))
     return (
-      <Notice>
+      <Notice icon={ShieldCheck} title="Falta a autorização do responsável">
         Seu responsável ainda não autorizou a conta. Até lá, suas respostas ficam só neste aparelho
         e você não aparece no ranking. Veja como pedir a autorização no{" "}
         <Link to="/perfil" className="font-semibold text-primary">
@@ -118,13 +118,12 @@ function Board() {
 
   return (
     <>
-      <div className="flex gap-2" role="tablist" aria-label="Período do ranking">
-        {PERIODS.map((p) => (
-          <Chip key={p.id} active={period === p.id} onClick={() => setPeriod(p.id)}>
-            {p.label}
-          </Chip>
-        ))}
-      </div>
+      <PillTabs
+        label="Período do ranking"
+        value={period}
+        onChange={setPeriod}
+        items={PERIODS.map((p) => ({ id: p.id, label: p.label }))}
+      />
 
       <section className="card-soft p-4" aria-label="Sua posição">
         <p className="text-sm font-bold">
@@ -148,7 +147,7 @@ function Board() {
             type="button"
             onClick={() => void toggle()}
             disabled={saving}
-            className="mt-3 rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
+            className="btn-3d btn-3d-secondary mt-3 px-3 py-1.5 text-xs"
           >
             {mine.aparece ? "Não quero aparecer no ranking" : "Quero aparecer no ranking"}
           </button>
@@ -158,29 +157,68 @@ function Board() {
       {rows === undefined ? (
         <Loading />
       ) : rows === null ? (
-        <Notice>
+        <Notice icon={CloudOff} title="Não deu para carregar">
           Não foi possível carregar o ranking agora. Confira a internet e tente de novo mais tarde.
         </Notice>
       ) : top.length === 0 ? (
-        <Notice>
-          Ninguém pontuou neste período ainda. Responda as questões do dia e seja o primeiro!
+        <Notice icon={Trophy} title="Ninguém pontuou ainda">
+          Responda as questões do dia com a conta e seja o primeiro deste período!
         </Notice>
       ) : (
-        <ol className="card-soft divide-y overflow-hidden p-0" aria-label="Classificação">
-          {top.map((r) => (
-            <Row key={`${r.posicao}-${r.apelido}`} r={r} />
-          ))}
-          {me && me.posicao > RANKING_RULES.top && (
-            <>
-              <li className="px-4 py-1 text-center text-xs text-muted-foreground" aria-hidden>
-                ⋯
-              </li>
-              <Row r={me} />
-            </>
-          )}
-        </ol>
+        <>
+          <Podium rows={top.filter((r) => r.posicao <= 3)} />
+          <ol className="card-soft divide-y overflow-hidden p-0" aria-label="Classificação">
+            {top.map((r) => (
+              <Row key={`${r.posicao}-${r.apelido}`} r={r} />
+            ))}
+            {me && me.posicao > RANKING_RULES.top && (
+              <>
+                <li className="px-4 py-1 text-center text-xs text-muted-foreground" aria-hidden>
+                  ⋯
+                </li>
+                <Row r={me} />
+              </>
+            )}
+          </ol>
+        </>
       )}
     </>
+  );
+}
+
+const PODIUM_ORDER = [2, 1, 3];
+const PODIUM_HEIGHT: Record<number, string> = { 1: "h-20", 2: "h-14", 3: "h-10" };
+
+/** The first three places, in the classic 2–1–3 order. Same data as the list below. */
+function Podium({ rows }: { rows: RankingRow[] }) {
+  if (rows.length === 0) return null;
+  return (
+    <div className="grid grid-cols-3 items-end gap-2" aria-hidden>
+      {PODIUM_ORDER.map((pos) => {
+        const r = rows.find((x) => x.posicao === pos);
+        return (
+          <div key={pos} className="flex min-w-0 flex-col items-center gap-1 text-center">
+            {r && (
+              <>
+                <Avatar id={r.avatar} size={pos === 1 ? 56 : 44} />
+                <span className="w-full truncate text-xs font-bold">
+                  {r.apelido}
+                  {r.eu ? " (você)" : ""}
+                </span>
+                <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+                  {fmt(r.pontos)} pts
+                </span>
+              </>
+            )}
+            <span
+              className={`flex w-full items-start justify-center rounded-t-2xl border-2 border-b-0 border-[var(--border-strong)] pt-1.5 font-display text-lg font-extrabold ${PODIUM_HEIGHT[pos]} ${pos === 1 ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}
+            >
+              {pos}º
+            </span>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -219,7 +257,7 @@ function Rules() {
   const R = RANKING_RULES;
   return (
     <section className="card-soft p-4 text-xs text-muted-foreground" aria-labelledby="regras">
-      <h2 id="regras" className="text-sm font-bold text-foreground">
+      <h2 id="regras" className="font-display text-base font-extrabold text-foreground">
         Como funciona
       </h2>
       <ul className="mt-2 list-disc space-y-1 pl-4">
@@ -247,6 +285,18 @@ function Rules() {
   );
 }
 
-function Notice({ children }: { children: React.ReactNode }) {
-  return <section className="card-soft p-4 text-sm">{children}</section>;
+function Notice({
+  icon,
+  title,
+  children,
+}: {
+  icon: LucideIcon;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <EmptyState icon={icon} title={title}>
+      {children}
+    </EmptyState>
+  );
 }
