@@ -1,6 +1,6 @@
 import { TEACHER_NEVER_SEES, TEACHER_SEES } from "@/lib/school";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalSection } from "@/components/LegalSection";
+import { LegalBody, LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
 import { CONTACT, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { fmtDay } from "@/lib/planner";
@@ -24,16 +24,21 @@ export const Route = createFileRoute("/privacidade")({
 function Privacy() {
   return (
     <div>
-      <PageHeader
-        title="Política de Privacidade"
-        subtitle={`Versão ${TERMS_VERSION}, atualizada em ${fmtDay(TERMS_UPDATED, { day: "numeric", month: "long", year: "numeric" })}`}
-      />
-      <article className="space-y-4 px-5 pb-10 text-sm leading-relaxed">
-        <p className="rounded-2xl bg-accent p-4 font-semibold text-accent-foreground">
-          Resumo: sem conta, tudo fica só neste aparelho. A conta é opcional: com ela, guardamos um
-          apelido, o e-mail e o seu progresso num servidor, para não perder nada ao trocar de
-          aparelho. Você pode baixar ou apagar seus dados quando quiser.
-        </p>
+      <LegalBody
+        header={
+          <PageHeader
+            title="Política de Privacidade"
+            subtitle={`Versão ${TERMS_VERSION}, atualizada em ${fmtDay(TERMS_UPDATED, { day: "numeric", month: "long", year: "numeric" })}`}
+          />
+        }
+        intro={
+          <p className="rounded-2xl bg-accent p-4 font-semibold text-accent-foreground">
+            Resumo: sem conta, tudo fica só neste aparelho. A conta é opcional: com ela, guardamos
+            um apelido, o e-mail e o seu progresso num servidor, para não perder nada ao trocar de
+            aparelho. Você pode baixar ou apagar seus dados quando quiser.
+          </p>
+        }
+      >
         <LegalSection title="Quem é responsável">
           <p>
             {RESPONSIBLE}, autora do site como Trabalho de Conclusão de Curso. Contato: {CONTACT}.
@@ -204,7 +209,7 @@ function Privacy() {
             inteligência artificial), o app avisa e pede um novo aceite.
           </p>
         </LegalSection>
-      </article>
+      </LegalBody>
     </div>
   );
 }

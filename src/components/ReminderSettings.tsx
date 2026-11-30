@@ -71,7 +71,7 @@ export function ReminderSettings() {
 
   return (
     <section className="card-soft p-4 text-sm" aria-labelledby="lembretes">
-      <h2 id="lembretes" className="text-base font-bold">
+      <h2 id="lembretes" className="font-display text-lg font-extrabold">
         Lembretes por e-mail
       </h2>
       {!allowed ? (

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalSection } from "@/components/LegalSection";
+import { LegalBody, LegalSection } from "@/components/LegalSection";
 import { PageHeader } from "@/components/ui-bits";
 import { CONTACT, DISCLAIMER, RESPONSIBLE, TERMS_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { fmtDay } from "@/lib/planner";
@@ -20,14 +20,19 @@ export const Route = createFileRoute("/termos")({
 function Terms() {
   return (
     <div>
-      <PageHeader
-        title="Termos de Uso"
-        subtitle={`Versão ${TERMS_VERSION}, atualizada em ${fmtDay(TERMS_UPDATED, { day: "numeric", month: "long", year: "numeric" })}`}
-      />
-      <article className="space-y-4 px-5 pb-10 text-sm leading-relaxed">
-        <p className="rounded-2xl bg-accent p-4 font-semibold text-accent-foreground">
-          {DISCLAIMER}
-        </p>
+      <LegalBody
+        header={
+          <PageHeader
+            title="Termos de Uso"
+            subtitle={`Versão ${TERMS_VERSION}, atualizada em ${fmtDay(TERMS_UPDATED, { day: "numeric", month: "long", year: "numeric" })}`}
+          />
+        }
+        intro={
+          <p className="rounded-2xl bg-accent p-4 font-semibold text-accent-foreground">
+            {DISCLAIMER}
+          </p>
+        }
+      >
         <LegalSection title="O que é o Reta Enem">
           É um site gratuito de apoio aos estudos para o ENEM, feito como Trabalho de Conclusão de
           Curso pela {RESPONSIBLE}. Ele monta um cronograma, sugere questões, revisões e aulas e
@@ -97,7 +102,7 @@ function Terms() {
           app pede um novo aceite.
         </LegalSection>
         <LegalSection title="Contato">Dúvidas ou pedidos: {CONTACT}.</LegalSection>
-      </article>
+      </LegalBody>
     </div>
   );
 }

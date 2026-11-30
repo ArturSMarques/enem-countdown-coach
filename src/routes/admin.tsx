@@ -8,7 +8,8 @@ import {
   primaryBtnClass,
   RoleGate,
 } from "@/components/school-bits";
-import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { EmptyState, Loading, PageHeader, PillTabs } from "@/components/ui-bits";
+import { Inbox, MessageSquare, Search, ShieldCheck } from "lucide-react";
 import { TOPIC_BY_ID } from "@/lib/data";
 import { adminFeedback, FEEDBACK_LABEL, resolveFeedback, type FeedbackRow } from "@/lib/feedback";
 import { QUESTION_BY_ID } from "@/lib/questions";
@@ -33,14 +34,15 @@ function AdminPage() {
       <PageHeader title="Administração" subtitle="Papéis e mensagens dos alunos" />
       <div className="space-y-4 px-5 pb-10">
         <RoleGate role="admin">
-          <div className="flex gap-2">
-            <Chip active={tab === "papeis"} onClick={() => setTab("papeis")}>
-              Papéis
-            </Chip>
-            <Chip active={tab === "feedback"} onClick={() => setTab("feedback")}>
-              Feedback
-            </Chip>
-          </div>
+          <PillTabs
+            label="Seção da administração"
+            value={tab}
+            onChange={setTab}
+            items={[
+              { id: "papeis" as const, label: "Papéis", icon: ShieldCheck },
+              { id: "feedback" as const, label: "Feedback", icon: MessageSquare },
+            ]}
+          />
           {tab === "papeis" ? <Roles /> : <FeedbackList />}
         </RoleGate>
       </div>
@@ -77,31 +79,43 @@ function FeedbackList() {
 
   return (
     <section className="card-soft p-4 text-sm" aria-labelledby="feedback-titulo">
-      <h2 id="feedback-titulo" className="text-base font-bold">
+      <h2 id="feedback-titulo" className="font-display text-lg font-extrabold">
         Mensagens dos alunos
       </h2>
-      <div className="mt-2 flex gap-2">
-        <Chip active={!solved} onClick={() => setSolved(false)}>
-          Abertas
-        </Chip>
-        <Chip active={solved} onClick={() => setSolved(true)}>
-          Resolvidas
-        </Chip>
-      </div>
+      <PillTabs
+        className="mt-3"
+        label="Situação das mensagens"
+        value={solved ? "resolvidas" : "abertas"}
+        onChange={(v) => setSolved(v === "resolvidas")}
+        items={[
+          { id: "abertas", label: "Abertas" },
+          { id: "resolvidas", label: "Resolvidas" },
+        ]}
+      />
       <Feedback msg={msg} />
       {rows === null ? (
         <Loading />
       ) : rows.length === 0 ? (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {solved ? "Nenhuma mensagem resolvida ainda." : "Nenhuma mensagem aberta. 🎉"}
-        </p>
+        <div className="mt-3">
+          <EmptyState
+            icon={Inbox}
+            title={solved ? "Nada resolvido ainda" : "Nenhuma mensagem aberta"}
+          >
+            {solved
+              ? "As mensagens marcadas como resolvidas aparecem aqui."
+              : "Quando um aluno reportar um erro ou der uma sugestão, a mensagem aparece aqui."}
+          </EmptyState>
+        </div>
       ) : (
-        <ul className="mt-3 divide-y">
+        <ul className="mt-3 space-y-3">
           {rows.map((row) => {
             const q = row.questao ? QUESTION_BY_ID[row.questao] : undefined;
             const topic = q ? TOPIC_BY_ID[q.topicId] : undefined;
             return (
-              <li key={row.id} className="space-y-1.5 py-3">
+              <li
+                key={row.id}
+                className="space-y-1.5 rounded-2xl border-2 border-[var(--border-strong)] p-3"
+              >
                 <p className="text-xs text-muted-foreground">
                   <span className="font-bold text-foreground">{FEEDBACK_LABEL[row.tipo]}</span> ·{" "}
                   {new Date(row.criado_em).toLocaleString("pt-BR", {
@@ -133,7 +147,7 @@ function FeedbackList() {
                     )}
                   </p>
                 )}
-                <p className="whitespace-pre-wrap rounded-lg bg-muted p-2">{row.texto}</p>
+                <p className="whitespace-pre-wrap rounded-xl bg-muted p-2.5">{row.texto}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     className={`${fieldClass} mt-0 min-w-0 flex-1`}
@@ -193,7 +207,7 @@ function Roles() {
 
   return (
     <section className="card-soft p-4 text-sm" aria-labelledby="papeis">
-      <h2 id="papeis" className="text-base font-bold">
+      <h2 id="papeis" className="font-display text-lg font-extrabold">
         Papéis
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">
@@ -222,13 +236,17 @@ function Roles() {
       {rows === null ? (
         <Loading />
       ) : rows.length === 0 ? (
-        <p className="mt-3 text-xs text-muted-foreground">Nenhuma conta encontrada.</p>
+        <div className="mt-3">
+          <EmptyState icon={Search} title="Nenhuma conta encontrada">
+            Confira o apelido e procure de novo.
+          </EmptyState>
+        </div>
       ) : (
-        <ul className="mt-3 divide-y">
+        <ul className="mt-3 space-y-2">
           {rows.map((r) => (
-            <li key={r.user_id} className="py-2.5">
+            <li key={r.user_id} className="rounded-2xl border-2 border-[var(--border-strong)] p-3">
               <div className="flex items-center gap-2">
-                <Avatar id={r.avatar} size={28} />
+                <Avatar id={r.avatar} size={36} />
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">
                     {r.apelido}

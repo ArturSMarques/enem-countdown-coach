@@ -8,9 +8,11 @@ import {
   fieldClass,
   primaryBtnClass,
   PublicNameForm,
+  smallFieldClass,
   RoleGate,
 } from "@/components/school-bits";
-import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { Loading, PageHeader, PillTabs } from "@/components/ui-bits";
+import { AREA_ICON } from "@/lib/area-style";
 import { useAccount } from "@/lib/account-store";
 import { AREAS, TOPIC_BY_ID, TOPICS, type Area } from "@/lib/data";
 import { LESSON_LEVEL_LABEL, LESSON_LEVELS, lessonURL, type LessonLevel } from "@/lib/lessons";
@@ -101,139 +103,149 @@ function Board() {
   const refused = mine.filter((r) => r.status === "recusada");
 
   return (
-    <>
-      <section className="card-soft space-y-3 p-4 text-sm" aria-label="Escolher tópico">
-        <div className="flex flex-wrap gap-2">
-          {AREA_IDS.map((a) => (
-            <Chip
-              key={a}
-              active={area === a}
-              onClick={() => {
-                setArea(a);
-                setTopic(TOPICS.find((t) => t.area === a)!.id);
-              }}
+    <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
+        <section className="card-soft space-y-3 p-4 text-sm" aria-label="Escolher tópico">
+          <PillTabs
+            label="Área"
+            value={area}
+            onChange={(a) => {
+              setArea(a);
+              setTopic(TOPICS.find((t) => t.area === a)!.id);
+            }}
+            items={AREA_IDS.map((a) => ({ id: a, label: AREAS[a].short, icon: AREA_ICON[a] }))}
+          />
+          <label className="block text-xs font-semibold">
+            Tópico
+            <select className={fieldClass} value={topic} onChange={(e) => setTopic(e.target.value)}>
+              {topics.map((t) => {
+                const c = count.get(t.id);
+                return (
+                  <option key={t.id} value={t.id}>
+                    {t.name} — {c?.aprovadas ?? 0} aprovada(s)
+                    {c?.candidatas ? `, ${c.candidatas} candidata(s)` : ""}
+                  </option>
+                );
+              })}
+            </select>
+          </label>
+          <Feedback msg={msg} />
+        </section>
+
+        <AddLesson topic={topic} onAdded={load} />
+      </div>
+
+      <div className="min-w-0 space-y-4">
+        {rows === null ? (
+          <Loading />
+        ) : (
+          <>
+            <LessonGroup
+              title="Aprovadas (aparecem aos alunos, nesta ordem)"
+              empty="Nenhuma aula aprovada neste tópico."
             >
-              {AREAS[a].short}
-            </Chip>
-          ))}
-        </div>
-        <label className="block text-xs font-semibold">
-          Tópico
-          <select className={fieldClass} value={topic} onChange={(e) => setTopic(e.target.value)}>
-            {topics.map((t) => {
-              const c = count.get(t.id);
-              return (
-                <option key={t.id} value={t.id}>
-                  {t.name} — {c?.aprovadas ?? 0} aprovada(s)
-                  {c?.candidatas ? `, ${c.candidatas} candidata(s)` : ""}
-                </option>
-              );
-            })}
-          </select>
-        </label>
-        <Feedback msg={msg} />
-      </section>
-
-      <AddLesson topic={topic} onAdded={load} />
-
-      {rows === null ? (
-        <Loading />
-      ) : (
-        <>
-          <LessonGroup
-            title="Aprovadas (aparecem aos alunos, nesta ordem)"
-            empty="Nenhuma aula aprovada neste tópico."
-          >
-            {approved.map((r, i) => (
-              <Row key={r.id} r={r} act={act}>
-                <button
-                  type="button"
-                  className={btnClass}
-                  aria-label="Subir"
-                  disabled={i === 0}
-                  onClick={() => void act(() => curationMove(r.id, -1), "Ordem alterada.")}
-                >
-                  <ArrowUp className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  className={btnClass}
-                  aria-label="Descer"
-                  disabled={i === approved.length - 1}
-                  onClick={() => void act(() => curationMove(r.id, 1), "Ordem alterada.")}
-                >
-                  <ArrowDown className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  className={btnClass}
-                  aria-pressed={r.recomendada}
-                  onClick={() =>
-                    void act(
-                      () => curationRecommend(r.id),
-                      r.recomendada ? "Recomendação retirada." : "Marcada como recomendada.",
-                    )
-                  }
-                >
-                  <Star className={`inline h-3.5 w-3.5 ${r.recomendada ? "fill-current" : ""}`} />{" "}
-                  {r.recomendada ? "Recomendada" : "Recomendar"}
-                </button>
-                <button
-                  type="button"
-                  className={btnClass}
-                  onClick={() => void act(() => curationDecide(r.id, "recusada"), "Aula recusada.")}
-                >
-                  Recusar
-                </button>
-              </Row>
-            ))}
-          </LessonGroup>
-          <LessonGroup
-            title="Candidatas (esperando decisão)"
-            empty="Nenhuma candidata neste tópico."
-          >
-            {candidates.map((r) => (
-              <Row key={r.id} r={r} act={act}>
-                <button
-                  type="button"
-                  className={primaryBtnClass}
-                  onClick={() => void act(() => curationDecide(r.id, "aprovada"), "Aula aprovada.")}
-                >
-                  Aprovar
-                </button>
-                <button
-                  type="button"
-                  className={btnClass}
-                  onClick={() => void act(() => curationDecide(r.id, "recusada"), "Aula recusada.")}
-                >
-                  Recusar
-                </button>
-              </Row>
-            ))}
-          </LessonGroup>
-          {refused.length > 0 && (
-            <details className="card-soft p-4 text-sm">
-              <summary className="cursor-pointer font-bold">Recusadas ({refused.length})</summary>
-              <ul className="mt-2 space-y-3">
-                {refused.map((r) => (
-                  <Row key={r.id} r={r} act={act}>
-                    <button
-                      type="button"
-                      className={btnClass}
-                      onClick={() =>
-                        void act(() => curationDecide(r.id, "candidata"), "Voltou para candidata.")
-                      }
-                    >
-                      Voltar para candidata
-                    </button>
-                  </Row>
-                ))}
-              </ul>
-            </details>
-          )}
-        </>
-      )}
-    </>
+              {approved.map((r, i) => (
+                <Row key={r.id} r={r} act={act}>
+                  <button
+                    type="button"
+                    className={btnClass}
+                    aria-label="Subir"
+                    disabled={i === 0}
+                    onClick={() => void act(() => curationMove(r.id, -1), "Ordem alterada.")}
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    className={btnClass}
+                    aria-label="Descer"
+                    disabled={i === approved.length - 1}
+                    onClick={() => void act(() => curationMove(r.id, 1), "Ordem alterada.")}
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    className={btnClass}
+                    aria-pressed={r.recomendada}
+                    onClick={() =>
+                      void act(
+                        () => curationRecommend(r.id),
+                        r.recomendada ? "Recomendação retirada." : "Marcada como recomendada.",
+                      )
+                    }
+                  >
+                    <Star className={`inline h-3.5 w-3.5 ${r.recomendada ? "fill-current" : ""}`} />{" "}
+                    {r.recomendada ? "Recomendada" : "Recomendar"}
+                  </button>
+                  <button
+                    type="button"
+                    className={btnClass}
+                    onClick={() =>
+                      void act(() => curationDecide(r.id, "recusada"), "Aula recusada.")
+                    }
+                  >
+                    Recusar
+                  </button>
+                </Row>
+              ))}
+            </LessonGroup>
+            <LessonGroup
+              title="Candidatas (esperando decisão)"
+              empty="Nenhuma candidata neste tópico."
+            >
+              {candidates.map((r) => (
+                <Row key={r.id} r={r} act={act}>
+                  <button
+                    type="button"
+                    className={primaryBtnClass}
+                    onClick={() =>
+                      void act(() => curationDecide(r.id, "aprovada"), "Aula aprovada.")
+                    }
+                  >
+                    Aprovar
+                  </button>
+                  <button
+                    type="button"
+                    className={btnClass}
+                    onClick={() =>
+                      void act(() => curationDecide(r.id, "recusada"), "Aula recusada.")
+                    }
+                  >
+                    Recusar
+                  </button>
+                </Row>
+              ))}
+            </LessonGroup>
+            {refused.length > 0 && (
+              <details className="card-soft p-4 text-sm">
+                <summary className="cursor-pointer font-display text-base font-extrabold">
+                  Recusadas ({refused.length})
+                </summary>
+                <ul className="mt-2 space-y-3">
+                  {refused.map((r) => (
+                    <Row key={r.id} r={r} act={act}>
+                      <button
+                        type="button"
+                        className={btnClass}
+                        onClick={() =>
+                          void act(
+                            () => curationDecide(r.id, "candidata"),
+                            "Voltou para candidata.",
+                          )
+                        }
+                      >
+                        Voltar para candidata
+                      </button>
+                    </Row>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -248,11 +260,13 @@ function LessonGroup({
 }) {
   return (
     <section className="card-soft p-4 text-sm">
-      <h2 className="text-base font-bold">{title}</h2>
+      <h2 className="font-display text-lg font-extrabold">{title}</h2>
       {children.length ? (
         <ul className="mt-2 space-y-3">{children}</ul>
       ) : (
-        <p className="mt-1 text-xs text-muted-foreground">{empty}</p>
+        <p className="mt-2 rounded-2xl border-2 border-dashed border-[var(--border-strong)] p-3 text-center text-xs text-muted-foreground">
+          {empty}
+        </p>
       )}
     </section>
   );
@@ -274,7 +288,7 @@ function Row({
         alt=""
         onError={(e) => (e.currentTarget.style.visibility = "hidden")}
         loading="lazy"
-        className="h-16 w-28 shrink-0 rounded-lg bg-muted object-cover"
+        className="h-16 w-28 shrink-0 rounded-xl bg-muted object-cover"
       />
       <div className="min-w-0 flex-1 space-y-1.5">
         <ExternalResourceLink href={lessonURL({ videoId: r.video_id })} copyable={false}>
@@ -290,7 +304,7 @@ function Row({
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
           <select
-            className="rounded-lg border bg-background px-2 py-1.5 text-xs"
+            className={smallFieldClass}
             aria-label="Nível da aula"
             value={r.nivel}
             onChange={(e) =>
@@ -353,7 +367,7 @@ function AddLesson({ topic, onAdded }: { topic: string; onAdded: () => Promise<v
 
   return (
     <section className="card-soft p-4 text-sm" aria-labelledby="sugerir">
-      <h2 id="sugerir" className="text-base font-bold">
+      <h2 id="sugerir" className="font-display text-lg font-extrabold">
         Sugerir uma aula em {TOPIC_BY_ID[topic]?.name}
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">
@@ -380,12 +394,12 @@ function AddLesson({ topic, onAdded }: { topic: string; onAdded: () => Promise<v
         </button>
       </div>
       {info && (
-        <div className="mt-3 flex gap-3 rounded-xl border p-3">
+        <div className="mt-3 flex gap-3 rounded-2xl border-2 border-[var(--border-strong)] p-3">
           <img
             src={`https://i.ytimg.com/vi/${info.videoId}/mqdefault.jpg`}
             alt=""
             onError={(e) => (e.currentTarget.style.visibility = "hidden")}
-            className="h-16 w-28 shrink-0 rounded-lg bg-muted object-cover"
+            className="h-16 w-28 shrink-0 rounded-xl bg-muted object-cover"
           />
           <div className="min-w-0 flex-1 space-y-2">
             <ExternalResourceLink href={lessonURL(info)} copyable={false}>
@@ -394,7 +408,7 @@ function AddLesson({ topic, onAdded }: { topic: string; onAdded: () => Promise<v
             <p className="text-xs text-muted-foreground">{info.canal}</p>
             <div className="flex flex-wrap gap-2">
               <select
-                className="rounded-lg border bg-background px-2 py-1.5 text-xs"
+                className={smallFieldClass}
                 aria-label="Nível da nova aula"
                 value={nivel}
                 onChange={(e) => setNivel(e.target.value as LessonLevel)}
@@ -406,7 +420,7 @@ function AddLesson({ topic, onAdded }: { topic: string; onAdded: () => Promise<v
                 ))}
               </select>
               <input
-                className="w-28 rounded-lg border bg-background px-2 py-1.5 text-xs"
+                className={`${smallFieldClass} w-36`}
                 placeholder="Duração (ex.: 18 min)"
                 aria-label="Duração (opcional)"
                 maxLength={20}

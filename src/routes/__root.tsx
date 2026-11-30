@@ -168,7 +168,17 @@ function ThemeSync() {
  * Conteúdos and topic pages, Cronograma, Desempenho, Perfil) use two or three columns on wide
  * screens, so they get more room.
  */
-const WIDE = ["/", "/conteudos", "/cronograma", "/desempenho", "/perfil"];
+const WIDE = [
+  "/",
+  "/conteudos",
+  "/cronograma",
+  "/desempenho",
+  "/perfil",
+  "/professor",
+  "/curadoria",
+  "/termos",
+  "/privacidade",
+];
 
 function MainColumn({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });

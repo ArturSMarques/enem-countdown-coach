@@ -9,7 +9,8 @@ import {
   PublicNameForm,
   RoleGate,
 } from "@/components/school-bits";
-import { Loading, PageHeader } from "@/components/ui-bits";
+import { EmptyState, Loading, PageHeader, StatCard } from "@/components/ui-bits";
+import { Eye, School, Users } from "lucide-react";
 import { useAccount } from "@/lib/account-store";
 import { AREAS } from "@/lib/data";
 import { fmtDay } from "@/lib/planner";
@@ -44,25 +45,34 @@ function TeacherPage() {
   return (
     <div>
       <PageHeader title="Painel do professor" subtitle="Suas turmas e o estudo dos alunos" />
-      <div className="space-y-4 px-5 pb-10">
+      <div className="px-5 pb-10">
         <RoleGate role="professor">
-          <PublicNameForm purpose="Os alunos veem este nome antes de entrar na sua turma." />
-          <Classes />
-          <section className="card-soft p-4 text-xs text-muted-foreground">
-            <p className="font-semibold text-foreground">O que você vê de cada aluno</p>
-            <ul className="mt-1 list-disc pl-4">
-              {TEACHER_SEES.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <p className="mt-1">
-              Você não vê o e-mail, as respostas uma a uma, o plano, as metas nem os links do aluno.
-            </p>
-            <p className="mt-1">
-              O resumo é calculado no aparelho do aluno e atualizado quando ele usa o app com a
-              conta.
-            </p>
-          </section>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+            <div className="min-w-0">
+              <Classes />
+            </div>
+            <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
+              <PublicNameForm purpose="Os alunos veem este nome antes de entrar na sua turma." />
+              <section className="card-soft p-4 text-xs text-muted-foreground">
+                <p className="flex items-center gap-1.5 font-display text-base font-extrabold text-foreground">
+                  <Eye className="h-4 w-4" aria-hidden /> O que você vê de cada aluno
+                </p>
+                <ul className="mt-1 list-disc pl-4">
+                  {TEACHER_SEES.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <p className="mt-1">
+                  Você não vê o e-mail, as respostas uma a uma, o plano, as metas nem os links do
+                  aluno.
+                </p>
+                <p className="mt-1">
+                  O resumo é calculado no aparelho do aluno e atualizado quando ele usa o app com a
+                  conta.
+                </p>
+              </section>
+            </div>
+          </div>
         </RoleGate>
       </div>
     </div>
@@ -92,66 +102,77 @@ function Classes() {
     await load();
   };
 
+  const students = (rows ?? []).reduce((n, t) => n + t.alunos, 0);
   return (
-    <section className="card-soft p-4 text-sm" aria-labelledby="minhas-turmas">
-      <h2 id="minhas-turmas" className="text-base font-bold">
-        Turmas
-      </h2>
-      <div className="mt-2 flex gap-2">
-        <input
-          className={`${fieldClass} mt-0`}
-          placeholder="Nome da nova turma (ex.: 3º ano A)"
-          value={nome}
-          maxLength={60}
-          onChange={(e) => setNome(e.target.value)}
-          aria-label="Nome da nova turma"
-        />
-        <button
-          type="button"
-          className={primaryBtnClass}
-          disabled={nome.trim().length < 2 || !account.publicName}
-          onClick={() => void create()}
-        >
-          Criar
-        </button>
-      </div>
-      <Feedback msg={msg} />
-      {rows === null ? (
-        <Loading />
-      ) : rows.length === 0 ? (
-        <p className="mt-3 text-xs text-muted-foreground">
-          Nenhuma turma ainda. Crie uma e passe o código para os alunos entrarem pelo Perfil.
-        </p>
-      ) : (
-        <ul className="mt-3 space-y-3">
-          {rows.map((t) => (
-            <li key={t.id} className="rounded-xl border p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-bold">{t.nome}</p>
-                  <p className="text-xs text-muted-foreground">
-                    Código{" "}
-                    <span className="font-mono text-sm font-bold tracking-widest text-foreground">
-                      {t.codigo}
-                    </span>{" "}
-                    · {t.alunos} {t.alunos === 1 ? "aluno" : "alunos"}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  className={btnClass}
-                  aria-expanded={open === t.id}
-                  onClick={() => setOpen(open === t.id ? null : t.id)}
-                >
-                  {open === t.id ? "Fechar" : "Ver alunos"}
-                </button>
-              </div>
-              {open === t.id && <ClassDetail turma={t} onChanged={load} />}
-            </li>
-          ))}
-        </ul>
+    <div className="space-y-4">
+      {rows && rows.length > 0 && (
+        <div className="grid grid-cols-2 gap-2">
+          <StatCard label="Turmas" value={rows.length} />
+          <StatCard label="Alunos" value={students} hint="somando todas as turmas" />
+        </div>
       )}
-    </section>
+      <section className="card-soft p-4 text-sm" aria-labelledby="minhas-turmas">
+        <h2 id="minhas-turmas" className="font-display text-lg font-extrabold">
+          Turmas
+        </h2>
+        <div className="mt-2 flex gap-2">
+          <input
+            className={`${fieldClass} mt-0`}
+            placeholder="Nome da nova turma (ex.: 3º ano A)"
+            value={nome}
+            maxLength={60}
+            onChange={(e) => setNome(e.target.value)}
+            aria-label="Nome da nova turma"
+          />
+          <button
+            type="button"
+            className={primaryBtnClass}
+            disabled={nome.trim().length < 2 || !account.publicName}
+            onClick={() => void create()}
+          >
+            Criar
+          </button>
+        </div>
+        <Feedback msg={msg} />
+        {rows === null ? (
+          <Loading />
+        ) : rows.length === 0 ? (
+          <div className="mt-3">
+            <EmptyState icon={School} title="Nenhuma turma ainda">
+              Crie uma e passe o código para os alunos entrarem pelo Perfil.
+            </EmptyState>
+          </div>
+        ) : (
+          <ul className="mt-3 space-y-3">
+            {rows.map((t) => (
+              <li key={t.id} className="rounded-2xl border-2 border-[var(--border-strong)] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-bold">{t.nome}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Código{" "}
+                      <span className="font-mono text-sm font-bold tracking-widest text-foreground">
+                        {t.codigo}
+                      </span>{" "}
+                      · {t.alunos} {t.alunos === 1 ? "aluno" : "alunos"}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className={btnClass}
+                    aria-expanded={open === t.id}
+                    onClick={() => setOpen(open === t.id ? null : t.id)}
+                  >
+                    {open === t.id ? "Fechar" : "Ver alunos"}
+                  </button>
+                </div>
+                {open === t.id && <ClassDetail turma={t} onChanged={load} />}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
   );
 }
 
@@ -222,9 +243,11 @@ function ClassDetail({
       {rows === null ? (
         <Loading />
       ) : rows.length === 0 ? (
-        <p className="mt-2 text-xs text-muted-foreground">
-          Nenhum aluno ainda. Eles entram pelo Perfil, com o código {turma.codigo}.
-        </p>
+        <div className="mt-2">
+          <EmptyState icon={Users} title="Nenhum aluno ainda">
+            Eles entram pelo Perfil, com o código {turma.codigo}.
+          </EmptyState>
+        </div>
       ) : (
         <div className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-xs">
@@ -283,7 +306,7 @@ function ClassDetail({
                     <td className="py-2">
                       <button
                         type="button"
-                        className="text-xs font-semibold text-destructive"
+                        className="rounded-full border-2 border-destructive/40 px-2.5 py-1 text-xs font-extrabold text-destructive hover:bg-destructive/10"
                         onClick={() => {
                           if (window.confirm(`Remover ${r.apelido} da turma?`))
                             void act(
