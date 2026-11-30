@@ -146,7 +146,7 @@ export function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active ?? false}
-      className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-muted"}`}
+      className={`shrink-0 rounded-full border-2 px-3.5 py-1.5 text-sm font-bold shadow-[0_3px_0_var(--border-strong)] transition-colors ${active ? "border-foreground bg-foreground text-background" : "border-[var(--border-strong)] bg-card text-foreground hover:bg-muted"}`}
     >
       {children}
     </button>

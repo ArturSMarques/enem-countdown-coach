@@ -31,7 +31,11 @@ export function AvatarPicker({
   onChange: (id: string) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label="Escolha um avatar" className="grid grid-cols-5 gap-2">
+    <div
+      role="radiogroup"
+      aria-label="Escolha um avatar"
+      className="grid grid-cols-5 justify-items-center gap-2 sm:flex sm:flex-wrap sm:gap-3"
+    >
       {AVATARS.map((a) => (
         <button
           key={a.id}

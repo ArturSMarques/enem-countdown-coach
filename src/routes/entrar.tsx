@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AvatarPicker } from "@/components/Avatar";
-import { Chip, PageHeader } from "@/components/ui-bits";
+import { Chip, EmptyState, PageHeader, PillTabs } from "@/components/ui-bits";
+import { CloudOff } from "lucide-react";
 import { PASSWORD_MIN, signUpProblem } from "@/lib/account";
 import { sendPasswordReset, signIn, signInWithGoogle, signUp } from "@/lib/account-store";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/entrar")({
   component: SignInPage,
 });
 
-const input = "mt-1 w-full rounded-xl border bg-background px-3 py-2.5 text-base";
+const input = "mt-1 w-full rounded-xl border-2 border-input bg-background px-3 py-2.5 text-base";
 
 function SignInPage() {
   const { modo } = Route.useSearch();
@@ -32,44 +33,64 @@ function SignInPage() {
   const [email, setEmail] = useState("");
   if (!accountsEnabled)
     return (
-      <div>
-        <PageHeader title="Conta" subtitle="As contas ainda não estão ativadas neste site." />
-        <p className="px-5 text-sm text-muted-foreground">
-          Tudo continua funcionando, com o seu progresso salvo neste aparelho.{" "}
-          <Link to="/" className="font-semibold text-primary">
-            Voltar para o Início
-          </Link>
-        </p>
+      <div className="mx-auto max-w-md">
+        <PageHeader title="Conta" />
+        <div className="px-5">
+          <EmptyState
+            icon={CloudOff}
+            title="As contas ainda não estão ativadas neste site"
+            action={
+              <Link to="/" className="btn-3d btn-3d-primary px-4 py-2 text-sm">
+                Voltar para o Início
+              </Link>
+            }
+          >
+            Tudo continua funcionando, com o seu progresso salvo neste aparelho.
+          </EmptyState>
+        </div>
       </div>
     );
   return (
-    <div>
+    <div className="mx-auto max-w-md">
       <PageHeader
         title={mode === "criar" ? "Criar conta" : mode === "senha" ? "Recuperar senha" : "Entrar"}
         subtitle="Com uma conta, o seu progresso fica guardado e vai junto para outros aparelhos."
       />
-      <div className="flex gap-2 px-5">
-        <Chip active={mode === "entrar"} onClick={() => setMode("entrar")}>
-          Entrar
-        </Chip>
-        <Chip active={mode === "criar"} onClick={() => setMode("criar")}>
-          Criar conta
-        </Chip>
-      </div>
-      <div className="px-5 pb-10 pt-4">
-        {mode !== "senha" && <GoogleButton />}
-        {mode === "entrar" && (
-          <SignInForm key={email} initialEmail={email} onForgot={() => setMode("senha")} />
-        )}
-        {mode === "criar" && (
-          <SignUpForm
-            onExisting={(e, next) => {
-              setEmail(e);
-              setMode(next);
-            }}
+      <div className="px-5 pb-10">
+        <div className="space-y-4">
+          <PillTabs
+            label="Entrar ou criar conta"
+            value={mode}
+            onChange={setMode}
+            className="justify-center"
+            items={[
+              { id: "entrar" as Mode, label: "Entrar" },
+              { id: "criar" as Mode, label: "Criar conta" },
+            ]}
           />
-        )}
-        {mode === "senha" && <ResetForm key={email} initialEmail={email} />}
+          {mode === "senha" && (
+            <button
+              type="button"
+              onClick={() => setMode("entrar")}
+              className="text-sm font-semibold text-primary"
+            >
+              ← Voltar para Entrar
+            </button>
+          )}
+          {mode !== "senha" && <GoogleButton />}
+          {mode === "entrar" && (
+            <SignInForm key={email} initialEmail={email} onForgot={() => setMode("senha")} />
+          )}
+          {mode === "criar" && (
+            <SignUpForm
+              onExisting={(e, next) => {
+                setEmail(e);
+                setMode(next);
+              }}
+            />
+          )}
+          {mode === "senha" && <ResetForm key={email} initialEmail={email} />}
+        </div>
       </div>
     </div>
   );
@@ -80,11 +101,11 @@ function SignInPage() {
 function GoogleButton() {
   const [msg, setMsg] = useState("");
   return (
-    <div className="mb-4">
+    <div>
       <button
         type="button"
         onClick={async () => setMsg((await signInWithGoogle()) ?? "")}
-        className="w-full rounded-xl border bg-card py-3 text-sm font-bold hover:bg-muted"
+        className="btn-3d btn-3d-secondary w-full text-sm text-foreground"
       >
         Continuar com o Google
       </button>
@@ -93,7 +114,9 @@ function GoogleButton() {
           {msg}
         </p>
       )}
-      <p className="mt-3 text-center text-xs text-muted-foreground">ou use e-mail e senha</p>
+      <p className="mt-4 flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+        ou use e-mail e senha
+      </p>
     </div>
   );
 }
@@ -106,7 +129,7 @@ function SignInForm({ onForgot, initialEmail }: { onForgot: () => void; initialE
   const [busy, setBusy] = useState(false);
   return (
     <form
-      className="card-soft space-y-3 p-5"
+      className="space-y-3"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -143,10 +166,7 @@ function SignInForm({ onForgot, initialEmail }: { onForgot: () => void; initialE
           {msg}
         </p>
       )}
-      <button
-        disabled={busy}
-        className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60"
-      >
+      <button disabled={busy} className="btn-3d btn-3d-primary w-full disabled:opacity-60">
         {busy ? "Entrando…" : "Entrar"}
       </button>
       <button
@@ -176,8 +196,8 @@ function SignUpForm({
 
   if (done)
     return (
-      <div className="card-soft space-y-2 p-5 text-sm" role="status">
-        <p className="text-base font-bold">Conta criada!</p>
+      <div className="space-y-2 text-sm" role="status">
+        <p className="font-display text-xl font-extrabold">Conta criada!</p>
         {done.confirmar && (
           <p>
             Enviamos um link para <strong>{f.email}</strong>. Abra o e-mail e confirme para poder
@@ -312,7 +332,7 @@ function SignUpForm({
       {exists && (
         <div
           role="alert"
-          className="rounded-xl border border-area-hum/50 bg-area-hum/10 p-3 text-sm"
+          className="rounded-2xl border-2 border-area-hum/50 bg-area-hum/10 p-3 text-sm"
         >
           <p className="font-semibold">Já existe uma conta com o e-mail {f.email.trim()}.</p>
           <p className="mt-1 text-xs">
@@ -323,14 +343,14 @@ function SignUpForm({
           <div className="mt-2 flex flex-wrap gap-2">
             <button
               type="button"
-              className="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-primary-foreground"
+              className="btn-3d btn-3d-primary px-3 py-1.5 text-xs"
               onClick={() => onExisting(f.email.trim(), "entrar")}
             >
               Entrar
             </button>
             <button
               type="button"
-              className="rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
+              className="btn-3d btn-3d-secondary px-3 py-1.5 text-xs"
               onClick={() => onExisting(f.email.trim(), "senha")}
             >
               Esqueci minha senha
@@ -338,10 +358,7 @@ function SignUpForm({
           </div>
         </div>
       )}
-      <button
-        disabled={busy}
-        className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60"
-      >
+      <button disabled={busy} className="btn-3d btn-3d-primary w-full disabled:opacity-60">
         {busy ? "Criando…" : "Criar conta"}
       </button>
       <p className="text-xs text-muted-foreground">
@@ -357,7 +374,7 @@ function ResetForm({ initialEmail }: { initialEmail: string }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   return (
     <form
-      className="card-soft space-y-3 p-5"
+      className="space-y-3"
       onSubmit={async (e) => {
         e.preventDefault();
         const error = await sendPasswordReset(email);
@@ -389,9 +406,7 @@ function ResetForm({ initialEmail }: { initialEmail: string }) {
           {msg.text}
         </p>
       )}
-      <button className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground">
-        Enviar link
-      </button>
+      <button className="btn-3d btn-3d-primary w-full">Enviar link</button>
     </form>
   );
 }

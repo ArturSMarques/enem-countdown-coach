@@ -18,11 +18,10 @@ import {
 import { canSync } from "@/lib/account";
 import { accountsEnabled } from "@/lib/supabase";
 
-export const fieldClass = "mt-1 w-full rounded-xl border bg-background px-3 py-2 text-sm";
-export const btnClass =
-  "rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground disabled:opacity-50";
-export const primaryBtnClass =
-  "rounded-lg bg-primary px-3 py-2 text-xs font-bold text-primary-foreground disabled:opacity-50";
+export const fieldClass =
+  "mt-1 w-full rounded-xl border-2 border-input bg-background px-3 py-2 text-sm";
+export const btnClass = "btn-3d btn-3d-secondary px-3 py-1.5 text-xs disabled:opacity-50";
+export const primaryBtnClass = "btn-3d btn-3d-primary px-3 py-1.5 text-xs disabled:opacity-50";
 
 export function Notice({ children }: { children: ReactNode }) {
   return <section className="card-soft p-4 text-sm">{children}</section>;
