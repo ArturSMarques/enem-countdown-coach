@@ -2,19 +2,16 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BookOpen,
-  Calculator,
   Check,
-  FlaskConical,
-  Landmark,
   ListChecks,
-  PenLine,
   PlayCircle,
   RotateCcw,
   Target,
-  type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { PillTabs } from "@/components/ui-bits";
+import { AREA_ICON, AREA_TILE } from "@/lib/area-style";
 import { TOPIC_BY_ID, type Area } from "@/lib/data";
 import { fmtDay, type MasteryLevel } from "@/lib/planner";
 import {
@@ -29,20 +26,6 @@ import { MASTERY_LABEL, MASTERY_LEVELS } from "@/lib/topic-mastery";
 
 /** Pieces of the study map on the home page (phase 17, option B). */
 
-const AREA_ICON: Record<Area, LucideIcon> = {
-  mat: Calculator,
-  nat: FlaskConical,
-  ling: BookOpen,
-  hum: Landmark,
-  red: PenLine,
-};
-const TILE: Record<Area, string> = {
-  mat: "var(--tile-mat)",
-  nat: "var(--tile-nat)",
-  ling: "var(--tile-ling)",
-  hum: "var(--tile-hum)",
-  red: "var(--tile-red)",
-};
 /** One color per mastery level, always shown with the level's name (never color alone). */
 const LEVEL_COLOR: Record<MasteryLevel, string> = {
   nao_iniciado: "var(--border-strong)",
@@ -185,6 +168,46 @@ function PctRing({ pct, size = 68 }: { pct: number | null; size?: number }) {
 const progressText = (g: GroupProgress) =>
   g.noData ? "Ainda sem dados" : `${g.good} de ${g.total} em Avançado ou Dominado`;
 
+/** Colored card of one area: ring with the share in Avançado/Dominado, bar by level, lessons. */
+export function AreaCard({
+  a,
+  lessonsSeen,
+}: {
+  a: AreaProgress;
+  lessonsSeen?: (topicIds: string[]) => { seen: number; total: number };
+}) {
+  const Icon = AREA_ICON[a.area];
+  const essay = a.area === "red";
+  const w = lessonsSeen?.(a.topics.map((t) => t.topic.id));
+  return (
+    <div
+      className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl p-4 text-white"
+      style={{
+        background: AREA_TILE[a.area],
+        boxShadow: `0 6px 0 color-mix(in oklab, black 25%, ${AREA_TILE[a.area]})`,
+      }}
+    >
+      <PctRing pct={a.pct} />
+      <div className="min-w-0 space-y-1.5">
+        <p className="flex items-center gap-2 font-display text-2xl font-extrabold leading-tight">
+          <Icon className="h-6 w-6 shrink-0" aria-hidden /> {a.name}
+        </p>
+        <p className="text-sm font-semibold opacity-95">
+          {essay
+            ? `Sem dados até existir correção de redação · ${a.essayBlocksDone ?? 0} ${a.essayBlocksDone === 1 ? "bloco de redação feito" : "blocos de redação feitos"}`
+            : `${progressText(a)} · ${a.total} tópicos`}
+        </p>
+        {!essay && <LevelBar g={a} onColor />}
+        {w && w.total > 0 && (
+          <p className="text-xs font-semibold opacity-90">
+            Aulas: {w.seen} de {w.total} vistas (não muda o nível)
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** The map: area pills, the area card, subject pills and the topic grid. Nothing is locked. */
 export function StudyMap({
   areas,
@@ -222,59 +245,17 @@ export function StudyMap({
           Do que mais cai para o que menos cai
         </span>
       </div>
-      <ul
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1.5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
-        aria-label="Áreas"
-      >
-        {areas.map((x) => {
-          const I = AREA_ICON[x.area];
-          return (
-            <li key={x.area} className="shrink-0">
-              <button
-                type="button"
-                aria-pressed={x.area === area}
-                onClick={() => {
-                  onArea(x.area);
-                  setSubject(null);
-                }}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 px-3.5 py-1.5 text-sm font-bold shadow-[0_3px_0_var(--border-strong)] ${x.area === area ? "border-foreground bg-foreground text-background" : "border-[var(--border-strong)] bg-card"}`}
-              >
-                <I className="h-4 w-4" aria-hidden />
-                {x.name}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div
-        className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl p-4 text-white"
-        style={{
-          background: TILE[area],
-          boxShadow: `0 6px 0 color-mix(in oklab, black 25%, ${TILE[area]})`,
+      <PillTabs
+        label="Áreas"
+        value={area}
+        onChange={(x) => {
+          onArea(x);
+          setSubject(null);
         }}
-      >
-        <PctRing pct={a.pct} />
-        <div className="min-w-0 space-y-1.5">
-          <p className="flex items-center gap-2 font-display text-2xl font-extrabold leading-tight">
-            <Icon className="h-6 w-6 shrink-0" aria-hidden /> {a.name}
-          </p>
-          <p className="text-sm font-semibold opacity-95">
-            {essay
-              ? `Sem dados até existir correção de redação · ${a.essayBlocksDone ?? 0} ${a.essayBlocksDone === 1 ? "bloco de redação feito" : "blocos de redação feitos"}`
-              : `${progressText(a)} · ${a.total} tópicos`}
-          </p>
-          {!essay && <LevelBar g={a} onColor />}
-          {(() => {
-            const w = lessonsSeen(a.topics.map((t) => t.topic.id));
-            return w.total > 0 ? (
-              <p className="text-xs font-semibold opacity-90">
-                Aulas: {w.seen} de {w.total} vistas (não muda o nível)
-              </p>
-            ) : null;
-          })()}
-        </div>
-      </div>
+        items={areas.map((x) => ({ id: x.area, label: x.name, icon: AREA_ICON[x.area] }))}
+      />
+
+      <AreaCard a={a} lessonsSeen={lessonsSeen} />
       {!essay && <LevelLegend />}
 
       {a.subjects.length > 1 && (
@@ -465,7 +446,7 @@ export function ContinueCard({ step }: { step: NextStep }) {
       <div className="flex items-center gap-3">
         <span
           className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white"
-          style={{ background: topic ? TILE[topic.area] : "var(--tile-pri)" }}
+          style={{ background: topic ? AREA_TILE[topic.area] : "var(--tile-pri)" }}
         >
           <Icon className="h-5 w-5" aria-hidden />
         </span>
@@ -550,8 +531,8 @@ export function Recommended({
                 <span
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
                   style={{
-                    background: `color-mix(in oklab, ${TILE[t.area]} 16%, transparent)`,
-                    color: TILE[t.area],
+                    background: `color-mix(in oklab, ${AREA_TILE[t.area]} 16%, transparent)`,
+                    color: AREA_TILE[t.area],
                   }}
                 >
                   <Icon className="h-4 w-4" aria-hidden />
@@ -618,7 +599,7 @@ export function StartPicker({
               >
                 <span
                   className="grid h-9 w-9 place-items-center rounded-xl text-white"
-                  style={{ background: TILE[a.area] }}
+                  style={{ background: AREA_TILE[a.area] }}
                 >
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>

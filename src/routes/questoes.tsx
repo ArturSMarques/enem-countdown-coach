@@ -1,8 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Plus, Timer } from "lucide-react";
+import { ListChecks, Plus, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LEVEL_STYLE, QuestionCard } from "@/components/QuestionCard";
-import { Chip, Loading, PageHeader, Progress } from "@/components/ui-bits";
+import {
+  EmptyState,
+  Loading,
+  PageHeader,
+  PillTabs,
+  Progress,
+  StatCard,
+} from "@/components/ui-bits";
 import { todayISO } from "@/lib/planner";
 import { LEVELS, LEVEL_LABEL, LEVEL_PLURAL } from "@/lib/question-types";
 import { leagueAtLeast, leagueOf } from "@/lib/league";
@@ -73,30 +80,40 @@ function Questions() {
         title="Questões do dia"
         subtitle={`${done.length} de ${set.length} respondidas hoje`}
         right={
-          <Link
-            to="/simulado"
-            className="flex items-center gap-1.5 rounded-xl bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
-          >
-            <Timer className="h-3.5 w-3.5" /> Mini-simulado
+          <Link to="/simulado" className="btn-3d btn-3d-secondary px-4 py-2 text-sm">
+            <Timer className="h-4 w-4" aria-hidden /> Mini-simulado
           </Link>
         }
       />
       <div className="px-5">
-        <Progress value={set.length ? done.length / set.length : 0} />
-        <p className="mt-2 text-xs text-muted-foreground">
-          Todo dia vêm questões novas, no estilo ENEM, misturando níveis e escolhidas pelo que está
-          no seu plano e pelas suas pendências. Seus acertos entram no Desempenho.
-        </p>
+        <section className="card-soft space-y-2 p-4" aria-label="Progresso de hoje">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-display text-lg font-extrabold">
+              {done.length} de {set.length} hoje
+            </p>
+            {done.length > 0 && (
+              <p className="text-xs font-semibold text-muted-foreground">
+                {hits} {hits === 1 ? "acerto" : "acertos"}
+              </p>
+            )}
+          </div>
+          <Progress value={set.length ? done.length / set.length : 0} />
+          <p className="text-xs text-muted-foreground">
+            Todo dia vêm questões novas, no estilo ENEM, misturando níveis e escolhidas pelo que
+            está no seu plano e pelas suas pendências. Seus acertos entram no Desempenho.
+          </p>
+        </section>
       </div>
 
-      <div className="mt-4 flex gap-2 overflow-x-auto px-5 pb-1">
-        {FILTERS.filter(([value]) => value === "mix" || allowed.includes(value)).map(
-          ([value, name]) => (
-            <Chip key={value} active={filter === value} onClick={() => setFilter(value)}>
-              {name}
-            </Chip>
-          ),
-        )}
+      <div className="mt-4 px-5">
+        <PillTabs
+          label="Nível das questões"
+          value={filter}
+          onChange={setFilter}
+          items={FILTERS.filter(([value]) => value === "mix" || allowed.includes(value)).map(
+            ([value, name]) => ({ id: value, label: name }),
+          )}
+        />
       </div>
 
       {nextUnlock && (
@@ -118,10 +135,12 @@ function Questions() {
           />
         ))}
         {shown.length === 0 && (
-          <p className="card-soft p-4 text-center text-sm text-muted-foreground">
-            Nenhuma questão{filter === "mix" ? "" : ` ${LEVEL_LABEL[filter].toLowerCase()}`} no
-            conjunto de hoje. Toque em “Mais questões” para buscar.
-          </p>
+          <EmptyState
+            icon={ListChecks}
+            title={`Nenhuma questão${filter === "mix" ? "" : ` ${LEVEL_LABEL[filter].toLowerCase()}`} hoje`}
+          >
+            Toque em “Mais questões” para buscar.
+          </EmptyState>
         )}
       </div>
 
@@ -136,9 +155,9 @@ function Questions() {
           <button
             type="button"
             onClick={() => moreQuestions(today, filter)}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed py-3 text-sm font-semibold text-muted-foreground hover:bg-muted"
+            className="btn-3d btn-3d-secondary w-full"
           >
-            <Plus className="h-4 w-4" /> Mais questões{label}
+            <Plus className="h-4 w-4" aria-hidden /> Mais questões{label}
           </button>
         ) : (
           <p className="rounded-2xl bg-accent p-4 text-center text-sm text-accent-foreground">
@@ -148,17 +167,21 @@ function Questions() {
               : "Escolha outro nível."}
           </p>
         )}
-        <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold">
+        <h2 className="mt-6 font-display text-lg font-extrabold">Questões já respondidas</h2>
+        <div className="mt-2 grid grid-cols-3 gap-2">
           {LEVELS.map((l) => (
-            <span key={l} className={`rounded-full px-2.5 py-1 ${LEVEL_STYLE[l]}`}>
-              {LEVEL_LABEL[l]}: {QUESTIONS.filter((x) => x.level === l && state.quiz[x.id]).length}/
-              {QUESTIONS.filter((x) => x.level === l).length}
-            </span>
+            <StatCard
+              key={l}
+              label={
+                <span className={`rounded-full px-2 py-0.5 ${LEVEL_STYLE[l]}`}>
+                  {LEVEL_LABEL[l]}
+                </span>
+              }
+              value={QUESTIONS.filter((x) => x.level === l && state.quiz[x.id]).length}
+              hint={`de ${QUESTIONS.filter((x) => x.level === l).length}`}
+            />
           ))}
         </div>
-        <p className="mt-2 text-center text-xs text-muted-foreground">
-          Questões já respondidas, por nível
-        </p>
         <p className="mt-3 text-center text-xs text-muted-foreground">
           Questões autorais e revisadas antes de entrar.{" "}
           <Link to="/creditos" className="font-semibold text-primary hover:underline">
