@@ -62,6 +62,26 @@ export type Lesson = {
 
 export const LESSONS: Lesson[] = [];
 
+/** Key saved in state.lessonsWatched: the same video can be selected for two topics. */
+export const lessonKey = (l: Pick<Lesson, "topicId" | "videoId">) => `${l.topicId}:${l.videoId}`;
+
+/**
+ * "X de Y aulas vistas" for a set of lessons (a topic, a subject or an area). Only lessons that
+ * exist now are counted, so a removed video never breaks the numbers.
+ */
+export function watchedStats(list: Lesson[], watched: Record<string, string>) {
+  const keys = new Set(list.map(lessonKey));
+  let seen = 0;
+  for (const k of keys) if (watched[k]) seen++;
+  return { seen, total: keys.size };
+}
+
+/** The rule, said wherever lessons can be marked. */
+export const WATCHED_NOTE = "Marcar como vista não muda o seu nível: ele vem das questões.";
+
+export const watchedText = ({ seen, total }: { seen: number; total: number }) =>
+  `${seen} de ${total} ${total === 1 ? "aula vista" : "aulas vistas"}`;
+
 /** Meta: 2 a 4 aulas por tópico. */
 export const LESSONS_PER_TOPIC = { min: 2, max: 4 };
 

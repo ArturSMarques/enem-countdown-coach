@@ -101,7 +101,7 @@
 - [x] Phase 16: routes / (Início) and /hoje, shared pieces (CountdownCard, TopBar, TermsNotice, ProgressStrip), navigation from src/lib/nav.ts (floating pill bar + "Mais" on phone/tablet, pill bar at the top on desktop), 3D buttons, light default theme, app name in src/lib/brand.ts.
 - [x] Phase 17: study map (src/lib/progress-map.ts, tested): progress by area, subject and topic (counts per mastery level, "ainda sem dados" instead of 0%, essay by essay blocks done), "Continue de onde parou" (review > next block > recommended topic), map with area/subject pills and topic grid ("Próximo", review, high incidence), topic sheet (level, what is missing, Estudar/Questões/Aulas/Revisar), "Recomendado para você" (Ativo/Anterior), live shortcuts, "Por onde você quer começar?" for new students, two columns on desktop.
 - [ ] Future suggestion: mind-map view (area → subject → topic as branches) on desktop; left out of phase 17 to keep the home clean.
-- [ ] Phase 18: lessons watched (state version 4).
+- [x] Phase 18: lessons watched (state version 4: `lessonsWatched`, migrate + merge + tests): "Marcar como vista" on every lesson, "X de Y aulas vistas" per topic, area, map card, topic sheet and home tile, always apart from mastery.
 - [ ] Phase 19: interface of the other screens (batches A, B, C).
 - [ ] Phase 20: favicon and icons (waiting for the team's file).
 - [ ] Phase 21: accessibility, performance and closing review.

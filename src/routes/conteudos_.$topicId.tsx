@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LessonItem } from "@/components/LessonList";
-import { suggestedLesson } from "@/lib/lessons";
+import { lessonsOf, suggestedLesson, watchedStats, watchedText } from "@/lib/lessons";
 import { useLessons } from "@/lib/lessons-store";
 import { ArrowLeft, BookOpenCheck, PlayCircle } from "lucide-react";
 import { MasteryDetail } from "@/components/MasteryBadge";
@@ -159,7 +159,12 @@ function TopicPage() {
 
       {suggestedLesson(topicId, lessons) && (
         <section className="mt-6 card-soft p-4 text-sm">
-          <h2 className="text-base font-bold">Aula recomendada</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h2 className="text-base font-bold">Aula recomendada</h2>
+            <span className="text-xs font-semibold text-muted-foreground">
+              {watchedText(watchedStats(lessonsOf(topicId, lessons), state.lessonsWatched))}
+            </span>
+          </div>
           <div className="mt-2">
             <LessonItem lesson={suggestedLesson(topicId, lessons)!} />
           </div>

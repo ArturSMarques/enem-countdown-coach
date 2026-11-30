@@ -31,6 +31,7 @@ import { Loading } from "@/components/ui-bits";
 import { useAccount } from "@/lib/account-store";
 import { APP_NAME, pageTitle } from "@/lib/brand";
 import type { Area } from "@/lib/data";
+import { watchedStats } from "@/lib/lessons";
 import { useLessons } from "@/lib/lessons-store";
 import { pendingTopics } from "@/lib/performance";
 import { diffDays, fmtDay, todayISO } from "@/lib/planner";
@@ -116,6 +117,12 @@ function Home() {
     ? `${diffDays(today, nextDay) === 1 ? "Amanhã" : fmtDay(nextDay, { weekday: "long" })}: ${state.plan[nextDay]!.length} blocos`
     : "Os próximos dias do plano";
   const good = map.areas.reduce((n, a) => n + a.good, 0);
+  const watched = watchedStats(lessons, state.lessonsWatched);
+  const lessonsSeen = (topicIds: string[]) =>
+    watchedStats(
+      lessons.filter((l) => topicIds.includes(l.topicId)),
+      state.lessonsWatched,
+    );
   const name = account.status === "student" ? account.profile?.apelido : undefined;
 
   const tiles: { to: string; title: string; text: string; icon: LucideIcon; color: string }[] = [
@@ -150,7 +157,7 @@ function Home() {
       to: "/aulas",
       title: "Aulas",
       text: lessons.length
-        ? `${lessons.length} ${lessons.length === 1 ? "aula selecionada" : "aulas selecionadas"}`
+        ? `${watched.seen} de ${watched.total} aulas vistas`
         : "Canais e buscas por tópico",
       icon: PlayCircle,
       color: "var(--tile-hum)",
@@ -247,6 +254,7 @@ function Home() {
             onArea={setArea}
             marked={marked}
             onTopic={setDetail}
+            lessonsSeen={lessonsSeen}
           />
         </div>
 
@@ -275,7 +283,11 @@ function Home() {
       </div>
 
       <SiteFooter />
-      <TopicSheet t={detail ? map.byTopic[detail]! : null} onClose={() => setDetail(null)} />
+      <TopicSheet
+        t={detail ? map.byTopic[detail]! : null}
+        onClose={() => setDetail(null)}
+        lessonsSeen={lessonsSeen}
+      />
     </div>
   );
 }

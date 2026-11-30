@@ -59,15 +59,20 @@ export type State = {
   quizDaily: Record<string, string[]>;
   /** ENEM edition the checklist marks belong to; the checklist starts over in a new edition. */
   checklistYear: number | null;
+  /**
+   * Lessons the student marked as watched (version 4): lesson key ("topicId:videoId", see
+   * lessonKey) → day it was marked. Separate from mastery: watching never changes a level.
+   */
+  lessonsWatched: Record<string, string>;
   /** Format of the saved state. 1 (implicit) = before editions; 2 = editions and rolling plan;
    * 3 = personalized plan (shifts list, hours as a number, difficulty 1–10, goals by area, no
-   * manual date) and the attempts history for computed mastery. */
+   * manual date) and the attempts history for computed mastery; 4 = lessons watched. */
   version: number;
 };
 
 /** The key keeps its old name: the format is versioned inside the saved object (see migrate). */
 const KEY = "reta-final-enem-v1";
-export const STATE_VERSION = 3;
+export const STATE_VERSION = 4;
 const EMPTY: State = {
   config: null,
   plan: {},
@@ -84,6 +89,7 @@ const EMPTY: State = {
   attempts: [],
   quizDaily: {},
   checklistYear: null,
+  lessonsWatched: {},
   version: STATE_VERSION,
 };
 
@@ -122,10 +128,23 @@ export function migrate(raw: unknown, today: string): State {
   // The attempts history is part of version 3. It is filled from `quiz` whenever it is missing,
   // which also covers states saved by an early build of version 3 without it.
   if (!Array.isArray(saved.attempts)) s = { ...s, attempts: attemptsFromQuiz(s.quiz ?? {}) };
+  // Version 4: lessons watched. Older states start with none; anything malformed is dropped.
+  s = { ...s, lessonsWatched: cleanWatched(saved.lessonsWatched) };
   // Checklist marks saved before editions existed belong to the edition of the date saved back then.
   if (s.checklistYear == null && s.config?.examDate)
     s = { ...s, checklistYear: yearOf(s.config.examDate) };
   return s;
+}
+
+/** Keeps only "key → yyyy-mm-dd" entries (the watched-lessons map may come from another device). */
+function cleanWatched(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw as Record<string, unknown>).filter(
+      (e): e is [string, string] =>
+        e[0].includes(":") && typeof e[1] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e[1]),
+    ),
+  );
 }
 
 /** Config as saved by version 2 (or earlier), before the personalized plan. */
@@ -400,6 +419,14 @@ export const toggleCheck = (id: string) =>
   setState((s) => ({ ...s, checklist: { ...s.checklist, [id]: !s.checklist[id] } }));
 export const setTheme = (theme: "light" | "dark") => setState((s) => ({ ...s, theme }));
 export const setDataSaver = (dataSaver: boolean) => setState((s) => ({ ...s, dataSaver }));
+/** "Marcar como vista" / undo. Never touches mastery or XP. */
+export const toggleLessonWatched = (key: string) =>
+  setState((s) => {
+    const next = { ...s.lessonsWatched };
+    if (next[key]) delete next[key];
+    else next[key] = todayISO();
+    return { ...s, lessonsWatched: next };
+  });
 export const acceptTerms = () =>
   setState((s) => ({ ...s, termsAccepted: { version: TERMS_VERSION, day: todayISO() } }));
 
