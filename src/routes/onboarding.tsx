@@ -30,7 +30,10 @@ import {
   GOAL_SUGGESTION,
   suggestGoals,
 } from "@/lib/course-weights";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { Chip, PageHeader } from "@/components/ui-bits";
+import { useAccount } from "@/lib/account-store";
+import { accountsEnabled } from "@/lib/supabase";
 import { APP_NAME, pageTitle } from "@/lib/brand";
 
 /** "Baixar meus dados": saves everything kept on this device as a JSON file. */
@@ -119,6 +122,7 @@ function Onboarding() {
         title={firstTime ? "Vamos montar seu plano personalizado" : "Seu plano e seus dados"}
         subtitle="Com a data da prova, o seu tempo, a dificuldade de cada área e as suas metas, o app monta um plano dia a dia. Você muda tudo depois em Ajustes."
       />
+      {firstTime && <SignInOffer />}
 
       <div className="space-y-5 px-5">
         <section className="card-soft p-5" aria-labelledby="q-date">
@@ -494,5 +498,35 @@ function StepTitle({
         <span className="sr-only"> (pergunta {step} de 4)</span>
       </span>
     </h2>
+  );
+}
+
+/**
+ * First visit on a new device: who already has an account signs in and brings the plan along
+ * (the sign-in merges the account's progress into this device). The menu is hidden here, so
+ * this is the only way to reach /entrar before making a plan.
+ */
+function SignInOffer() {
+  const account = useAccount();
+  if (!accountsEnabled || account.status !== "signed-out") return null;
+  return (
+    <section
+      aria-labelledby="ja-tem-conta"
+      className="mx-5 mb-5 rounded-3xl border-2 border-primary/30 bg-primary/5 p-4 text-sm"
+    >
+      <h2 id="ja-tem-conta" className="font-display text-lg font-extrabold">
+        Já tem conta?
+      </h2>
+      <p className="mt-1 text-muted-foreground">
+        Entre e o seu plano e o seu progresso vêm junto. Não tem? Monte o plano abaixo: a conta é
+        opcional e pode ser criada depois.
+      </p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <Link to="/entrar" search={{}} className="btn-3d btn-3d-primary text-sm">
+          Entrar com e-mail
+        </Link>
+        <GoogleSignInButton />
+      </div>
+    </section>
   );
 }
