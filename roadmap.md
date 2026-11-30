@@ -102,6 +102,8 @@
 - [x] Phase 17: study map (src/lib/progress-map.ts, tested): progress by area, subject and topic (counts per mastery level, "ainda sem dados" instead of 0%, essay by essay blocks done), "Continue de onde parou" (review > next block > recommended topic), map with area/subject pills and topic grid ("Próximo", review, high incidence), topic sheet (level, what is missing, Estudar/Questões/Aulas/Revisar), "Recomendado para você" (Ativo/Anterior), live shortcuts, "Por onde você quer começar?" for new students, two columns on desktop.
 - [ ] Future suggestion: mind-map view (area → subject → topic as branches) on desktop; left out of phase 17 to keep the home clean.
 - [x] Phase 18: lessons watched (state version 4: `lessonsWatched`, migrate + merge + tests): "Marcar como vista" on every lesson, "X de Y aulas vistas" per topic, area, map card, topic sheet and home tile, always apart from mastery.
-- [ ] Phase 19: interface of the other screens (batches A, B, C).
+- [x] Phase 19, batch A: kit in src/components/ui-bits.tsx (PageHeader, PillTabs, StatCard, EmptyState, skeleton Loading; AreaCard, LevelRing, LevelBar shared from map-bits) applied to Conteúdos, topic page (two columns on desktop), Aulas, Questões (pressable alternatives) and Simulado (option cards, fixed timer bar, result in cards).
+- [ ] Phase 19, batch B: Cronograma, Desempenho, Ranking, Perfil, Entrar, Onboarding.
+- [ ] Phase 19, batch C: Professor, Curadoria, Admin, Termos, Privacidade, Créditos.
 - [ ] Phase 20: favicon and icons (waiting for the team's file).
 - [ ] Phase 21: accessibility, performance and closing review.

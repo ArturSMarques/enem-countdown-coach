@@ -1,14 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, PlayCircle } from "lucide-react";
-import { useState } from "react";
-import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { BookOpen, ChevronDown, PlayCircle, RotateCcw } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AreaCard, LevelLegend, LevelRing } from "@/components/map-bits";
+import { MasteryDetail } from "@/components/MasteryBadge";
+import { Loading, PageHeader, PillTabs } from "@/components/ui-bits";
+import { AREA_ICON } from "@/lib/area-style";
+import { pageTitle } from "@/lib/brand";
 import { CONTENT } from "@/lib/content";
 import { AREA_ORDER, AREAS, TOPICS, type Area } from "@/lib/data";
-import { MasteryChip, MasteryDetail } from "@/components/MasteryBadge";
+import { watchedStats } from "@/lib/lessons";
+import { useLessons } from "@/lib/lessons-store";
 import { todayISO } from "@/lib/planner";
+import { progressMap } from "@/lib/progress-map";
 import { useAppState } from "@/lib/store";
-import { topicMastery } from "@/lib/topic-mastery";
-import { pageTitle } from "@/lib/brand";
+import { MASTERY_LABEL } from "@/lib/topic-mastery";
 
 export const Route = createFileRoute("/conteudos")({
   head: () => ({
@@ -36,22 +41,30 @@ const PRI_STYLE = {
   media: "bg-area-hum/20 text-foreground",
   baixa: "bg-muted text-muted-foreground",
 };
-const PRI_LABEL = { alta: "Alta", media: "Média", baixa: "Baixa" };
+const PRI_LABEL = { alta: "Alta incidência", media: "Média incidência", baixa: "Baixa incidência" };
 
+/**
+ * Conteúdos (phase 19, batch A): area pills, the area card (same as the map), and the topics of
+ * each subject from the most to the least asked, with the computed level. Nothing is locked.
+ */
 function Contents() {
   const { state, ready } = useAppState();
+  const lessons = useLessons();
   const [area, setArea] = useState<Area>("mat");
   const [open, setOpen] = useState<string | null>(null);
-  if (!ready) return <Loading />;
-  const list = TOPICS.filter((t) => t.area === area);
-  const subjects = Array.from(new Set(list.map((t) => t.subject)));
   const today = todayISO();
-  const mastery = Object.fromEntries(
-    TOPICS.map((t) => [t.id, topicMastery(t.id, state.attempts, today)]),
+  const map = useMemo(
+    () => (ready ? progressMap(state.attempts, state.plan, today) : null),
+    [ready, state.attempts, state.plan, today],
   );
-  const strong = TOPICS.filter((t) =>
-    ["avancado", "dominado"].includes(mastery[t.id]!.level),
-  ).length;
+  if (!ready || !map) return <Loading />;
+  const a = map.areas.find((x) => x.area === area)!;
+  const strong = map.areas.reduce((n, x) => n + x.good, 0);
+  const lessonsSeen = (ids: string[]) =>
+    watchedStats(
+      lessons.filter((l) => ids.includes(l.topicId)),
+      state.lessonsWatched,
+    );
 
   return (
     <div>
@@ -59,91 +72,113 @@ function Contents() {
         title="Conteúdos"
         subtitle={`${strong} de ${TOPICS.length} tópicos em Avançado ou Dominado`}
         right={
-          <Link
-            to="/aulas"
-            search={{}}
-            className="flex items-center gap-1.5 rounded-xl bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground"
-          >
-            <PlayCircle className="h-3.5 w-3.5" /> Aulas
+          <Link to="/aulas" search={{}} className="btn-3d btn-3d-secondary px-4 py-2 text-sm">
+            <PlayCircle className="h-4 w-4" aria-hidden /> Aulas
           </Link>
         }
       />
-      <div className="flex gap-2 overflow-x-auto px-5 pb-1">
-        {AREA_ORDER.map((a) => (
-          <Chip key={a} active={area === a} onClick={() => setArea(a)}>
-            {AREAS[a].name}
-          </Chip>
-        ))}
-      </div>
-      <div className="mt-4 space-y-6 px-5">
-        {subjects.map((s) => (
-          <section key={s}>
-            {subjects.length > 1 && (
-              <h2 className={`mb-2 text-sm font-bold ${AREAS[area].color}`}>{s}</h2>
+      <div className="space-y-4 px-5 pb-6">
+        <PillTabs
+          label="Áreas"
+          value={area}
+          onChange={(x) => {
+            setArea(x);
+            setOpen(null);
+          }}
+          items={AREA_ORDER.map((x) => ({ id: x, label: AREAS[x].name, icon: AREA_ICON[x] }))}
+        />
+        <AreaCard a={a} lessonsSeen={lessonsSeen} />
+        {area !== "red" && <LevelLegend />}
+
+        {a.subjects.map((s) => (
+          <section key={s.name} aria-labelledby={`materia-${s.name}`} className="space-y-2">
+            {a.subjects.length > 1 && (
+              <h2
+                id={`materia-${s.name}`}
+                className="flex items-baseline justify-between gap-3 font-display text-lg font-extrabold"
+              >
+                {s.name}
+                <span className="font-sans text-xs font-semibold text-muted-foreground">
+                  {s.noData ? "Ainda sem dados" : `${s.good} de ${s.total} em Avançado ou Dominado`}
+                </span>
+              </h2>
             )}
-            <div className="space-y-2">
-              {list
-                .filter((t) => t.subject === s)
-                .map((t) => {
-                  const m = mastery[t.id]!;
-                  return (
-                    <div key={t.id} className="card-soft p-3.5">
+            <ol className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {s.topics.map((t) => {
+                const isOpen = open === t.topic.id;
+                const essay = area === "red";
+                return (
+                  <li key={t.topic.id} className={isOpen ? "sm:col-span-2 lg:col-span-3" : ""}>
+                    <div className="card-soft h-full p-3.5">
                       <button
-                        className="flex w-full items-center justify-between gap-2 text-left"
-                        onClick={() => setOpen(open === t.id ? null : t.id)}
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpen(isOpen ? null : t.topic.id)}
+                        className="flex w-full items-start gap-3 text-left"
                       >
-                        <span className="font-semibold">
-                          {t.name}
-                          {CONTENT[t.id] && (
-                            <span className="ml-1.5 align-middle text-[10px] font-bold uppercase tracking-wide text-primary">
-                              aprofundado
+                        <LevelRing level={t.mastery.level} size={40} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-bold leading-snug">{t.topic.name}</span>
+                          <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                            <span className="text-muted-foreground">
+                              {essay ? "Sem dados" : MASTERY_LABEL[t.mastery.level]}
                             </span>
-                          )}
+                            <span
+                              className={`rounded-full px-2 py-0.5 ${PRI_STYLE[t.topic.priority]}`}
+                            >
+                              {PRI_LABEL[t.topic.priority]}
+                            </span>
+                            {CONTENT[t.topic.id] && (
+                              <span className="rounded-full bg-accent px-2 py-0.5 text-accent-foreground">
+                                Aprofundado
+                              </span>
+                            )}
+                            {t.due && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-primary">
+                                <RotateCcw className="h-3 w-3" aria-hidden /> Revisão
+                              </span>
+                            )}
+                          </span>
                         </span>
-                        <span
-                          className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${PRI_STYLE[t.priority]}`}
-                        >
-                          {PRI_LABEL[t.priority]}
-                        </span>
+                        <ChevronDown
+                          className={`mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`}
+                          aria-hidden
+                        />
                       </button>
-                      <div className="mt-2">
-                        <MasteryChip level={m.level} />
-                      </div>
-                      {open === t.id && (
-                        <div className="animate-in fade-in mt-2 text-sm">
-                          <p className="text-muted-foreground">{t.tip}</p>
-                          <div className="mt-2">
-                            <MasteryDetail mastery={m} />
-                          </div>
-                          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+                      {isOpen && (
+                        <div className="animate-in fade-in mt-3 space-y-3 border-t pt-3 text-sm">
+                          <p className="text-muted-foreground">{t.topic.tip}</p>
+                          {!essay && <MasteryDetail mastery={t.mastery} />}
+                          <div className="flex flex-wrap gap-2">
                             <Link
                               to="/conteudos/$topicId"
-                              params={{ topicId: t.id }}
-                              className="inline-flex items-center gap-1 font-semibold text-primary"
+                              params={{ topicId: t.topic.id }}
+                              className="btn-3d btn-3d-primary px-4 py-2 text-sm"
                             >
-                              <BookOpen className="h-4 w-4" />
-                              {CONTENT[t.id] ? "Estudar o tópico" : "Teste rápido"}
+                              <BookOpen className="h-4 w-4" aria-hidden />
+                              {CONTENT[t.topic.id] ? "Estudar o tópico" : "Teste rápido"}
                             </Link>
                             <Link
                               to="/aulas"
-                              search={{ topic: t.id }}
-                              className="inline-flex items-center gap-1 font-semibold text-primary"
+                              search={{ topic: t.topic.id }}
+                              className="btn-3d btn-3d-secondary px-4 py-2 text-sm"
                             >
-                              <PlayCircle className="h-4 w-4" /> Ver aulas
+                              <PlayCircle className="h-4 w-4" aria-hidden /> Ver aulas
                             </Link>
                           </div>
                         </div>
                       )}
                     </div>
-                  );
-                })}
-            </div>
+                  </li>
+                );
+              })}
+            </ol>
           </section>
         ))}
         <p className="text-center text-xs text-muted-foreground">
           O nível de cada tópico é calculado pelas questões que você responde no app (as dos últimos
           30 dias), com mais peso para as médias e difíceis. Questões registradas à mão em
-          Desempenho não contam para o nível.
+          Desempenho não contam para o nível. A ordem segue o que mais caiu no ENEM de 2024 a 2026.
         </p>
       </div>
     </div>

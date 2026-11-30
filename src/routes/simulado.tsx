@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { RefreshCw, Timer } from "lucide-react";
+import { Check, RefreshCw, Timer } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { QuestionCard } from "@/components/QuestionCard";
-import { Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { Loading, PageHeader, PillTabs, StatCard } from "@/components/ui-bits";
+import { AREA_ICON } from "@/lib/area-style";
 import { AREAS, TOPIC_BY_ID, type Area } from "@/lib/data";
 import { leagueOf } from "@/lib/league";
 import { LEAGUES } from "@/lib/league-config";
@@ -98,34 +99,55 @@ function Simulado() {
           subtitle="Questões de uma área, com cronômetro e correção no fim."
         />
         <div className="space-y-4 px-5 pb-10">
-          <section className="card-soft p-4">
-            <h2 className="text-sm font-bold">Área</h2>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {SIMULADO_AREAS.map((a) => (
-                <Chip key={a} active={area === a} onClick={() => setArea(a)}>
-                  {AREAS[a].name}
-                </Chip>
-              ))}
+          <section className="card-soft space-y-4 p-4">
+            <div className="space-y-2">
+              <h2 className="font-display text-lg font-extrabold">Área</h2>
+              <PillTabs
+                label="Área do simulado"
+                value={area}
+                onChange={setArea}
+                items={SIMULADO_AREAS.map((a) => ({
+                  id: a,
+                  label: AREAS[a].name,
+                  icon: AREA_ICON[a],
+                }))}
+              />
             </div>
-            <h2 className="mt-4 text-sm font-bold">Quantidade</h2>
-            <div className="mt-2 flex gap-2">
-              {SIMULADO_CONFIG.sizes.map((n) => (
-                <Chip key={n} active={size === n} onClick={() => setSize(n)}>
-                  {n} questões
-                </Chip>
-              ))}
+            <div className="space-y-2">
+              <h2 className="font-display text-lg font-extrabold">Quantidade</h2>
+              <ul className="grid grid-cols-2 gap-2.5">
+                {SIMULADO_CONFIG.sizes.map((n) => (
+                  <li key={n}>
+                    <button
+                      type="button"
+                      aria-pressed={size === n}
+                      onClick={() => setSize(n)}
+                      className={`relative flex w-full flex-col items-start rounded-2xl border-2 p-3 text-left shadow-[0_4px_0_var(--border-strong)] ${size === n ? "border-primary bg-accent" : "border-[var(--border-strong)] bg-card"}`}
+                    >
+                      <span className="font-display text-2xl font-extrabold">{n}</span>
+                      <span className="text-sm font-semibold">questões</span>
+                      <span className="text-xs text-muted-foreground">
+                        {Math.round(timeLimitSeconds(n) / 60)} minutos
+                      </span>
+                      {size === n && (
+                        <Check
+                          className="absolute right-3 top-3 h-5 w-5 text-primary"
+                          aria-hidden
+                        />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Você terá {clock(timeLimitSeconds(size)).replace(/:00$/, "")} minutos (3 min por
               questão, perto do ritmo do ENEM). Dá para mudar a resposta até entregar; a correção,
               com a explicação de cada questão, aparece no fim. Na liga {league.name}, as questões
               são {levels.map((l) => LEVEL_PLURAL[l]).join(", ")}.
             </p>
-            <button
-              onClick={start}
-              className="mt-4 w-full rounded-2xl bg-primary py-3.5 text-base font-bold text-primary-foreground"
-            >
-              Começar
+            <button onClick={start} className="btn-3d btn-3d-primary w-full py-3.5 text-base">
+              <Timer className="h-5 w-5" aria-hidden /> Começar
             </button>
           </section>
           <p className="text-center text-xs text-muted-foreground">
@@ -145,31 +167,46 @@ function Simulado() {
       <div>
         <PageHeader title="Resultado" subtitle={`Mini-simulado de ${AREAS[area].name}`} />
         <div className="space-y-4 px-5 pb-10">
-          <section className="card-soft p-4" aria-live="polite">
-            <p className="text-3xl font-extrabold">
-              {result.hits} de {result.total}
-              <span className="ml-2 text-base font-semibold text-muted-foreground">
-                {Math.round(result.rate * 100)}% de acerto
-              </span>
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Tempo usado: {clock(result.usedSeconds)} de {clock(run.limit)}
-              {result.total - result.answered > 0 &&
-                ` · ${result.total - result.answered} em branco`}
-            </p>
-            <ul className="mt-3 space-y-1 text-sm">
+          <div className="grid grid-cols-3 gap-2" aria-live="polite">
+            <StatCard label="Acertos" value={`${result.hits}/${result.total}`} />
+            <StatCard label="Acerto" value={`${Math.round(result.rate * 100)}%`} />
+            <StatCard
+              label="Tempo"
+              value={clock(result.usedSeconds)}
+              hint={
+                result.total - result.answered > 0
+                  ? `${result.total - result.answered} em branco`
+                  : `de ${clock(run.limit)}`
+              }
+            />
+          </div>
+          <section className="card-soft p-4">
+            <h2 className="font-display text-lg font-extrabold">Por tópico</h2>
+            <ul className="mt-2 space-y-2.5 text-sm">
               {result.byTopic.map((t) => (
-                <li key={t.topicId} className="flex justify-between gap-2">
-                  <Link
-                    to="/conteudos/$topicId"
-                    params={{ topicId: t.topicId }}
-                    className="font-semibold text-primary"
+                <li key={t.topicId} className="space-y-1">
+                  <div className="flex justify-between gap-2">
+                    <Link
+                      to="/conteudos/$topicId"
+                      params={{ topicId: t.topicId }}
+                      className="font-semibold text-primary"
+                    >
+                      {TOPIC_BY_ID[t.topicId]?.name}
+                    </Link>
+                    <span className="shrink-0 font-bold tabular-nums">
+                      {t.hits}/{t.total}
+                    </span>
+                  </div>
+                  <div
+                    className="h-1.5 overflow-hidden rounded-full bg-muted"
+                    role="img"
+                    aria-label={`${t.hits} de ${t.total} certas`}
                   >
-                    {TOPIC_BY_ID[t.topicId]?.name}
-                  </Link>
-                  <span className="shrink-0 font-bold">
-                    {t.hits}/{t.total}
-                  </span>
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: `${Math.round((t.hits / t.total) * 100)}%` }}
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -177,22 +214,19 @@ function Simulado() {
               As respostas já entraram no seu Desempenho (pentágono e pendências), no nível de cada
               tópico e no XP.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button
-                onClick={recalc}
-                className="flex items-center gap-1 rounded-lg bg-secondary px-2.5 py-1.5 text-xs font-bold text-secondary-foreground"
-              >
-                <RefreshCw className="h-3 w-3" /> Atualizar cronograma com o resultado
-              </button>
+            <div className="mt-4 flex flex-wrap gap-2">
               <button
                 onClick={() => setRun(null)}
-                className="rounded-lg bg-primary px-2.5 py-1.5 text-xs font-bold text-primary-foreground"
+                className="btn-3d btn-3d-primary px-4 py-2 text-sm"
               >
                 Novo simulado
               </button>
+              <button onClick={recalc} className="btn-3d btn-3d-secondary px-4 py-2 text-sm">
+                <RefreshCw className="h-4 w-4" aria-hidden /> Atualizar cronograma com o resultado
+              </button>
             </div>
           </section>
-          <h2 className="text-base font-bold">Correção</h2>
+          <h2 className="font-display text-xl font-extrabold">Correção</h2>
           {questions.map((q, i) => (
             <QuestionCard
               key={q.id}
@@ -210,7 +244,7 @@ function Simulado() {
   // ---------- running ----------
   return (
     <div>
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b bg-background/95 px-5 py-3 backdrop-blur">
+      <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b bg-background/95 px-5 py-3 backdrop-blur lg:top-[4.75rem] lg:rounded-2xl lg:border">
         <p className="flex items-center gap-1.5 text-sm font-bold" role="timer">
           <Timer className="h-4 w-4 text-primary" aria-hidden />
           <span aria-label={`Tempo restante ${clock(remaining)}`}>{clock(remaining)}</span>
@@ -223,7 +257,7 @@ function Simulado() {
             const blank = questions.length - answeredCount;
             if (blank === 0 || confirm(`Entregar com ${blank} em branco?`)) finish();
           }}
-          className="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+          className="btn-3d btn-3d-primary px-4 py-1.5 text-sm"
         >
           Entregar
         </button>
@@ -239,10 +273,7 @@ function Simulado() {
             onAnswer={(choice, ms) => setAnswers((prev) => ({ ...prev, [q.id]: { choice, ms } }))}
           />
         ))}
-        <button
-          onClick={finish}
-          className="w-full rounded-2xl bg-primary py-3.5 text-base font-bold text-primary-foreground"
-        >
+        <button onClick={finish} className="btn-3d btn-3d-primary w-full py-3.5 text-base">
           Entregar simulado
         </button>
       </div>

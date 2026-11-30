@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LessonList } from "@/components/LessonList";
 import { lessonsOf, watchedStats, watchedText } from "@/lib/lessons";
 import { useLessons } from "@/lib/lessons-store";
-import { Plus, Trash2 } from "lucide-react";
+import { ChevronDown, Plus, Trash2 } from "lucide-react";
+import { AREA_ICON } from "@/lib/area-style";
 import { useState } from "react";
 import { ExternalLinkHelp, ExternalResourceLink as A } from "@/components/ExternalResourceLink";
-import { AreaTag, Chip, Loading, PageHeader } from "@/components/ui-bits";
+import { AreaTag, Loading, PageHeader, PillTabs } from "@/components/ui-bits";
 import {
   AREA_ORDER,
   AREAS,
@@ -63,12 +64,13 @@ function Lessons() {
         title="Aulas e criadores"
         subtitle="Links de busca e canais — não quebram com o tempo."
       />
-      <div className="flex gap-2 overflow-x-auto px-5 pb-1">
-        {AREA_ORDER.map((a) => (
-          <Chip key={a} active={area === a} onClick={() => setArea(a)}>
-            {AREAS[a].name}
-          </Chip>
-        ))}
+      <div className="px-5">
+        <PillTabs
+          label="Áreas"
+          value={area}
+          onChange={setArea}
+          items={AREA_ORDER.map((a) => ({ id: a, label: AREAS[a].name, icon: AREA_ICON[a] }))}
+        />
       </div>
 
       {(() => {
@@ -100,7 +102,13 @@ function Lessons() {
                   </span>
                 )}
               </span>
-              <AreaTag area={t.area} label={t.subject} />
+              <span className="flex shrink-0 items-center gap-2">
+                <AreaTag area={t.area} label={t.subject} />
+                <ChevronDown
+                  className={`h-4 w-4 text-muted-foreground transition-transform ${open === t.id ? "rotate-180" : ""}`}
+                  aria-hidden
+                />
+              </span>
             </button>
             {open === t.id && lessonsOf(t.id, lessons).length > 0 && (
               <div className="animate-in fade-in mt-3 border-b pb-3 text-sm">
@@ -140,7 +148,7 @@ function Lessons() {
       </div>
 
       <section className="mx-5 mt-6 card-soft p-4">
-        <h2 className="text-base font-bold">Meus links · {AREAS[area].name}</h2>
+        <h2 className="font-display text-lg font-extrabold">Meus links · {AREAS[area].name}</h2>
         <ul className="mt-2 space-y-1.5">
           {mine.map((l) => (
             <li key={l.id} className="flex items-center justify-between gap-2 text-sm">
@@ -191,8 +199,8 @@ function Lessons() {
               {formError}
             </p>
           )}
-          <button className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary py-2.5 text-sm font-bold text-primary-foreground">
-            <Plus className="h-4 w-4" /> Adicionar link
+          <button className="btn-3d btn-3d-primary w-full py-2.5 text-sm">
+            <Plus className="h-4 w-4" aria-hidden /> Adicionar link
           </button>
         </form>
       </section>

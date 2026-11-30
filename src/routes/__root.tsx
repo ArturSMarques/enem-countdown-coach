@@ -164,14 +164,14 @@ function ThemeSync() {
 }
 
 /**
- * The page column. Most screens stay a single readable column; the Início uses two columns on
- * wide screens (phase 17), so it gets more room.
+ * The page column. Most screens stay a single readable column; the Início and Conteúdos (with the
+ * topic page) use two or three columns on wide screens, so they get more room.
  */
 function MainColumn({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <div
-      className={`mx-auto min-h-screen pb-28 lg:pb-12 ${path === "/" ? "max-w-2xl lg:max-w-6xl" : "max-w-2xl"}`}
+      className={`mx-auto min-h-screen pb-28 lg:pb-12 ${path === "/" || path.startsWith("/conteudos") ? "max-w-2xl lg:max-w-6xl" : "max-w-2xl"}`}
     >
       {children}
     </div>

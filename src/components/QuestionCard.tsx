@@ -47,7 +47,7 @@ export function QuestionCard({
   const revealed = mode === "result" || (mode === "practice" && answered);
   const locked = mode === "result" || (mode === "practice" && answered);
   return (
-    <article className={`card-soft border-l-4 ${AREAS[topic.area].border} p-4`}>
+    <article className={`card-soft border-l-4 ${AREAS[topic.area].border} p-4 sm:p-5`}>
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-xs font-bold text-muted-foreground">Questão {index + 1}</span>
         <AreaTag area={topic.area} label={topic.subject} />
@@ -159,10 +159,11 @@ export function QuestionCard({
             {optionOrder(question).map((original, position) => {
               const picked = choice === original;
               const right = original === question.answer;
+              // Before the answer: cards that sink when pressed (option B). After: right/wrong colors.
               const tone = !revealed
                 ? picked
-                  ? "border-primary bg-primary/10"
-                  : "bg-card hover:bg-muted"
+                  ? "border-primary bg-primary/10 shadow-[0_3px_0_var(--primary-press)]"
+                  : "border-[var(--border-strong)] bg-card shadow-[0_3px_0_var(--border-strong)] hover:bg-muted active:translate-y-[2px] active:shadow-[0_1px_0_var(--border-strong)]"
                 : right
                   ? "border-success bg-success/15"
                   : picked
@@ -176,7 +177,7 @@ export function QuestionCard({
                     aria-pressed={mode === "exam" ? picked : undefined}
                     onClick={() => onAnswer(original, Date.now() - shownAt.current)}
                     aria-label={`Alternativa ${LETTERS[position]}`}
-                    className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${tone}`}
+                    className={`flex w-full items-start gap-3 rounded-2xl border-2 px-3 py-2.5 text-left text-sm transition-[background-color,transform,box-shadow] ${tone}`}
                   >
                     <span className="mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold">
                       {revealed && right ? (
