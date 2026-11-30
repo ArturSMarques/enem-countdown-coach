@@ -3,7 +3,8 @@
 - [x] Centralize URL validation and open links as plain https links (no intent:// or youtube:// launch, which broke mobile).
 - [x] Diagnose "www.youtube.com está bloqueado" (ERR_BLOCKED_BY_RESPONSE): YouTube refuses to load inside a frame; happens when the site runs inside an iframe (editor preview, masked domain). Documented in README.
 - [x] Safe exit: "Copiar link" next to lesson links and a clear message on /aulas (extra warning when the site is framed).
-- [ ] Republish the Lovable site (the published build is from early October) and confirm how retaenem.com.br is connected (Custom domain, not masked forwarding).
+- [x] retaenem.com.br now points to the official Render service (A record), so the site is no longer framed by a masked forward.
+- [ ] Lovable: republish only if the team still uses the Lovable site (its published build is from early October).
 - [x] Test URL formats and real browser clicks (desktop, Android and iPhone emulation); a check on a physical phone is still recommended.
 
 # Questions
@@ -61,22 +62,26 @@
 # Terms and privacy (phase 10)
 - [x] Visible disclaimer (no score guarantee), /termos and /privacidade in plain language, acceptance on the first plan and notice for existing users.
 - [x] LGPD on the device: download all data (JSON) and delete all data from Ajustes.
-- [ ] Before accounts: parental consent with the school (decision 2), contact e-mail, legal review — docs/privacidade-pendencias.md.
+- [x] Parental consent (decision 2): open sign-up with the guardian authorizing by an e-mailed link (phase 11).
+- [x] Contact e-mail: contato@retaenem.com.br (forwarded to the team Gmail), on Termos, Privacidade, the footer and the reminder e-mails.
+- [ ] Validate the guardian authorization and the classes with the school or the advisor; legal review of the texts — docs/privacidade-pendencias.md.
 
 # Accounts (phase 11)
 - [x] Optional accounts with Supabase (nickname, e-mail, password), forgot password, sign out, delete account.
 - [x] Minors: guardian e-mail and authorization link; nothing goes to the server before it.
 - [x] First login imports the device's progress (merge without duplicates); automatic saving afterwards.
 - [x] Ten original avatars, profile with summary, pentagon, pending topics and achievements.
-- [ ] Team runs the SQL and sets the Render variables (docs/supabase.md).
-- [ ] Custom SMTP (e.g. Resend with retaenem.com.br) so e-mails reach students and guardians outside the team.
+- [x] Team ran the SQL (0001, 0002) and set the Render variables (docs/supabase.md).
+- [x] Custom SMTP: Resend with retaenem.com.br verified (DKIM, SPF, DMARC); confirmation e-mail reached an outside Gmail.
+- [ ] Manual check: the guardian authorization link and the new-password link arrive and work.
 
 # Ranking (phase 12)
 - [x] Points computed by the server (registrar_respostas) from its own copy of the answer key; nothing the browser says about points is accepted.
 - [x] Anti-cheat: 0 points for answers under 3 s, without time, repeated within 24 h or above 30/min, 600/h, 2,000/day; suspicious cases logged for the team; flagged accounts out of the ranking.
 - [x] /ranking: week, month and all-time; nickname, avatar, points; top 3 and own place highlighted; opt-out; minors only after authorization.
 - [x] Terms version 4 (ranking section); revoking authorization also deletes ranking answers.
-- [ ] Team runs 0003_ranking.sql and gabarito.sql on Supabase (and gabarito.sql again whenever questions enter the bank).
+- [x] Team ran 0003_ranking.sql and gabarito.sql on Supabase.
+- [ ] Every time questions enter the bank: `bun run gabarito` and run supabase/gabarito.sql again.
 - [ ] Optional later: ranking by class (turmas, phase 13).
 
 # Teachers, classes and lesson curation (phase 13)
@@ -85,14 +90,16 @@
 - [x] Teacher panel (/professor): per-student summary computed on the student's device (last study, days, minutes, questions, hit rate, areas, pending topics); never the answers one by one.
 - [x] Curation panel (/curadoria): paste a link (checked via YouTube oEmbed), approve/refuse, level, order, recommended; who approved and when; students see approved lessons (cached offline).
 - [x] Terms version 5; revoking authorization also removes the student from classes and deletes the summary.
-- [ ] Team runs 0004_professores.sql and sets the first admin (docs/supabase.md, 5.3).
+- [x] Team ran 0004_professores.sql and set the first admin (docs/supabase.md, 5.3).
 - [ ] Optional later: ranking by class; export class summary.
 
 # Feedback and reminders (phase 14)
 - [x] "Reportar erro" on every question (after the answer) and "Dar sugestão" on every screen; open to everyone with server-side limits; team list at /admin → Feedback.
 - [x] E-mail reminders: student picks time and days in Perfil; daily plan in the message; skipped when the day is done; one-click stop link; test e-mail; sent by pg_cron + pg_net + Resend (key in Vault).
 - [x] Terms version 6.
-- [ ] Team runs 0005, saves the Resend key in Vault as `resend_lembretes` and runs supabase/lembretes-agendar.sql (docs/supabase.md, 5.4).
+- [x] Team ran 0005, saved the Resend key in Vault as `resend_lembretes` and ran supabase/lembretes-agendar.sql (docs/supabase.md, 5.4).
+- [ ] Manual check: "Enviar um teste agora" arrives and the automatic reminder arrives at the chosen time; mark the test feedback message as solved in /admin → Feedback.
+- [ ] Team runs supabase/migrations/0006_contato.sql (contact e-mail in the reminder footer; docs/supabase.md, 5.5).
 - [ ] AI essay correction: postponed (decision 6: provider, budget, parental consent).
 
 # New home: map and interface (v3, phases 15–21: docs/PROMPT-RETA-ENEM-V3-MAPA-E-INTERFACE.md)
@@ -107,3 +114,6 @@
 - [x] Phase 19, batch C: Professor (class totals, two columns, students table in a card), Curadoria (area pills, picker and "Sugerir" on the left, lessons on the right), Admin (section and status pills, messages and accounts as cards), Termos and Privacidade (table of contents "Nesta página", sticky on desktop; text unchanged, so TERMS_VERSION stays 6) and Créditos (totals in cards, boards side by side); RoleGate notices as EmptyState.
 - [ ] Phase 20: favicon and icons — postponed (team decision): waits for the team's file (SVG, or square PNG ≥ 1024 px, important part in the central 80%). Then: all sizes, manifest colors if they change, CACHE bump in sw.js.
 - [x] Phase 21: closing review. Accessibility: axe-core with no violations on all 23 routes (with and without account, light and dark, 360 and 1280 px) and with the "Mais" sheet, feedback dialog, topic sheet and an answered question open; `<main>` landmark (MainColumn); darker text tokens for area colors in the light theme (`--area-*-ink`, `text-area-*-ink`), destructive and success; text on colored cards at ≥ 90% opacity; recommendations tab panel fixed; sheets return focus to the button that opened them (ui/sheet.tsx); "Fechar" instead of "Close". Performance: pages that don't use topic contents no longer download them (summary format in src/lib/summary-format.ts, studySummary loaded only on upload): /hoje 817 → 697 KB of JS, /questoes 829 → 672 KB, /termos 823 → 668 KB compared with before v3; Início 851 → 871 KB (study map). Remaining screens in the kit (/hoje, /responsavel, /descadastrar, /nova-senha, 404, "Revisão de hoje", terms notice, exercise and feedback buttons); "ENEM" spelling in Créditos.
+
+# Hosting
+- [ ] Delete old Render previews: the account hit the 25-service limit, so PR previews can't be created.

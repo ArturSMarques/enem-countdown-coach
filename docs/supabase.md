@@ -202,6 +202,12 @@ Como funciona:
 - Todo e-mail tem o link `retaenem.com.br/descadastrar?t=…`, que desliga os lembretes com um clique, sem entrar na conta.
 - Para conferir os envios: `select * from cron.job_run_details order by start_time desc limit 10;` e `select id, status_code, content from net._http_response order by id desc limit 10;`. Para parar tudo: `select cron.unschedule('reta-enem-lembretes');`.
 
+## 5.5 Contato nos lembretes (0006)
+
+1. No **SQL Editor**, rodem `supabase/migrations/0006_contato.sql`. Ele só troca o texto do lembrete: o rodapé passa a mostrar `contato@retaenem.com.br`. Pode rodar de novo sem problema.
+2. Testem em **Perfil → Lembretes por e-mail → Enviar um teste agora**: o e-mail deve terminar com "Dúvidas: contato@retaenem.com.br".
+3. O endereço `contato@` só recebe: as mensagens são repassadas pelo ImprovMX para o Gmail da equipe (registros MX `mx1`/`mx2.improvmx.com.` no Registro.br). **Não apaguem** os registros do Resend (`resend._domainkey`, `send`, `_dmarc`) ao mexer no DNS.
+
 ## 6. Conferir
 
 - `bun run test` cobre, sem internet: as regras do cadastro, a junção do progresso do aparelho com o da conta, os avatares e as conquistas.
