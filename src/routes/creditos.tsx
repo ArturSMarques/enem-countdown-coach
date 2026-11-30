@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
-import { PageHeader } from "@/components/ui-bits";
+import { PageHeader, StatCard } from "@/components/ui-bits";
 import { BANCAS } from "@/lib/credits";
 import type { Banca } from "@/lib/question-types";
 import { QUESTIONS } from "@/lib/questions";
@@ -32,8 +32,13 @@ function Credits() {
     <div>
       <PageHeader title="Créditos e fontes" subtitle="De onde vêm as questões e os conteúdos." />
       <div className="space-y-4 px-5 pb-10 text-sm leading-relaxed">
+        <div className="grid grid-cols-3 gap-2">
+          <StatCard label="Autorais" value={authored} hint="no banco" />
+          <StatCard label="De provas reais" value={real.length} hint="com fonte oficial" />
+          <StatCard label="Em revisão" value={pending} hint="antes de entrar" />
+        </div>
         <section className="card-soft p-4">
-          <h2 className="text-base font-bold">Questões do banco</h2>
+          <h2 className="font-display text-lg font-extrabold">Questões do banco</h2>
           <p className="mt-1">
             {authored} {authored === 1 ? "questão é autoral" : "questões são autorais"}: foram
             escritas para o Reta Enem no estilo do Enem e não são cópias de provas.
@@ -50,7 +55,7 @@ function Credits() {
         </section>
 
         <section className="card-soft p-4">
-          <h2 className="text-base font-bold">Questões de provas reais</h2>
+          <h2 className="font-display text-lg font-extrabold">Questões de provas reais</h2>
           <p className="mt-1">
             As questões de provas do Enem, do ITA e da Fuvest pertencem às respectivas instituições
             e são usadas aqui apenas para fins educacionais. Cada uma mostra a origem completa (por
@@ -62,12 +67,12 @@ function Credits() {
             dentro da prova) foram conferidos. Nos outros casos, mostra apenas a referência e o link
             para resolver no site oficial.
           </p>
-          <ul className="mt-3 space-y-2.5">
+          <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
             {(Object.keys(BANCAS) as Banca[]).map((b) => {
               const info = BANCAS[b];
               return (
-                <li key={b} className="rounded-xl bg-muted p-3">
-                  <p className="font-semibold">{info.nome}</p>
+                <li key={b} className="rounded-2xl border-2 border-[var(--border-strong)] p-3">
+                  <p className="font-bold">{info.nome}</p>
                   <p className="text-xs text-muted-foreground">
                     {byBanca(b)} {byBanca(b) === 1 ? "questão" : "questões"} no banco
                   </p>
@@ -90,18 +95,18 @@ function Credits() {
         </section>
 
         <section className="card-soft p-4">
-          <h2 className="text-base font-bold">Aulas e resumos</h2>
+          <h2 className="font-display text-lg font-extrabold">Aulas e resumos</h2>
           <p className="mt-1">
             As aulas são de canais gratuitos do YouTube e os resumos, de sites educacionais. O app
             só leva até eles por links: os vídeos e textos pertencem aos seus criadores.
           </p>
-          <Link to="/aulas" search={{}} className="mt-2 inline-block font-semibold text-primary">
+          <Link to="/aulas" search={{}} className="btn-3d btn-3d-secondary mt-3 px-4 py-2 text-sm">
             Ver canais recomendados
           </Link>
         </section>
 
         <section className="card-soft p-4">
-          <h2 className="text-base font-bold">Datas e prioridades do Enem</h2>
+          <h2 className="font-display text-lg font-extrabold">Datas e prioridades do Enem</h2>
           <p className="mt-1">
             As datas vêm dos editais do Inep; quando ainda não há edital, o app mostra uma data
             estimada e avisa. A prioridade de cada tópico vem de uma classificação própria das

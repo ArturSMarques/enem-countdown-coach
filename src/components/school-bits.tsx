@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Loading } from "@/components/ui-bits";
+import { CloudOff, Lock, UserRound, type LucideIcon } from "lucide-react";
+import { EmptyState, Loading } from "@/components/ui-bits";
 import { useAccount } from "@/lib/account-store";
 import {
   leaveClass,
@@ -22,9 +23,25 @@ export const fieldClass =
   "mt-1 w-full rounded-xl border-2 border-input bg-background px-3 py-2 text-sm";
 export const btnClass = "btn-3d btn-3d-secondary px-3 py-1.5 text-xs disabled:opacity-50";
 export const primaryBtnClass = "btn-3d btn-3d-primary px-3 py-1.5 text-xs disabled:opacity-50";
+/** Small select or input inside a row (lesson level, duration). */
+export const smallFieldClass = "rounded-xl border-2 border-input bg-background px-2 py-1.5 text-xs";
 
-export function Notice({ children }: { children: ReactNode }) {
-  return <section className="card-soft p-4 text-sm">{children}</section>;
+export function Notice({
+  icon,
+  title,
+  children,
+  action,
+}: {
+  icon: LucideIcon;
+  title: string;
+  children: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <EmptyState icon={icon} title={title} action={action}>
+      {children}
+    </EmptyState>
+  );
 }
 
 export function Feedback({ msg }: { msg: { text: string; ok: boolean } | null }) {
@@ -43,21 +60,29 @@ export function Feedback({ msg }: { msg: { text: string; ok: boolean } | null })
 export function RoleGate({ role, children }: { role: Role; children: ReactNode }) {
   const a = useAccount();
   if (!accountsEnabled || a.status === "off")
-    return <Notice>As contas ainda não estão ativadas neste site.</Notice>;
+    return (
+      <Notice icon={CloudOff} title="Contas desativadas">
+        As contas ainda não estão ativadas neste site.
+      </Notice>
+    );
   if (a.status === "loading") return <Loading />;
   if (a.status !== "student")
     return (
-      <Notice>
-        Esta área é para quem tem o papel de {ROLE_LABEL[role].toLowerCase()}.{" "}
-        <Link to="/entrar" className="font-semibold text-primary">
-          Entre na sua conta
-        </Link>
-        .
+      <Notice
+        icon={UserRound}
+        title="Entre na sua conta"
+        action={
+          <Link to="/entrar" className="btn-3d btn-3d-primary px-4 py-2 text-sm">
+            Entrar
+          </Link>
+        }
+      >
+        Esta área é para quem tem o papel de {ROLE_LABEL[role].toLowerCase()}.
       </Notice>
     );
   if (!a.roles.includes(role))
     return (
-      <Notice>
+      <Notice icon={Lock} title={`Só para ${ROLE_LABEL[role].toLowerCase()}`}>
         Esta área é só para quem tem o papel de {ROLE_LABEL[role].toLowerCase()}. Quem concede os
         papéis é o administrador do Reta Enem.
       </Notice>
@@ -80,7 +105,7 @@ export function PublicNameForm({ purpose }: { purpose: string }) {
   };
   return (
     <section className="card-soft p-4 text-sm" aria-labelledby="nome-publico">
-      <h2 id="nome-publico" className="text-base font-bold">
+      <h2 id="nome-publico" className="font-display text-lg font-extrabold">
         Seu nome público
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">
@@ -163,7 +188,7 @@ export function StudentClasses() {
 
   return (
     <section className="card-soft p-4 text-sm" aria-labelledby="turmas">
-      <h2 id="turmas" className="text-base font-bold">
+      <h2 id="turmas" className="font-display text-lg font-extrabold">
         Turmas
       </h2>
       {!allowed ? (
@@ -212,7 +237,7 @@ export function StudentClasses() {
               </div>
             </div>
           ) : (
-            <div className="mt-3 rounded-xl border border-area-hum/50 bg-area-hum/10 p-3">
+            <div className="mt-3 rounded-2xl border-2 border-area-hum/50 bg-area-hum/10 p-3">
               <p className="font-semibold">
                 Turma {preview.nome} · {preview.professor}
               </p>
