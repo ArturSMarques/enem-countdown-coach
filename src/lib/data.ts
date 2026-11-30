@@ -8,7 +8,7 @@ export const AREAS: Record<
   mat: {
     name: "Matemática",
     short: "MAT",
-    color: "text-area-mat",
+    color: "text-area-mat-ink",
     soft: "bg-area-mat/12",
     dot: "bg-area-mat",
     border: "border-l-area-mat",
@@ -16,7 +16,7 @@ export const AREAS: Record<
   nat: {
     name: "Ciências da Natureza",
     short: "NAT",
-    color: "text-area-nat",
+    color: "text-area-nat-ink",
     soft: "bg-area-nat/12",
     dot: "bg-area-nat",
     border: "border-l-area-nat",
@@ -24,7 +24,7 @@ export const AREAS: Record<
   ling: {
     name: "Linguagens",
     short: "LIN",
-    color: "text-area-ling",
+    color: "text-area-ling-ink",
     soft: "bg-area-ling/12",
     dot: "bg-area-ling",
     border: "border-l-area-ling",
@@ -32,7 +32,7 @@ export const AREAS: Record<
   hum: {
     name: "Ciências Humanas",
     short: "HUM",
-    color: "text-area-hum",
+    color: "text-area-hum-ink",
     soft: "bg-area-hum/15",
     dot: "bg-area-hum",
     border: "border-l-area-hum",
@@ -40,7 +40,7 @@ export const AREAS: Record<
   red: {
     name: "Redação",
     short: "RED",
-    color: "text-area-red",
+    color: "text-area-red-ink",
     soft: "bg-area-red/12",
     dot: "bg-area-red",
     border: "border-l-area-red",

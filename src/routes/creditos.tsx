@@ -41,7 +41,7 @@ function Credits() {
           <h2 className="font-display text-lg font-extrabold">Questões do banco</h2>
           <p className="mt-1">
             {authored} {authored === 1 ? "questão é autoral" : "questões são autorais"}: foram
-            escritas para o Reta Enem no estilo do Enem e não são cópias de provas.
+            escritas para o Reta Enem no estilo do ENEM e não são cópias de provas.
             {real.length === 0
               ? " Ainda não há questões de provas reais no banco."
               : ` ${real.length} ${real.length === 1 ? "é de prova real" : "são de provas reais"}, sempre com a origem e o link oficial.`}
@@ -57,7 +57,7 @@ function Credits() {
         <section className="card-soft p-4">
           <h2 className="font-display text-lg font-extrabold">Questões de provas reais</h2>
           <p className="mt-1">
-            As questões de provas do Enem, do ITA e da Fuvest pertencem às respectivas instituições
+            As questões de provas do ENEM, do ITA e da Fuvest pertencem às respectivas instituições
             e são usadas aqui apenas para fins educacionais. Cada uma mostra a origem completa (por
             exemplo, “Enem 2023, 1º dia, questão 45”) com link para a fonte oficial.
           </p>
@@ -106,7 +106,7 @@ function Credits() {
         </section>
 
         <section className="card-soft p-4">
-          <h2 className="font-display text-lg font-extrabold">Datas e prioridades do Enem</h2>
+          <h2 className="font-display text-lg font-extrabold">Datas e prioridades do ENEM</h2>
           <p className="mt-1">
             As datas vêm dos editais do Inep; quando ainda não há edital, o app mostra uma data
             estimada e avisa. A prioridade de cada tópico vem de uma classificação própria das

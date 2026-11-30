@@ -230,7 +230,7 @@ function Row({ r }: { r: RankingRow }) {
       aria-current={r.eu ? "true" : undefined}
     >
       <span
-        className={`w-8 shrink-0 text-center text-sm font-extrabold ${podium ? "text-area-hum" : "text-muted-foreground"}`}
+        className={`w-8 shrink-0 text-center text-sm font-extrabold ${podium ? "text-area-hum-ink" : "text-muted-foreground"}`}
       >
         {podium ? (
           <span className="inline-flex items-center gap-0.5">

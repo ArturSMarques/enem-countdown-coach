@@ -13,7 +13,7 @@ export function LeagueCard({ league }: { league: LeagueStatus }) {
     <section className="card-soft p-4" aria-label="Liga e XP">
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-sm font-bold">
-          <Trophy className="h-4 w-4 text-area-hum" aria-hidden />
+          <Trophy className="h-4 w-4 text-area-hum-ink" aria-hidden />
           Liga {league.name}
         </p>
         <span className="text-xs font-semibold text-muted-foreground">{fmt(league.xp)} XP</span>

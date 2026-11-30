@@ -70,7 +70,7 @@ export function PillTabs<T extends string | number>({
             >
               {it.icon && <it.icon className="h-4 w-4" aria-hidden />}
               {it.label}
-              {it.extra && <span className="text-xs font-semibold opacity-70">{it.extra}</span>}
+              {it.extra && <span className="text-xs font-semibold opacity-90">{it.extra}</span>}
             </button>
           </li>
         );

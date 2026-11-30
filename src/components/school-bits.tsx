@@ -129,7 +129,7 @@ export function PublicNameForm({ purpose }: { purpose: string }) {
         </button>
       </div>
       {!a.publicName && (
-        <p className="mt-2 text-xs font-semibold text-area-hum">
+        <p className="mt-2 text-xs font-semibold text-area-hum-ink">
           Defina o nome antes de continuar.
         </p>
       )}

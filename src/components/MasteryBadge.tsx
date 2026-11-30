@@ -4,7 +4,7 @@ import { MASTERY_LABEL, MASTERY_LEVELS, type TopicMastery } from "@/lib/topic-ma
 const LEVEL_STYLE: Record<MasteryLevel, string> = {
   nao_iniciado: "bg-muted text-muted-foreground",
   basico: "bg-area-hum/20 text-foreground",
-  desenvolvendo: "bg-area-mat/15 text-area-mat",
+  desenvolvendo: "bg-area-mat/15 text-area-mat-ink",
   avancado: "bg-primary/15 text-primary",
   dominado: "bg-success text-primary-foreground",
 };

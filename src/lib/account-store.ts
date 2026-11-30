@@ -6,7 +6,6 @@ import { mergeStates } from "./merge-state";
 import { todayISO } from "./planner";
 import type { Period } from "./ranking-config";
 import { answerBatches, parseRanking, type RankingRow } from "./ranking";
-import { studySummary } from "./study-summary";
 import {
   currentState,
   migrate,
@@ -199,6 +198,9 @@ async function uploadSummary(state: State) {
   const sb = supabase();
   const { session, profile } = acc;
   if (!sb || !session || !canSync(profile)) return;
+  // Loaded only here: the summary needs the topic contents, which pages without them shouldn't
+  // download just because the account module is part of every page.
+  const { studySummary } = await import("./study-summary");
   await sb.from("resumos").upsert({
     user_id: session.user.id,
     resumo: studySummary(state, todayISO()),

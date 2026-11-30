@@ -2,7 +2,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { refreshRoles } from "./account-store";
 import type { LessonLevel } from "./lessons";
 import { refreshLessons } from "./lessons-store";
-import { parseSummary, type StudySummary } from "./study-summary";
+import { parseSummary, type StudySummary } from "./summary-format";
 import { supabase } from "./supabase";
 
 /**

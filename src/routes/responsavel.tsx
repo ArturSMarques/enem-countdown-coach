@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { PageHeader } from "@/components/ui-bits";
+import { Inbox } from "lucide-react";
+import { EmptyState, Loading, PageHeader } from "@/components/ui-bits";
 import {
   guardianStudents,
   setAuthorization,
@@ -32,7 +33,7 @@ function GuardianPage() {
   }, [account.session]);
 
   return (
-    <div>
+    <div className="mx-auto max-w-xl">
       <PageHeader
         title="Autorização do responsável"
         subtitle="Reta Enem, um app gratuito de estudos para o ENEM."
@@ -70,16 +71,16 @@ function GuardianPage() {
             expirou, peça ao estudante para reenviar pelo perfil dele.
           </p>
         ) : students === null ? (
-          <p className="card-soft p-4">Carregando…</p>
+          <Loading />
         ) : students.length === 0 ? (
-          <p className="card-soft p-4">
-            Não há pedidos de autorização para {account.session.user.email}.
-          </p>
+          <EmptyState icon={Inbox} title="Nenhum pedido de autorização">
+            Não há pedidos para {account.session.user.email}.
+          </EmptyState>
         ) : (
           <ul className="space-y-3">
             {students.map((s) => (
               <li key={s.id} className="card-soft p-4">
-                <p className="text-base font-bold">{s.apelido}</p>
+                <p className="font-display text-lg font-extrabold">{s.apelido}</p>
                 <p className="text-xs text-muted-foreground">
                   Conta criada em{" "}
                   {fmtDay(s.criado_em.slice(0, 10), {
@@ -99,7 +100,11 @@ function GuardianPage() {
                     );
                     load();
                   }}
-                  className={`mt-3 rounded-lg px-3 py-2 text-xs font-bold ${s.autorizado ? "border border-destructive/40 text-destructive" : "bg-primary text-primary-foreground"}`}
+                  className={
+                    s.autorizado
+                      ? "mt-3 rounded-full border-2 border-destructive/40 px-4 py-2 text-sm font-extrabold text-destructive hover:bg-destructive/10"
+                      : "btn-3d btn-3d-primary mt-3 px-5 py-2 text-sm"
+                  }
                 >
                   {s.autorizado ? "Retirar autorização" : "Autorizo"}
                 </button>
@@ -109,7 +114,10 @@ function GuardianPage() {
         )}
         {msg && <p role="status">{msg}</p>}
         {account.session && (
-          <button onClick={() => void signOut()} className="text-sm font-semibold text-primary">
+          <button
+            onClick={() => void signOut()}
+            className="btn-3d btn-3d-secondary px-4 py-2 text-sm"
+          >
             Sair
           </button>
         )}
