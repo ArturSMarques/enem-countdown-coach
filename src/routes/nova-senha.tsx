@@ -16,7 +16,7 @@ function NewPassword() {
   const [senha, setSenha] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   return (
-    <div>
+    <div className="mx-auto max-w-md">
       <PageHeader title="Nova senha" subtitle="Escolha uma senha nova para a sua conta." />
       <div className="px-5">
         {!account.session ? (
@@ -46,7 +46,7 @@ function NewPassword() {
                 autoComplete="new-password"
                 value={senha}
                 onChange={(e) => setSenha(e.target.value)}
-                className="mt-1 w-full rounded-xl border bg-background px-3 py-2.5 text-base"
+                className="mt-1 w-full rounded-xl border-2 border-input bg-background px-3 py-2.5 text-base"
               />
             </label>
             {msg && (
@@ -57,11 +57,9 @@ function NewPassword() {
                 {msg.text}
               </p>
             )}
-            <button className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground">
-              Salvar
-            </button>
+            <button className="btn-3d btn-3d-primary w-full">Salvar</button>
             {msg?.ok && (
-              <Link to="/perfil" className="block text-center text-sm font-semibold text-primary">
+              <Link to="/perfil" className="btn-3d btn-3d-secondary w-full text-sm">
                 Ir para o perfil
               </Link>
             )}

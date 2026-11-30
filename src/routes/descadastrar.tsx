@@ -25,13 +25,15 @@ function Unsubscribe() {
     setStatus(await stopReminders(t ?? ""));
   };
   return (
-    <div>
+    <div className="mx-auto max-w-md">
       <PageHeader title="Lembretes por e-mail" />
       <div className="px-5">
         <section className="card-soft space-y-3 p-5 text-sm" aria-live="polite">
           {status === "ok" ? (
             <>
-              <p className="text-base font-bold">Pronto, os lembretes foram desligados.</p>
+              <p className="font-display text-xl font-extrabold">
+                Pronto, os lembretes foram desligados.
+              </p>
               <p className="text-muted-foreground">
                 Você não vai receber mais lembretes de estudo. Para voltar a receber, ligue de novo
                 no{" "}
@@ -57,7 +59,7 @@ function Unsubscribe() {
                 type="button"
                 onClick={() => void stop()}
                 disabled={status === "busy"}
-                className="w-full rounded-xl bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60"
+                className="btn-3d btn-3d-primary w-full disabled:opacity-60"
               >
                 {status === "busy" ? "Desligando…" : "Parar os lembretes"}
               </button>

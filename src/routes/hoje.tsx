@@ -1,12 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import confetti from "canvas-confetti";
-import { Flame, Sun, Sunrise, Sunset } from "lucide-react";
+import { CalendarCheck, Flame, Sun, Sunrise, Sunset } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { BlockCard } from "@/components/BlockCard";
 import { CountdownCard, SiteFooter, TermsNotice, TopBar } from "@/components/home-bits";
 import { LeagueCard } from "@/components/LeagueCard";
 import { ReviewToday } from "@/components/ReviewToday";
-import { Loading, Progress } from "@/components/ui-bits";
+import { EmptyState, Loading, Progress } from "@/components/ui-bits";
 import { pageTitle } from "@/lib/brand";
 import { checklistFor } from "@/lib/checklist";
 import { type Edition, resolveExam } from "@/lib/editions";
@@ -79,7 +79,7 @@ function Today() {
       <section className="mt-4 grid grid-cols-[1fr_auto] gap-3">
         <div className="card-soft p-4">
           <div className="flex justify-between text-sm font-semibold">
-            <span>Progresso de hoje</span>
+            <span className="font-display text-base font-extrabold">Progresso de hoje</span>
             <span>
               {done}/{blocks.length}
             </span>
@@ -98,8 +98,8 @@ function Today() {
           </div>
         </div>
         <div className="card-soft flex flex-col items-center justify-center px-4">
-          <Flame className={`h-5 w-5 ${streak ? "text-area-ling" : "text-muted-foreground"}`} />
-          <span className="text-lg font-extrabold leading-tight">{streak}</span>
+          <Flame className={`h-5 w-5 ${streak ? "text-area-ling-ink" : "text-muted-foreground"}`} />
+          <span className="font-display text-2xl font-extrabold leading-tight">{streak}</span>
           <span className="text-[10px] font-semibold text-muted-foreground">
             {streak === 1 ? "dia seguido" : "dias seguidos"}
           </span>
@@ -125,19 +125,21 @@ function Today() {
       )}
 
       {blocks.length === 0 && (
-        <p className="card-soft mt-5 p-5 text-center text-sm text-muted-foreground">
-          {skipped
-            ? "Tudo bem. O conteúdo de hoje foi para os próximos dias."
-            : "Nenhum bloco para hoje."}
-        </p>
+        <div className="mt-5">
+          <EmptyState icon={CalendarCheck} title={skipped ? "Tudo bem" : "Nenhum bloco para hoje"}>
+            {skipped
+              ? "O conteúdo de hoje foi para os próximos dias."
+              : "Aproveite para fazer as questões do dia ou revisar um tópico."}
+          </EmptyState>
+        </div>
       )}
 
       {shifts.map((s) => (
         <section key={s} className="mt-6">
-          <h2 className="mb-2.5 flex items-center gap-2 text-base font-bold">
+          <h2 className="mb-2.5 flex items-center gap-2 font-display text-lg font-extrabold">
             <ShiftIcon shift={s} />
             {SHIFT_LABEL[s]}
-            <span className="text-xs font-semibold text-muted-foreground">
+            <span className="font-sans text-xs font-semibold text-muted-foreground">
               · {blocks.filter((b) => b.shift === s).reduce((m, b) => m + b.minutes, 0)} min
             </span>
           </h2>
@@ -156,7 +158,7 @@ function Today() {
           onClick={() => {
             if (confirm("Mover os blocos pendentes de hoje para os próximos dias?")) skipToday();
           }}
-          className="mt-6 w-full rounded-2xl border border-dashed py-3.5 text-sm font-semibold text-muted-foreground hover:bg-muted"
+          className="mt-6 w-full rounded-full border-2 border-dashed border-[var(--border-strong)] py-3 text-sm font-bold text-muted-foreground hover:bg-muted"
         >
           Não consegui estudar hoje
         </button>
@@ -181,7 +183,7 @@ function ExamChecklist({
   return (
     <section className="card-soft mt-6 p-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold">Checklist do dia da prova</h2>
+        <h2 className="font-display text-lg font-extrabold">Checklist do dia da prova</h2>
         <span className="text-sm font-semibold text-muted-foreground">
           {n}/{items.length}
         </span>
@@ -228,7 +230,7 @@ function ExamChecklist({
 }
 
 function ShiftIcon({ shift }: { shift: Shift }) {
-  if (shift === "manha") return <Sunrise className="h-4 w-4 text-area-hum" />;
-  if (shift === "tarde") return <Sun className="h-4 w-4 text-area-nat" />;
-  return <Sunset className="h-4 w-4 text-area-mat" />;
+  if (shift === "manha") return <Sunrise className="h-4 w-4 text-area-hum-ink" />;
+  if (shift === "tarde") return <Sun className="h-4 w-4 text-area-nat-ink" />;
+  return <Sunset className="h-4 w-4 text-area-mat-ink" />;
 }

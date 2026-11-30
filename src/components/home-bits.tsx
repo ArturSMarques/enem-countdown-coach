@@ -108,9 +108,11 @@ export function TermsNotice({ state }: { state: State }) {
   return (
     <section
       aria-label="Termos e privacidade"
-      className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm"
+      className="rounded-3xl border-2 border-primary/30 bg-primary/5 p-4 text-sm"
     >
-      <p className="font-semibold">Termos de Uso e Política de Privacidade</p>
+      <p className="font-display text-base font-extrabold">
+        Termos de Uso e Política de Privacidade
+      </p>
       <p className="mt-1 text-xs text-muted-foreground">
         Explicamos em linguagem simples o que o app guarda (tudo fica só neste aparelho) e que ele é
         um apoio aos estudos, sem garantia de nota. Leia os{" "}
@@ -123,10 +125,7 @@ export function TermsNotice({ state }: { state: State }) {
         </Link>
         .
       </p>
-      <button
-        onClick={acceptTerms}
-        className="mt-2 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
-      >
+      <button onClick={acceptTerms} className="btn-3d btn-3d-primary mt-3 px-4 py-1.5 text-xs">
         Li e aceito
       </button>
     </section>
@@ -166,7 +165,7 @@ export function CountdownCard({
             ? "É hoje (ou já foi)"
             : `${final ? "Semana final: " : "Faltam "}${Math.max(daysLeft, 0)} ${until}`}
         </p>
-        <p className="mt-1 text-xs font-semibold opacity-85">
+        <p className="mt-1 text-xs font-semibold opacity-90">
           {dateLine}
           {daysLeft > 0 && ` · fase ${PHASE_LABEL[phaseOf(today, cfg.examDate)]}`}
         </p>
@@ -178,25 +177,25 @@ export function CountdownCard({
 
   return (
     <section className="overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground">
-      <p className="text-sm font-semibold opacity-80">{final ? "Modo Semana Final" : "Faltam"}</p>
+      <p className="text-sm font-semibold opacity-90">{final ? "Modo Semana Final" : "Faltam"}</p>
       <div className="flex items-end gap-2">
         <span className="font-display text-7xl font-extrabold leading-none tracking-tighter">
           {Math.max(daysLeft, 0)}
         </span>
         <span className="pb-2 text-lg font-semibold">{until}</span>
       </div>
-      <p className="mt-2 text-xs font-semibold opacity-80">{dateLine}</p>
+      <p className="mt-2 text-xs font-semibold opacity-90">{dateLine}</p>
       <p className="mt-3 text-sm opacity-90">
         {daysLeft <= 0 ? "É hoje (ou já foi). Confie no que você estudou." : msg}
       </p>
       {daysLeft > 0 && (
-        <p className="mt-1 text-xs font-semibold opacity-75">
+        <p className="mt-1 text-xs font-semibold opacity-90">
           Fase do plano: {PHASE_LABEL[phaseOf(today, cfg.examDate)]}
         </p>
       )}
       {cfg.goals && (
         <div className="mt-2">
-          <p className="text-xs font-semibold opacity-75">Suas metas</p>
+          <p className="text-xs font-semibold opacity-90">Suas metas</p>
           <ul className="mt-1 flex flex-wrap gap-1.5" aria-label="Metas por área">
             {AREA_ORDER.map((a) => (
               <li
@@ -210,7 +209,7 @@ export function CountdownCard({
         </div>
       )}
       {daysLeft > 0 && (
-        <p className="mt-1 text-xs opacity-75">
+        <p className="mt-1 text-xs opacity-90">
           {planReason(
             cfg,
             courseWeights(cfg),
@@ -233,13 +232,13 @@ export function ProgressStrip({ state, today }: { state: State; today: string })
     >
       <span className="inline-flex items-center gap-1.5">
         <Flame
-          className={`h-4 w-4 ${streak ? "text-area-ling" : "text-muted-foreground"}`}
+          className={`h-4 w-4 ${streak ? "text-area-ling-ink" : "text-muted-foreground"}`}
           aria-hidden
         />
         {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <Zap className="h-4 w-4 text-area-hum" aria-hidden />
+        <Zap className="h-4 w-4 text-area-hum-ink" aria-hidden />
         {league.xp.toLocaleString("pt-BR")} XP
       </span>
       <span className="flex min-w-[10rem] flex-1 items-center gap-2 whitespace-nowrap">

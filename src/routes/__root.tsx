@@ -23,13 +23,12 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
+        <h1 className="font-display text-7xl font-extrabold text-foreground">404</h1>
+        <h2 className="mt-4 font-display text-xl font-extrabold text-foreground">
+          Página não encontrada
+        </h2>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
+          <Link to="/" className="btn-3d btn-3d-primary px-5 py-2.5 text-sm">
             Voltar para o Início
           </Link>
         </div>
@@ -47,13 +46,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold text-foreground">Algo deu errado</h1>
+        <h1 className="font-display text-xl font-extrabold text-foreground">Algo deu errado</h1>
         <button
           onClick={() => {
             router.invalidate();
             reset();
           }}
-          className="mt-6 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="btn-3d btn-3d-primary mt-6 px-5 py-2.5 text-sm"
         >
           Tentar novamente
         </button>
@@ -183,11 +182,12 @@ const WIDE = [
 function MainColumn({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <div
+    <main
+      id="conteudo"
       className={`mx-auto min-h-screen pb-28 lg:pb-12 ${WIDE.some((w) => (w === "/" ? path === "/" : path.startsWith(w))) ? "max-w-2xl lg:max-w-6xl" : "max-w-2xl"}`}
     >
       {children}
-    </div>
+    </main>
   );
 }
 

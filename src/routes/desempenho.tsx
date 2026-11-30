@@ -184,6 +184,7 @@ function Performance() {
           </p>
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem] gap-2">
             <select
+              aria-label="Área ou matéria"
               value={f.subject}
               onChange={(e) => setF({ ...f, subject: e.target.value })}
               className="w-full min-w-0 rounded-xl border-2 border-input bg-background px-2 py-2.5 text-sm"
@@ -196,6 +197,7 @@ function Performance() {
               inputMode="numeric"
               type="number"
               placeholder="Feitas"
+              aria-label="Questões feitas"
               value={f.total}
               onChange={(e) => setF({ ...f, total: e.target.value })}
               className="w-full min-w-0 rounded-xl border-2 border-input bg-background px-2 py-2.5 text-sm"
@@ -204,6 +206,7 @@ function Performance() {
               inputMode="numeric"
               type="number"
               placeholder="Acertos"
+              aria-label="Questões certas"
               value={f.correct}
               onChange={(e) => setF({ ...f, correct: e.target.value })}
               className="w-full min-w-0 rounded-xl border-2 border-input bg-background px-2 py-2.5 text-sm"

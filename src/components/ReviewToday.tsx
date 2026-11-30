@@ -15,7 +15,7 @@ export function ReviewToday({ attempts, today }: { attempts: Attempt[]; today: s
   const next = schedule.filter((r) => r.due > today).sort((a, b) => (a.due < b.due ? -1 : 1))[0];
   return (
     <section className="card-soft p-4" aria-labelledby="review-today">
-      <h2 id="review-today" className="flex items-center gap-2 text-sm font-bold">
+      <h2 id="review-today" className="flex items-center gap-2 font-display text-lg font-extrabold">
         <RotateCcw className="h-4 w-4 text-primary" aria-hidden /> Revisão de hoje
       </h2>
       {due.length === 0 ? (
@@ -42,7 +42,7 @@ export function ReviewToday({ attempts, today }: { attempts: Attempt[]; today: s
                 <Link
                   to="/conteudos/$topicId"
                   params={{ topicId: r.topicId }}
-                  className="shrink-0 rounded-lg bg-secondary px-2.5 py-1.5 text-xs font-bold text-secondary-foreground"
+                  className="btn-3d btn-3d-secondary shrink-0 px-3 py-1.5 text-xs"
                 >
                   Revisar
                 </Link>

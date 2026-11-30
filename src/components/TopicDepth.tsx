@@ -24,7 +24,7 @@ export function Collapsible({
         className="flex w-full items-center justify-between gap-3 p-4 text-left"
       >
         <span>
-          <span className="block text-base font-bold">{title}</span>
+          <span className="block font-display text-base font-extrabold">{title}</span>
           {hint && <span className="mt-0.5 block text-xs text-muted-foreground">{hint}</span>}
         </span>
         <ChevronDown
@@ -159,14 +159,12 @@ export function ExerciseCard({ exercise, index }: { exercise: Exercise; index: n
               setValue(e.target.value);
               setResult(null);
             }}
-            className="w-28 rounded-xl border bg-background px-3 py-2 text-base"
+            className="w-28 rounded-xl border-2 border-input bg-background px-3 py-2 text-base"
           />
           {exercise.unidade && (
             <span className="text-sm text-muted-foreground">{exercise.unidade}</span>
           )}
-          <button className="ml-auto rounded-xl bg-primary px-3 py-2 text-sm font-bold text-primary-foreground">
-            Conferir
-          </button>
+          <button className="btn-3d btn-3d-primary ml-auto px-4 py-2 text-sm">Conferir</button>
         </form>
       ) : (
         <ul className="mt-2 space-y-1.5">

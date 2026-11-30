@@ -272,7 +272,7 @@ export function StudyMap({
                 className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold ${s.name === sub.name ? "border-primary bg-accent text-accent-foreground" : "bg-card text-muted-foreground"}`}
               >
                 {s.name}
-                <span className="ml-1.5 font-semibold opacity-75">
+                <span className="ml-1.5 font-semibold">
                   {s.noData ? "sem dados" : `${s.good}/${s.total}`}
                 </span>
               </button>
@@ -503,6 +503,7 @@ export function Recommended({
               type="button"
               role="tab"
               aria-selected={tab === t}
+              aria-controls="recomendado-painel"
               onClick={() => setTab(t)}
               className={`rounded-lg px-3 py-1 text-xs font-bold ${tab === t ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
             >
@@ -512,55 +513,57 @@ export function Recommended({
         </div>
       </div>
       {list.length === 0 ? (
-        <p className="text-sm text-muted-foreground" role="tabpanel">
+        <p className="text-sm text-muted-foreground" role="tabpanel" id="recomendado-painel">
           {tab === "ativo"
             ? "Nada pendente agora. Responda questões e as revisões aparecem aqui."
             : "Os tópicos que você praticou nas últimas duas semanas aparecem aqui."}
         </p>
       ) : (
-        <ul className="space-y-2" role="tabpanel">
-          {list.map((r) => {
-            const t = TOPIC_BY_ID[r.topicId];
-            if (!t) return null;
-            const Icon = r.kind === "review" ? RotateCcw : r.kind === "pending" ? Target : Check;
-            return (
-              <li
-                key={`${r.kind}-${r.topicId}`}
-                className="flex items-center gap-3 rounded-2xl bg-background p-2.5"
-              >
-                <span
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
-                  style={{
-                    background: `color-mix(in oklab, ${AREA_TILE[t.area]} 16%, transparent)`,
-                    color: AREA_TILE[t.area],
-                  }}
+        <div role="tabpanel" id="recomendado-painel">
+          <ul className="space-y-2">
+            {list.map((r) => {
+              const t = TOPIC_BY_ID[r.topicId];
+              if (!t) return null;
+              const Icon = r.kind === "review" ? RotateCcw : r.kind === "pending" ? Target : Check;
+              return (
+                <li
+                  key={`${r.kind}-${r.topicId}`}
+                  className="flex items-center gap-3 rounded-2xl bg-background p-2.5"
                 >
-                  <Icon className="h-4 w-4" aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold leading-snug">{t.name}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {r.kind === "review"
-                      ? "Revisão pendente · 3 questões"
-                      : r.kind === "pending"
-                        ? `${r.misses} ${r.misses === 1 ? "erro recente" : "erros recentes"} · veja a dica e a aula`
-                        : `Praticado em ${fmtDay(r.lastDay, { day: "numeric", month: "short" })}${r.lastDay === today ? " (hoje)" : ""}`}
-                  </span>
-                </span>
-                {r.kind !== "done" && (
-                  <Link
-                    to="/conteudos/$topicId"
-                    params={{ topicId: t.id }}
-                    {...(r.kind === "review" ? { hash: "questoes" } : {})}
-                    className="btn-3d btn-3d-secondary px-3 py-1.5 text-xs"
+                  <span
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+                    style={{
+                      background: `color-mix(in oklab, ${AREA_TILE[t.area]} 16%, transparent)`,
+                      color: AREA_TILE[t.area],
+                    }}
                   >
-                    {r.kind === "review" ? "Revisar" : "Abrir"}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold leading-snug">{t.name}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {r.kind === "review"
+                        ? "Revisão pendente · 3 questões"
+                        : r.kind === "pending"
+                          ? `${r.misses} ${r.misses === 1 ? "erro recente" : "erros recentes"} · veja a dica e a aula`
+                          : `Praticado em ${fmtDay(r.lastDay, { day: "numeric", month: "short" })}${r.lastDay === today ? " (hoje)" : ""}`}
+                    </span>
+                  </span>
+                  {r.kind !== "done" && (
+                    <Link
+                      to="/conteudos/$topicId"
+                      params={{ topicId: t.id }}
+                      {...(r.kind === "review" ? { hash: "questoes" } : {})}
+                      className="btn-3d btn-3d-secondary px-3 py-1.5 text-xs"
+                    >
+                      {r.kind === "review" ? "Revisar" : "Abrir"}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
     </section>
   );

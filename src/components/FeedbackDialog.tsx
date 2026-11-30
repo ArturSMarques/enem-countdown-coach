@@ -127,7 +127,7 @@ function FeedbackForm({ questionId }: { questionId: string | undefined }) {
           <button
             type="submit"
             disabled={busy || texto.trim().length < FEEDBACK_RULES.minText}
-            className="w-full rounded-xl bg-primary py-2.5 text-sm font-bold text-primary-foreground disabled:opacity-50"
+            className="btn-3d btn-3d-primary w-full py-2.5 text-sm disabled:opacity-50"
           >
             {busy ? "Enviando…" : "Enviar"}
           </button>

@@ -26,7 +26,7 @@ import {
   type ClassStudent,
   type TeacherClass,
 } from "@/lib/school";
-import { strongWeak } from "@/lib/study-summary";
+import { strongWeak } from "@/lib/summary-format";
 import { pageTitle } from "@/lib/brand";
 
 export const Route = createFileRoute("/professor")({
