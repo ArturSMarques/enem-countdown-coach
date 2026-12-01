@@ -51,7 +51,7 @@ export function AppNav() {
         className="sticky top-3 z-40 mx-auto mt-3 hidden w-max items-center gap-1 rounded-full border bg-card/95 p-1.5 shadow-[0_8px_28px_-12px_color-mix(in_oklab,var(--foreground)_35%,transparent)] backdrop-blur-md lg:flex"
       >
         <Link to="/" className="mr-1 flex items-center px-1" aria-label={`${APP_NAME}: Início`}>
-          <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
+          <img src="/icon-192.png" alt="" className="h-8 w-8" />
         </Link>
         {DESKTOP_TABS.map((to) => {
           const item = navItem(to);

@@ -75,10 +75,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // Favicon "RE" (Reta Enem): SVG for modern browsers, .ico (16–256 px) as fallback, and the
-      // 180 px icon iOS uses when the site is added to the home screen.
+      // Icon delivered by the team (phase 20; source and steps in docs/icone/README.md): .ico with
+      // 16–64 px for tabs, a 192 px PNG for browsers that prefer it, and the 180 px icon iOS uses
+      // when the site is added to the home screen.
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       // Installable app (PWA): manifest with icons; the service worker is registered below.
       { rel: "manifest", href: "/manifest.webmanifest" },
