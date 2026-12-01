@@ -118,3 +118,4 @@
 
 # Hosting
 - [ ] Delete old Render previews: the account hit the 25-service limit, so PR previews can't be created.
+- [ ] Move hosting from Render (free, sleeps) to Cloudflare Workers in 4 stages: test address, DNS to Cloudflare (keep e-mail records), custom domain on the Worker, then turn Render off — docs/cloudflare.md. The default build already emits the Worker (.output/server/wrangler.json); tested locally with wrangler dev.
