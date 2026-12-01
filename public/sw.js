@@ -7,13 +7,13 @@
  * Os dados do aluno ficam no localStorage, que funciona offline sem depender deste arquivo.
  * Ao mudar a estratégia, troque a versão do cache.
  */
-const CACHE = "reta-enem-v3";
+const CACHE = "reta-enem-v4";
 const PRECACHE = [
   "/",
   "/hoje",
   "/offline.html",
   "/manifest.webmanifest",
-  "/favicon.svg",
+  "/favicon.ico",
   "/icon-192.png",
   "/icon-512.png",
 ];
