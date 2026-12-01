@@ -118,3 +118,5 @@
 
 # Hosting
 - [ ] Delete old Render previews: the account hit the 25-service limit, so PR previews can't be created.
+- [x] Keep the Render free site awake: supabase/manter-acordado.sql (pg_cron + pg_net visit /robots.txt every 10 min, 06:00–23:50 Brasília, ~570 h/month) — docs/supabase.md, 5.6.
+- [ ] Team deletes old Render previews and runs supabase/manter-acordado.sql.

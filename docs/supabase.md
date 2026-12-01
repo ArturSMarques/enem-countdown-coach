@@ -208,6 +208,16 @@ Como funciona:
 2. Testem em **Perfil → Lembretes por e-mail → Enviar um teste agora**: o e-mail deve terminar com "Dúvidas: contato@retaenem.com.br".
 3. O endereço `contato@` só recebe: as mensagens são repassadas pelo ImprovMX para o Gmail da equipe (registros MX `mx1`/`mx2.improvmx.com.` no Registro.br). **Não apaguem** os registros do Resend (`resend._domainkey`, `send`, `_dmarc`) ao mexer no DNS.
 
+## 5.6 Manter o site acordado (Render grátis)
+
+No plano grátis, o Render "adormece" o site depois de 15 minutos sem visitas, e a primeira visita seguinte demora. O Supabase pode visitar o site sozinho para evitar isso.
+
+1. **Antes**, apaguem no Render os previews antigos: o plano grátis dá ~750 horas por mês para a conta toda, e cada serviço gasta horas desse total.
+2. No **SQL Editor**, rodem `supabase/manter-acordado.sql`. Ele visita `https://retaenem.com.br/robots.txt` (26 bytes) a cada 10 minutos, **das 6h às 23h50 de Brasília**. Isso dá ~570 h por mês e sobra para os previews. De madrugada o site pode dormir.
+3. Conferir: `select * from cron.job where jobname = 'reta-enem-manter-acordado';` e, depois de uns minutos, `select id, status_code, created from net._http_response order by id desc limit 10;` (as visitas aparecem com `status_code` 200).
+4. Parar: `select cron.unschedule('reta-enem-manter-acordado');`
+5. 24 horas por dia: no arquivo, troquem o horário por `'*/10 * * * *'` e rodem de novo. Isso usa ~744 h por mês, quase todas as horas grátis, e os previews do Render ficam sem horas.
+
 ## 6. Conferir
 
 - `bun run test` cobre, sem internet: as regras do cadastro, a junção do progresso do aparelho com o da conta, os avatares e as conquistas.
